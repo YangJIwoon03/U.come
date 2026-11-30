@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!*.env.example
+*.psv.tmp
+seed_catalog.backup_*.psv
+node_modules/
+.coverage/
+dist/
+supabase/.temp/
+supabase/.branches/
+*.zip
