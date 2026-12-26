@@ -1,0 +1,23 @@
+name: Activate Guardian article display (one-time)
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/activate-guardian-v1.9.yml'
+permissions:
+  contents: read
+jobs:
+  configure:
+    runs-on: ubuntu-latest
+    environment: supabase-deploy
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: supabase/setup-cli@v3
+        with:
+          version: latest
+      - name: Enable licensed Guardian article display, keep text analysis off
+        shell: bash
+        run: |
+          test -n "$SUPABASE_ACCESS_TOKEN" || { echo 'Missing Supabase access token'; exit 1; }
+          supabase secrets set 'GUARDIAN_FULLTEXT_APPROVED=true' 'GUARDIAN_CONTEXT_ANALYSIS_APPROVED=false' --remote=bbewoaqalroekqywnuqc --yes
