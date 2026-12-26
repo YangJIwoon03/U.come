@@ -21,3 +21,36 @@ jobs:
         run: |
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo 'Missing Supabase access token'; exit 1; }
           supabase secrets set 'GUARDIAN_FULLTEXT_APPROVED=true' 'GUARDIAN_CONTEXT_ANALYSIS_APPROVED=false' --remote=bbewoaqalroekqywnuqc --yes
+      - name: Smoke-test Guardian list and full article via public Edge Function
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, time
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          endpoint = 'https://bbewoaqalroekqywnuqc.supabase.co/functions/v1/guardian-news'
+          def call(data):
+              request = Request(endpoint, json.dumps(data).encode(), headers={
+                  'Content-Type': 'application/json',
+              }, method='POST')
+              try:
+                  with urlopen(request, timeout=35) as res:
+                      return json.load(res)
+              except HTTPError as err:
+                  print('Guardian Edge Function HTTP:', err.code, err.read(400).decode('utf-8','replace'))
+                  raise
+          day = datetime.now(ZoneInfo('Asia/Seoul')).date().isoformat()
+          response = call({'action':'list','day':day})
+          assert response.get('fullTextApproved') is True, 'Guardian full-text permission flag not active'
+          stories = response.get('items') or []
+          print('Guardian article list count:', len(stories))
+          assert stories, 'No Guardian articles found'
+          time.sleep(2)
+          article = call({'action':'article','id':stories[0]['id']})
+          item = article.get('item') or {}
+          assert item.get('fullTextApproved') is True, 'Guardian article did not enable full text'
+          assert str(item.get('bodyHtml') or '').strip(), 'Guardian API did not provide article body'
+          print('Guardian full-text article:', 'OK; HTML available, length', len(item['bodyHtml']))
+          PY
