@@ -41,6 +41,12 @@ jobs:
         shell: bash
         run: |
           supabase secrets set "GUARDIAN_API_KEY=$GUARDIAN_API_KEY" --remote="$SUPABASE_PROJECT_ID" --yes
+      - name: Configure permitted Guardian article display (no contextual text mining)
+        shell: bash
+        run: |
+          # Developer API permits attributed article display under its conditions.
+          # Never enable automatic contextual text mining without additional rights.
+          supabase secrets set "GUARDIAN_FULLTEXT_APPROVED=true" "GUARDIAN_CONTEXT_ANALYSIS_APPROVED=false" --remote="$SUPABASE_PROJECT_ID" --yes
       - name: Deploy study API
         run: supabase functions deploy study-api --remote="$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
       - name: Deploy Guardian API gateway
