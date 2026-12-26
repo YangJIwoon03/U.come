@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "sentences": [
+    {
+      "id": "sent_get_something_done",
+      "patternKey": "get_something_done",
+      "text": "I need to get this report finished today.",
+      "ko": "오늘 이 보고서를 끝내야 해.",
+      "cefr": "B1",
+      "pattern": "get + object + past participle",
+      "patternExplanation": "어떤 일이 완료되도록 만들거나 처리함을 말한다.",
+      "youglishQuery": "get this report finished",
+      "difficulty": 54,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'get + object + past participle' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "금요일까지 차를 수리해야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "I need to get my car fixed by Friday."
+          ]
+        },
+        "50": {
+          "situationKo": "오늘 안에 방 청소를 끝내야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "I need to get my room cleaned today."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_have_someone_do",
+      "patternKey": "have_someone_do",
+      "text": "I'll have my assistant send you the file.",
+      "ko": "비서에게 파일을 보내도록 할게.",
+      "cefr": "B1",
+      "pattern": "have + person + base verb",
+      "patternExplanation": "다른 사람에게 어떤 일을 하도록 맡긴다.",
+      "youglishQuery": "have my assistant send",
+      "difficulty": 54,
+      "practicality": 47,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have + person + base verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "직원에게 택배를 확인하도록 하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll have a staff member check the package."
+          ]
+        },
+        "50": {
+          "situationKo": "동료에게 자료를 다시 보내도록 하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll have my colleague resend the documents."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_let_someone_do",
+      "patternKey": "let_someone_do",
+      "text": "My parents let me stay out late.",
+      "ko": "부모님은 내가 늦게까지 밖에 있어도 된다고 하셔.",
+      "cefr": "B1",
+      "pattern": "let + person + base verb",
+      "patternExplanation": "상대가 어떤 행동을 하도록 허락한다.",
+      "youglishQuery": "let me stay",
+      "difficulty": 31,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'let + person + base verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구가 내 자전거를 사용하도록 허락했다고 말해 보세요.",
+          "modelAnswers": [
+            "I let my friend use my bike."
+          ]
+        },
+        "50": {
+          "situationKo": "새로운 직원이 먼저 시도하도록 하자고 말해 보세요.",
+          "modelAnswers": [
+            "Let's let the new employee try first."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_make_someone_do",
+      "patternKey": "make_someone_do",
+      "text": "The news made me change my mind.",
+      "ko": "그 소식을 듣고 나는 마음을 바꿨어.",
+      "cefr": "B1",
+      "pattern": "make + person + base verb",
+      "patternExplanation": "어떤 원인이 상대가 행동하게 만듦을 나타낸다.",
+      "youglishQuery": "made me change my mind",
+      "difficulty": 40,
+      "practicality": 72,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'make + person + base verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 영화가 다시 생각하게 만들었다고 말해 보세요.",
+          "modelAnswers": [
+            "The movie made me think again."
+          ]
+        },
+        "50": {
+          "situationKo": "그 실수 때문에 계획을 다시 검토하게 되었다고 말해 보세요.",
+          "modelAnswers": [
+            "The mistake made us review the plan."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_ask_someone_to",
+      "patternKey": "ask_someone_to",
+      "text": "I asked him to wait outside.",
+      "ko": "그에게 밖에서 기다려 달라고 했어.",
+      "cefr": "B1",
+      "pattern": "ask + person + to + verb",
+      "patternExplanation": "상대에게 행동을 요청한다.",
+      "youglishQuery": "asked him to wait",
+      "difficulty": 31,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'ask + person + to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 사진을 보내 달라고 했다고 말해 보세요.",
+          "modelAnswers": [
+            "I asked my friend to send me the photos."
+          ]
+        },
+        "50": {
+          "situationKo": "담당자에게 자세한 설명을 해 달라고 요청했다고 말해 보세요.",
+          "modelAnswers": [
+            "I asked the manager to explain the details."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_remind_someone_to",
+      "patternKey": "remind_someone_to",
+      "text": "Please remind me to pay the bill.",
+      "ko": "요금 납부하는 것 잊지 않게 알려줘.",
+      "cefr": "B1",
+      "pattern": "remind + person + to + verb",
+      "patternExplanation": "누군가 잊지 않도록 행동을 상기시킨다.",
+      "youglishQuery": "remind me to",
+      "difficulty": 35,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'remind + person + to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "내일 우산을 가져가라고 알려 달라고 말해 보세요.",
+          "modelAnswers": [
+            "Remind me to bring an umbrella tomorrow."
+          ]
+        },
+        "50": {
+          "situationKo": "동료에게 서류 제출을 잊지 말라고 알려 달라고 말해 보세요.",
+          "modelAnswers": [
+            "Please remind your colleague to submit the documents."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_warn_someone_not_to",
+      "patternKey": "warn_someone_not_to",
+      "text": "She warned me not to touch it.",
+      "ko": "그녀는 그걸 만지지 말라고 경고했어.",
+      "cefr": "B1",
+      "pattern": "warn + person + not to + verb",
+      "patternExplanation": "위험하거나 피해야 할 행동을 경고한다.",
+      "youglishQuery": "warned me not to",
+      "difficulty": 43,
+      "practicality": 53,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'warn + person + not to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 미끄러운 길을 달리지 말라고 경고했다고 말해 보세요.",
+          "modelAnswers": [
+            "I warned my friend not to run on the slippery road."
+          ]
+        },
+        "50": {
+          "situationKo": "고객에게 개인정보를 공유하지 말라고 경고했다고 말해 보세요.",
+          "modelAnswers": [
+            "We warned customers not to share personal information."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_told_to",
+      "patternKey": "be_told_to",
+      "text": "We were told to wait in the lobby.",
+      "ko": "우리는 로비에서 기다리라는 말을 들었어.",
+      "cefr": "B1",
+      "pattern": "be told to + verb",
+      "patternExplanation": "누군가에게 지시받은 일을 수동태로 나타낸다.",
+      "youglishQuery": "told to wait",
+      "difficulty": 43,
+      "practicality": 57,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be told to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "직원들이 일찍 오라는 지시를 받았다고 말해 보세요.",
+          "modelAnswers": [
+            "The staff were told to come early."
+          ]
+        },
+        "50": {
+          "situationKo": "휴대전화를 끄라는 안내를 받았다고 말해 보세요.",
+          "modelAnswers": [
+            "We were told to turn off our phones."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_allowed_to",
+      "patternKey": "be_allowed_to",
+      "text": "Are we allowed to park here?",
+      "ko": "여기에 주차해도 되나요?",
+      "cefr": "B1",
+      "pattern": "be allowed to + verb",
+      "patternExplanation": "규칙이나 권한상 허용되는 행동을 말한다.",
+      "youglishQuery": "allowed to park",
+      "difficulty": 37,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be allowed to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이 건물에서 음식을 먹어도 되는지 물어보세요.",
+          "modelAnswers": [
+            "Are we allowed to eat in this building?"
+          ]
+        },
+        "50": {
+          "situationKo": "수업 중 노트북을 사용해도 된다고 설명해 보세요.",
+          "modelAnswers": [
+            "Students are allowed to use laptops in class."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_able_to",
+      "patternKey": "be_able_to",
+      "text": "I won't be able to join tomorrow.",
+      "ko": "내일은 참여할 수 없을 것 같아.",
+      "cefr": "B1",
+      "pattern": "be able to + verb",
+      "patternExplanation": "가능한 일이나 할 수 있는 능력을 표현한다.",
+      "youglishQuery": "be able to join",
+      "difficulty": 31,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be able to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이번 주말에는 도와줄 수 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll be able to help this weekend."
+          ]
+        },
+        "50": {
+          "situationKo": "다음 달부터 혼자 그 업무를 할 수 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll be able to handle the task on my own next month."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_have_to_do_with",
+      "patternKey": "have_to_do_with",
+      "text": "This problem has nothing to do with you.",
+      "ko": "이 문제는 너와 아무 관계 없어.",
+      "cefr": "B1",
+      "pattern": "have something/nothing to do with",
+      "patternExplanation": "둘 사이의 관련성을 말한다.",
+      "youglishQuery": "has nothing to do with",
+      "difficulty": 48,
+      "practicality": 68,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have something/nothing to do with' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 소문이 사실과 관계없다고 말해 보세요.",
+          "modelAnswers": [
+            "That rumor has nothing to do with the truth."
+          ]
+        },
+        "50": {
+          "situationKo": "그 결정은 비용과 관련이 있다고 설명해 보세요.",
+          "modelAnswers": [
+            "The decision has a lot to do with the cost."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_take_into_account",
+      "patternKey": "take_into_account",
+      "text": "We need to take the cost into account.",
+      "ko": "우리는 비용을 고려해야 해.",
+      "cefr": "B1",
+      "pattern": "take + object + into account",
+      "patternExplanation": "판단할 때 중요한 요소를 고려함을 나타낸다.",
+      "youglishQuery": "take into account",
+      "difficulty": 52,
+      "practicality": 69,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'take + object + into account' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "날씨를 고려해야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "We need to take the weather into account."
+          ]
+        },
+        "50": {
+          "situationKo": "결과를 평가할 때 모든 의견을 고려해야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "We should take everyone's opinions into account."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_make_a_difference",
+      "patternKey": "make_a_difference",
+      "text": "Even a small change can make a difference.",
+      "ko": "작은 변화도 영향을 미칠 수 있어.",
+      "cefr": "B1",
+      "pattern": "make a difference",
+      "patternExplanation": "어떤 결과에 실제로 영향을 미치다.",
+      "youglishQuery": "make a difference",
+      "difficulty": 36,
+      "practicality": 74,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'make a difference' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "매일 조금씩 연습하는 것이 도움이 된다고 말해 보세요.",
+          "modelAnswers": [
+            "Practicing a little every day can make a difference."
+          ]
+        },
+        "50": {
+          "situationKo": "적절한 피드백이 성과를 크게 바꿀 수 있다고 말해 보세요.",
+          "modelAnswers": [
+            "Good feedback can make a big difference."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_make_up_mind",
+      "patternKey": "make_up_mind",
+      "text": "I haven't made up my mind yet.",
+      "ko": "아직 마음을 정하지 못했어.",
+      "cefr": "B1",
+      "pattern": "make up one's mind",
+      "patternExplanation": "결정을 내리거나 마음을 정하다.",
+      "youglishQuery": "made up my mind",
+      "difficulty": 44,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'make up one's mind' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "내일까지 결정해야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "I need to make up my mind by tomorrow."
+          ]
+        },
+        "50": {
+          "situationKo": "결국 해외 유학을 가기로 마음먹었다고 말해 보세요.",
+          "modelAnswers": [
+            "I finally made up my mind to study abroad."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_in_charge_of",
+      "patternKey": "be_in_charge_of",
+      "text": "Who's in charge of this project?",
+      "ko": "누가 이 프로젝트를 담당해?",
+      "cefr": "B1",
+      "pattern": "be in charge of + noun",
+      "patternExplanation": "어떤 일을 책임지고 관리하는 사람을 나타낸다.",
+      "youglishQuery": "in charge of",
+      "difficulty": 43,
+      "practicality": 71,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be in charge of + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "행사를 누가 담당하는지 물어보세요.",
+          "modelAnswers": [
+            "Who's in charge of the event?"
+          ]
+        },
+        "50": {
+          "situationKo": "새로운 팀을 관리하고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm in charge of the new team."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_responsible_for",
+      "patternKey": "be_responsible_for",
+      "text": "I'm responsible for checking the schedule.",
+      "ko": "나는 일정 확인을 담당해.",
+      "cefr": "B1",
+      "pattern": "be responsible for + noun/gerund",
+      "patternExplanation": "특정 일을 맡고 책임지는 관계를 표현한다.",
+      "youglishQuery": "responsible for",
+      "difficulty": 42,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be responsible for + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "고객 문의에 답하는 일을 담당한다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm responsible for answering customer questions."
+          ]
+        },
+        "50": {
+          "situationKo": "그 팀이 품질 관리를 책임진다고 설명해 보세요.",
+          "modelAnswers": [
+            "The team is responsible for quality control."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_familiar_with",
+      "patternKey": "be_familiar_with",
+      "text": "Are you familiar with this software?",
+      "ko": "이 소프트웨어에 익숙해?",
+      "cefr": "B1",
+      "pattern": "be familiar with + noun",
+      "patternExplanation": "대상에 대한 지식이나 경험이 있음을 나타낸다.",
+      "youglishQuery": "familiar with",
+      "difficulty": 38,
+      "practicality": 66,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be familiar with + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 규칙을 잘 알고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm familiar with the rules."
+          ]
+        },
+        "50": {
+          "situationKo": "이 분야에 아주 익숙하지는 않다고 설명해 보세요.",
+          "modelAnswers": [
+            "I'm not very familiar with this field."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_interested_in",
+      "patternKey": "be_interested_in",
+      "text": "I'm interested in learning Spanish.",
+      "ko": "나는 스페인어 배우는 데 관심 있어.",
+      "cefr": "B1",
+      "pattern": "be interested in + noun/gerund",
+      "patternExplanation": "관심이나 흥미를 나타낸다.",
+      "youglishQuery": "interested in learning",
+      "difficulty": 29,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be interested in + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "사진 촬영에 관심이 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm interested in photography."
+          ]
+        },
+        "50": {
+          "situationKo": "요즘 도시 계획에 관심이 생겼다고 말해 보세요.",
+          "modelAnswers": [
+            "I've become interested in urban planning recently."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_good_at",
+      "patternKey": "be_good_at",
+      "text": "She's good at solving problems.",
+      "ko": "그녀는 문제 해결을 잘해.",
+      "cefr": "B1",
+      "pattern": "be good at + noun/gerund",
+      "patternExplanation": "특정 활동을 잘하는 능력을 말한다.",
+      "youglishQuery": "good at solving",
+      "difficulty": 28,
+      "practicality": 71,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be good at + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구가 요리를 잘한다고 말해 보세요.",
+          "modelAnswers": [
+            "My friend is good at cooking."
+          ]
+        },
+        "50": {
+          "situationKo": "우리 팀이 문제를 빠르게 해결하는 데 능하다고 말해 보세요.",
+          "modelAnswers": [
+            "Our team is good at solving problems quickly."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_struggle_with",
+      "patternKey": "struggle_with",
+      "text": "I'm struggling with this assignment.",
+      "ko": "나는 이 과제를 하느라 애먹고 있어.",
+      "cefr": "B1",
+      "pattern": "struggle with + noun/gerund",
+      "patternExplanation": "어떤 일에 큰 어려움을 겪는다.",
+      "youglishQuery": "struggling with",
+      "difficulty": 40,
+      "practicality": 67,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'struggle with + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "발음 때문에 어려움을 겪는다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm struggling with pronunciation."
+          ]
+        },
+        "50": {
+          "situationKo": "복잡한 데이터를 이해하는 데 애먹는다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm struggling with the complicated data."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_run_out_of",
+      "patternKey": "run_out_of",
+      "text": "We've run out of milk.",
+      "ko": "우유가 다 떨어졌어.",
+      "cefr": "B1",
+      "pattern": "run out of + noun",
+      "patternExplanation": "가지고 있던 자원이나 시간이 소진됨을 나타낸다.",
+      "youglishQuery": "run out of",
+      "difficulty": 36,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'run out of + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "배터리가 다 떨어졌다고 말해 보세요.",
+          "modelAnswers": [
+            "We've run out of battery power."
+          ]
+        },
+        "50": {
+          "situationKo": "회의 중 시간이 다 되어간다고 말해 보세요.",
+          "modelAnswers": [
+            "We're running out of time."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_come_up_with",
+      "patternKey": "come_up_with",
+      "text": "She came up with a great idea.",
+      "ko": "그녀는 좋은 아이디어를 생각해 냈어.",
+      "cefr": "B1",
+      "pattern": "come up with + noun",
+      "patternExplanation": "생각이나 해결책을 떠올려 제시한다.",
+      "youglishQuery": "came up with",
+      "difficulty": 47,
+      "practicality": 74,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'come up with + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "새 이름을 생각해 냈다고 말해 보세요.",
+          "modelAnswers": [
+            "I came up with a new name."
+          ]
+        },
+        "50": {
+          "situationKo": "어려운 문제의 해결책을 찾아냈다고 말해 보세요.",
+          "modelAnswers": [
+            "We came up with a solution to the problem."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_look_into",
+      "patternKey": "look_into",
+      "text": "I'll look into the problem tomorrow.",
+      "ko": "내일 그 문제를 조사해 볼게.",
+      "cefr": "B1",
+      "pattern": "look into + noun",
+      "patternExplanation": "문제나 상황을 자세히 조사하거나 확인한다.",
+      "youglishQuery": "look into",
+      "difficulty": 42,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'look into + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 오류의 원인을 알아보겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll look into what caused the error."
+          ]
+        },
+        "50": {
+          "situationKo": "예약 문제를 확인하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "We'll look into the reservation issue."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_catch_up_with",
+      "patternKey": "catch_up_with",
+      "text": "I need to catch up with my classmates.",
+      "ko": "동급생들 진도를 따라잡아야 해.",
+      "cefr": "B1",
+      "pattern": "catch up with + person/work",
+      "patternExplanation": "앞서가는 사람을 따라잡거나 밀린 일을 만회한다.",
+      "youglishQuery": "catch up with",
+      "difficulty": 46,
+      "practicality": 68,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'catch up with + person/work' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "밀린 이메일을 처리해야 한다고 말해 보세요.",
+          "modelAnswers": [
+            "I need to catch up with the rest of my team."
+          ]
+        },
+        "50": {
+          "situationKo": "휴가 다녀온 친구의 근황을 듣고 싶다고 말해 보세요.",
+          "modelAnswers": [
+            "I want to catch up with my friend after her trip."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_take_care_of",
+      "patternKey": "take_care_of",
+      "text": "Can you take care of the dog?",
+      "ko": "개를 돌봐 줄 수 있어?",
+      "cefr": "B1",
+      "pattern": "take care of + noun",
+      "patternExplanation": "사람이나 사물을 돌보거나 일을 처리한다.",
+      "youglishQuery": "take care of",
+      "difficulty": 32,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'take care of + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "내가 없는 동안 식물을 돌봐 달라고 부탁해 보세요.",
+          "modelAnswers": [
+            "Can you take care of my plants while I'm away?"
+          ]
+        },
+        "50": {
+          "situationKo": "그 문제는 내가 처리하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll take care of the problem."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    }
+  ]
+}

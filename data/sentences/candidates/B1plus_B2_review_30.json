@@ -1,0 +1,1117 @@
+{
+  "status": "editorial_candidates_unapproved",
+  "count": 30,
+  "notice": "Do not mix into production shards until reviewed.",
+  "sentences": [
+    {
+      "id": "sent_didnt_get_around_to",
+      "patternKey": "didnt_get_around_to",
+      "text": "I didn't get around to replying to your message.",
+      "ko": "네 메시지에 결국 답장을 못 했어.",
+      "cefr": "B2",
+      "pattern": "get around to + -ing",
+      "patternExplanation": "하려고 했던 일을 시간이 없거나 미뤄서 결국 실행하지 못했다고 말한다.",
+      "youglishQuery": "get around to",
+      "difficulty": 52,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'get around to + -ing' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "주말에 하려던 빨래를 결국 못 했다고 말해 보세요.",
+          "modelAnswers": [
+            "I didn't get around to doing the laundry."
+          ]
+        },
+        "50": {
+          "situationKo": "보고서를 확인하려 했으나 시간이 없어 못 했다고 말해 보세요.",
+          "modelAnswers": [
+            "I never got around to reviewing the report."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_slip_my_mind",
+      "patternKey": "slip_my_mind",
+      "text": "It completely slipped my mind.",
+      "ko": "완전히 깜빡했어.",
+      "cefr": "B1",
+      "pattern": "slip someone's mind",
+      "patternExplanation": "생각하지 못해 잊어버렸다는 뜻으로 단순 forget보다 회화적이다.",
+      "youglishQuery": "slipped my mind",
+      "difficulty": 46,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'slip someone's mind' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구 생일을 완전히 깜빡했다고 말해 보세요.",
+          "modelAnswers": [
+            "Your birthday completely slipped my mind."
+          ]
+        },
+        "50": {
+          "situationKo": "예약을 확인하려던 일을 깜빡했다고 사과해 보세요.",
+          "modelAnswers": [
+            "I'm sorry, it completely slipped my mind."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_could_have_sworn",
+      "patternKey": "could_have_sworn",
+      "text": "I could've sworn I left it here.",
+      "ko": "분명 여기에 뒀던 것 같은데.",
+      "cefr": "B2",
+      "pattern": "could have sworn + clause",
+      "patternExplanation": "확실하다고 생각했는데 현실은 다른 것 같을 때 놀라움을 담는다.",
+      "youglishQuery": "could have sworn",
+      "difficulty": 59,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'could have sworn + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "분명 문을 잠갔다고 기억한다고 말해 보세요.",
+          "modelAnswers": [
+            "I could've sworn I locked the door."
+          ]
+        },
+        "50": {
+          "situationKo": "친구가 오늘 온다고 했다고 확신했는데 아니라는 상황에서 말해 보세요.",
+          "modelAnswers": [
+            "I could've sworn you said you were coming today."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_put_finger_on",
+      "patternKey": "put_finger_on",
+      "text": "I can't quite put my finger on what's wrong.",
+      "ko": "뭐가 문제인지 정확히 짚어내지 못하겠어.",
+      "cefr": "B2",
+      "pattern": "can't quite put one's finger on + noun",
+      "patternExplanation": "이상하다는 느낌은 있지만 원인을 정확히 말하기 어려울 때 쓴다.",
+      "youglishQuery": "put my finger on",
+      "difficulty": 65,
+      "practicality": 68,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'can't quite put one's finger on + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "분위기가 이상하지만 원인을 정확히 말할 수 없다고 해 보세요.",
+          "modelAnswers": [
+            "I can't quite put my finger on why it feels different."
+          ]
+        },
+        "50": {
+          "situationKo": "어떤 부분이 불편한지 설명하기 어렵다고 말해 보세요.",
+          "modelAnswers": [
+            "I can't put my finger on what bothers me about it."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_go_about_ing",
+      "patternKey": "go_about_ing",
+      "text": "I don't know how to go about telling her.",
+      "ko": "그녀에게 어떻게 말을 꺼내야 할지 모르겠어.",
+      "cefr": "B2",
+      "pattern": "go about + -ing",
+      "patternExplanation": "어떤 일을 처리하거나 시작하는 구체적인 방법을 말한다.",
+      "youglishQuery": "how to go about",
+      "difficulty": 64,
+      "practicality": 67,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'go about + -ing' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "프로젝트를 어떻게 시작할지 모르겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not sure how to go about starting the project."
+          ]
+        },
+        "50": {
+          "situationKo": "상사에게 휴가를 요청하는 방법을 묻는 말을 만들어 보세요.",
+          "modelAnswers": [
+            "How should I go about asking for time off?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_get_at_point",
+      "patternKey": "get_at_point",
+      "text": "That's not what I was getting at.",
+      "ko": "내가 말하려던 뜻은 그게 아니야.",
+      "cefr": "B2",
+      "pattern": "what someone is getting at",
+      "patternExplanation": "상대가 이해하지 못한 요점이나 실제 의도를 가리킨다.",
+      "youglishQuery": "what I'm getting at",
+      "difficulty": 57,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'what someone is getting at' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "네 말의 핵심을 아직 모르겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not sure what you're getting at."
+          ]
+        },
+        "50": {
+          "situationKo": "내가 하려던 말이 결국 일정에 관한 거였다고 설명해 보세요.",
+          "modelAnswers": [
+            "What I was getting at was that we need more time."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_not_go_so_far_as_to",
+      "patternKey": "not_go_so_far_as_to",
+      "text": "I wouldn't go so far as to call it a failure.",
+      "ko": "그걸 실패라고까지 말하지는 않겠어.",
+      "cefr": "B2",
+      "pattern": "wouldn't go so far as to + verb",
+      "patternExplanation": "상대의 평가를 인정하더라도 그렇게 강하게 표현하지는 않겠다는 거리두기.",
+      "youglishQuery": "go so far as to",
+      "difficulty": 66,
+      "practicality": 66,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'wouldn't go so far as to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 영화가 지루하긴 해도 형편없다고까지 하진 않겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I wouldn't go so far as to say it was terrible."
+          ]
+        },
+        "50": {
+          "situationKo": "그 사람이 무례했다고까지 말할 필요는 없다고 해 보세요.",
+          "modelAnswers": [
+            "I wouldn't go so far as to call him rude."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_jump_to_conclusions",
+      "patternKey": "jump_to_conclusions",
+      "text": "I don't want to jump to conclusions.",
+      "ko": "성급하게 결론 내리고 싶지는 않아.",
+      "cefr": "B1",
+      "pattern": "jump to conclusions",
+      "patternExplanation": "정보가 부족할 때 서둘러 판단하는 것을 경계한다.",
+      "youglishQuery": "jump to conclusions",
+      "difficulty": 46,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'jump to conclusions' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이유를 알기 전까지 성급히 판단하지 말자고 말해 보세요.",
+          "modelAnswers": [
+            "Let's not jump to conclusions before we know why."
+          ]
+        },
+        "50": {
+          "situationKo": "상황이 아직 불분명하니 판단을 미루겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I don't want to jump to conclusions just yet."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_mean_for_to",
+      "patternKey": "mean_for_to",
+      "text": "I didn't mean for it to sound that way.",
+      "ko": "그렇게 들리게 하려던 건 아니었어.",
+      "cefr": "B2",
+      "pattern": "mean for + noun + to + verb",
+      "patternExplanation": "말이나 행동의 의도치 않은 결과를 설명하거나 사과할 때 유용하다.",
+      "youglishQuery": "didn't mean for it to",
+      "difficulty": 57,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'mean for + noun + to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 말이 상처가 되게 하려던 건 아니라고 사과해 보세요.",
+          "modelAnswers": [
+            "I didn't mean for that comment to hurt you."
+          ]
+        },
+        "50": {
+          "situationKo": "계획이 이렇게 복잡해질 줄은 몰랐다고 말해 보세요.",
+          "modelAnswers": [
+            "I never meant for the plan to get this complicated."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_now_that_you_mention_it",
+      "patternKey": "now_that_you_mention_it",
+      "text": "Now that you mention it, I do remember.",
+      "ko": "네가 말하니까 기억나네.",
+      "cefr": "B1",
+      "pattern": "now that you mention it",
+      "patternExplanation": "상대의 말이 계기가 되어 무언가를 떠올렸음을 자연스럽게 표현한다.",
+      "youglishQuery": "now that you mention it",
+      "difficulty": 47,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'now that you mention it' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "상대가 이름을 언급하자 그 사람을 본 기억이 난다고 말해 보세요.",
+          "modelAnswers": [
+            "Now that you mention it, I think I've met her."
+          ]
+        },
+        "50": {
+          "situationKo": "상대가 말하니 전에 비슷한 소식을 들었다고 말해 보세요.",
+          "modelAnswers": [
+            "Now that you mention it, I heard something about that."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_count_on_someone_ing",
+      "patternKey": "count_on_someone_ing",
+      "text": "I wouldn't count on him showing up on time.",
+      "ko": "그 사람이 제시간에 올 거라고 기대하진 않겠어.",
+      "cefr": "B2",
+      "pattern": "count on + someone + -ing",
+      "patternExplanation": "어떤 결과를 믿고 계획을 세워도 될지 기대 수준을 판단한다.",
+      "youglishQuery": "count on him",
+      "difficulty": 58,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'count on + someone + -ing' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "내일 비가 안 올 거라 기대하고 일정을 잡지는 말라고 해 보세요.",
+          "modelAnswers": [
+            "I wouldn't count on the weather staying dry."
+          ]
+        },
+        "50": {
+          "situationKo": "그 사람이 꼭 도와줄 거라고 기대하지 말라고 조언해 보세요.",
+          "modelAnswers": [
+            "Don't count on her being available."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_wish_past_perfect",
+      "patternKey": "wish_past_perfect",
+      "text": "I wish I'd thought of that sooner.",
+      "ko": "그걸 좀 더 일찍 생각했더라면 좋았을 텐데.",
+      "cefr": "B2",
+      "pattern": "wish + past perfect",
+      "patternExplanation": "과거에 이미 일어난 일에 대한 아쉬움이나 후회를 표현한다.",
+      "youglishQuery": "I wish I'd",
+      "difficulty": 52,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'wish + past perfect' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "지금보다 일찍 출발했으면 좋았겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I wish we'd left earlier."
+          ]
+        },
+        "50": {
+          "situationKo": "도움 요청을 미리 했더라면 좋았겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I wish I'd asked for help sooner."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_can_see_why",
+      "patternKey": "can_see_why",
+      "text": "I can see why you'd think that.",
+      "ko": "네가 그렇게 생각하는 이유는 알겠어.",
+      "cefr": "B1",
+      "pattern": "I can see why + clause",
+      "patternExplanation": "상대의 입장을 이해한다고 하면서도 완전한 동의는 아닐 수 있다.",
+      "youglishQuery": "I can see why",
+      "difficulty": 50,
+      "practicality": 81,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'I can see why + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구가 화난 이유를 이해한다고 말해 보세요.",
+          "modelAnswers": [
+            "I can see why you're upset."
+          ]
+        },
+        "50": {
+          "situationKo": "그 선택을 했던 이유를 이해하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I can see why you made that choice."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_dont_see_how",
+      "patternKey": "dont_see_how",
+      "text": "I don't see how that's going to help.",
+      "ko": "그게 어떻게 도움이 될지 모르겠어.",
+      "cefr": "B2",
+      "pattern": "I don't see how + clause",
+      "patternExplanation": "방법이나 효과가 납득되지 않을 때 완곡하게 의문을 나타낸다.",
+      "youglishQuery": "I don't see how",
+      "difficulty": 51,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'I don't see how + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "더 기다리는 것이 어떻게 해결책이 될지 모르겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I don't see how waiting longer will solve anything."
+          ]
+        },
+        "50": {
+          "situationKo": "그 방법이 시간을 절약할 것 같지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "I don't see how that's going to save us time."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_its_not_like",
+      "patternKey": "its_not_like",
+      "text": "It's not like I had much of a choice.",
+      "ko": "내게 선택의 여지가 많았던 것도 아니잖아.",
+      "cefr": "B2",
+      "pattern": "It's not like + clause",
+      "patternExplanation": "상대의 기대나 평가가 현실과 맞지 않는다는 뉘앙스를 전한다.",
+      "youglishQuery": "it's not like",
+      "difficulty": 55,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'It's not like + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그때 상황을 미리 알았던 것도 아니라고 설명해 보세요.",
+          "modelAnswers": [
+            "It's not like I knew what was going to happen."
+          ]
+        },
+        "50": {
+          "situationKo": "고의로 실수한 건 아니라는 뜻으로 말해 보세요.",
+          "modelAnswers": [
+            "It's not like I did it on purpose."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_not_entirely_convinced",
+      "patternKey": "not_entirely_convinced",
+      "text": "I'm not entirely convinced that's a good idea.",
+      "ko": "그게 좋은 생각인지 완전히 확신이 서지는 않아.",
+      "cefr": "B2",
+      "pattern": "not entirely convinced + clause",
+      "patternExplanation": "상대 의견을 정면 부정하지 않고 부드럽게 의구심을 표현한다.",
+      "youglishQuery": "not entirely convinced",
+      "difficulty": 54,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'not entirely convinced + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 계획이 성공할지 아직 확신하지 못한다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not entirely convinced the plan will work."
+          ]
+        },
+        "50": {
+          "situationKo": "설명을 들었지만 그 방법이 최선인지는 의문이라고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not entirely convinced this is the best approach."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_under_the_impression",
+      "patternKey": "under_the_impression",
+      "text": "I was under the impression that it was free.",
+      "ko": "나는 그게 무료인 줄 알았어.",
+      "cefr": "B2",
+      "pattern": "be under the impression that + clause",
+      "patternExplanation": "사실과 다를 수 있는 이전의 믿음이나 오해를 설명한다.",
+      "youglishQuery": "under the impression that",
+      "difficulty": 61,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be under the impression that + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "회의가 내일이라고 알고 있었다고 말해 보세요.",
+          "modelAnswers": [
+            "I was under the impression that the meeting was tomorrow."
+          ]
+        },
+        "50": {
+          "situationKo": "예약이 확인된 줄 알았다고 말해 보세요.",
+          "modelAnswers": [
+            "I was under the impression that our booking was confirmed."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_doesnt_necessarily_mean",
+      "patternKey": "doesnt_necessarily_mean",
+      "text": "That doesn't necessarily mean we have to cancel.",
+      "ko": "그렇다고 반드시 취소해야 한다는 뜻은 아니야.",
+      "cefr": "B2",
+      "pattern": "doesn't necessarily mean + clause",
+      "patternExplanation": "한 사실이 특정 결론을 반드시 의미하는 것은 아니라고 구분한다.",
+      "youglishQuery": "doesn't necessarily mean",
+      "difficulty": 55,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'doesn't necessarily mean + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "비싸다고 해서 더 좋은 것은 아니라고 말해 보세요.",
+          "modelAnswers": [
+            "That doesn't necessarily mean it's better."
+          ]
+        },
+        "50": {
+          "situationKo": "상대가 답이 없다고 거절했다는 의미는 아니라고 말해 보세요.",
+          "modelAnswers": [
+            "Just because she hasn't replied doesn't necessarily mean she's not interested."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_was_hoping_we_could",
+      "patternKey": "was_hoping_we_could",
+      "text": "I was hoping we could talk for a minute.",
+      "ko": "혹시 잠깐 이야기할 수 있을까 했어.",
+      "cefr": "B1",
+      "pattern": "I was hoping we could + verb",
+      "patternExplanation": "상대의 시간을 존중하며 조심스럽게 부탁하거나 제안한다.",
+      "youglishQuery": "I was hoping we could",
+      "difficulty": 48,
+      "practicality": 85,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'I was hoping we could + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "약속 시간을 조금 미룰 수 있을지 정중하게 물어보세요.",
+          "modelAnswers": [
+            "I was hoping we could push the meeting back a little."
+          ]
+        },
+        "50": {
+          "situationKo": "상대에게 이번 주 안에 통화할 수 있을지 물어보세요.",
+          "modelAnswers": [
+            "I was hoping we could have a quick call this week."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_didnt_realize_how_much",
+      "patternKey": "didnt_realize_how_much",
+      "text": "I didn't realize how much I'd miss it.",
+      "ko": "내가 그걸 이렇게 그리워할 줄 몰랐어.",
+      "cefr": "B2",
+      "pattern": "didn't realize how much + clause",
+      "patternExplanation": "예상보다 강한 감정이나 영향에 뒤늦게 놀랐음을 표현한다.",
+      "youglishQuery": "didn't realize how much",
+      "difficulty": 52,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'didn't realize how much + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이사를 하고 나서 예전 동네가 얼마나 그리운지 몰랐다고 말해 보세요.",
+          "modelAnswers": [
+            "I didn't realize how much I'd miss my old neighborhood."
+          ]
+        },
+        "50": {
+          "situationKo": "그 경험이 얼마나 도움이 됐는지 나중에야 깨달았다고 말해 보세요.",
+          "modelAnswers": [
+            "I didn't realize how much that experience had helped me."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_matter_of_time_before",
+      "patternKey": "matter_of_time_before",
+      "text": "It's only a matter of time before they find out.",
+      "ko": "그들이 알아내는 건 시간문제야.",
+      "cefr": "B2",
+      "pattern": "a matter of time before + clause",
+      "patternExplanation": "어떤 일이 결국 일어날 가능성이 매우 높음을 나타낸다.",
+      "youglishQuery": "a matter of time before",
+      "difficulty": 58,
+      "practicality": 71,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'a matter of time before + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그가 새 직장을 찾는 건 시간문제라고 말해 보세요.",
+          "modelAnswers": [
+            "It's only a matter of time before he finds a new job."
+          ]
+        },
+        "50": {
+          "situationKo": "사람들이 문제를 알아차릴 거라고 말해 보세요.",
+          "modelAnswers": [
+            "It's just a matter of time before people notice the problem."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_dont_feel_like_ing",
+      "patternKey": "dont_feel_like_ing",
+      "text": "I don't feel like going out tonight.",
+      "ko": "오늘 밤은 밖에 나갈 기분이 아니야.",
+      "cefr": "B1",
+      "pattern": "don't feel like + -ing",
+      "patternExplanation": "어떤 행동을 하고 싶은 기분인지 아닌지 자연스럽게 말한다.",
+      "youglishQuery": "don't feel like",
+      "difficulty": 37,
+      "practicality": 83,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'don't feel like + -ing' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "오늘은 요리할 기분이 아니라고 말해 보세요.",
+          "modelAnswers": [
+            "I don't feel like cooking tonight."
+          ]
+        },
+        "50": {
+          "situationKo": "상대의 초대에 아직 이야기하고 싶지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "I don't really feel like talking about it right now."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_wouldnt_hurt_to",
+      "patternKey": "wouldnt_hurt_to",
+      "text": "It wouldn't hurt to ask.",
+      "ko": "물어본다고 손해 볼 건 없잖아.",
+      "cefr": "B1",
+      "pattern": "it wouldn't hurt to + verb",
+      "patternExplanation": "작은 시도를 해 볼 만하다고 부드럽게 제안한다.",
+      "youglishQuery": "wouldn't hurt to",
+      "difficulty": 46,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'it wouldn't hurt to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "한 번 더 확인한다고 나쁠 건 없다고 말해 보세요.",
+          "modelAnswers": [
+            "It wouldn't hurt to double-check."
+          ]
+        },
+        "50": {
+          "situationKo": "대안도 생각해 보는 게 좋겠다고 제안해 보세요.",
+          "modelAnswers": [
+            "It wouldn't hurt to consider another option."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_caught_off_guard",
+      "patternKey": "caught_off_guard",
+      "text": "I was caught off guard by his reaction.",
+      "ko": "그 사람의 반응에 허를 찔렸어.",
+      "cefr": "B2",
+      "pattern": "be caught off guard by + noun",
+      "patternExplanation": "예상하지 못한 말이나 상황에 당황했음을 나타낸다.",
+      "youglishQuery": "caught off guard",
+      "difficulty": 58,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be caught off guard by + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "갑작스러운 질문에 당황했다고 말해 보세요.",
+          "modelAnswers": [
+            "I was caught off guard by the question."
+          ]
+        },
+        "50": {
+          "situationKo": "예상하지 못한 소식을 듣고 놀랐다고 말해 보세요.",
+          "modelAnswers": [
+            "The news really caught me off guard."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_second_thoughts_about",
+      "patternKey": "second_thoughts_about",
+      "text": "I'm having second thoughts about quitting.",
+      "ko": "그만두는 게 맞는지 다시 생각 중이야.",
+      "cefr": "B2",
+      "pattern": "have second thoughts about + noun/-ing",
+      "patternExplanation": "결심했던 일을 앞두고 망설이거나 재고하는 상태를 말한다.",
+      "youglishQuery": "having second thoughts",
+      "difficulty": 51,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have second thoughts about + noun/-ing' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "계약을 체결하기 전에 다시 생각하고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm having second thoughts about signing the contract."
+          ]
+        },
+        "50": {
+          "situationKo": "주말 여행 계획을 다시 고민하고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm starting to have second thoughts about the trip."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_make_the_most_of",
+      "patternKey": "make_the_most_of",
+      "text": "I'm trying to make the most of my time here.",
+      "ko": "여기 있는 시간을 최대한 알차게 보내려고 해.",
+      "cefr": "B1",
+      "pattern": "make the most of + noun",
+      "patternExplanation": "주어진 기회나 시간을 최대한 활용하는 태도를 말한다.",
+      "youglishQuery": "make the most of",
+      "difficulty": 47,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'make the most of + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "남은 휴가를 최대한 활용하고 싶다고 말해 보세요.",
+          "modelAnswers": [
+            "I want to make the most of my remaining vacation days."
+          ]
+        },
+        "50": {
+          "situationKo": "드문 기회를 최대한 활용하자고 권해 보세요.",
+          "modelAnswers": [
+            "Let's make the most of this opportunity."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_last_thing_i_want",
+      "patternKey": "last_thing_i_want",
+      "text": "The last thing I want is to make things worse.",
+      "ko": "내가 가장 원하지 않는 건 상황을 더 나쁘게 만드는 거야.",
+      "cefr": "B2",
+      "pattern": "the last thing I want is + noun/to-verb",
+      "patternExplanation": "특히 피하고 싶은 결과를 강조하면서 상대를 배려한다.",
+      "youglishQuery": "the last thing I want",
+      "difficulty": 56,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'the last thing I want is + noun/to-verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 부담을 주고 싶지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "The last thing I want is to put pressure on you."
+          ]
+        },
+        "50": {
+          "situationKo": "내 말 때문에 오해가 생기는 것은 원하지 않는다고 말해 보세요.",
+          "modelAnswers": [
+            "The last thing I want is for this to cause a misunderstanding."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_more_than_happy_to",
+      "patternKey": "more_than_happy_to",
+      "text": "I'd be more than happy to help.",
+      "ko": "기꺼이 도와드릴게요.",
+      "cefr": "B1",
+      "pattern": "be more than happy to + verb",
+      "patternExplanation": "도움이나 요청에 적극적이고 친절하게 응하는 정중한 표현이다.",
+      "youglishQuery": "more than happy to",
+      "difficulty": 43,
+      "practicality": 82,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be more than happy to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "상대에게 질문이 있으면 기꺼이 답하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'd be more than happy to answer any questions."
+          ]
+        },
+        "50": {
+          "situationKo": "필요하면 자료를 보내 주겠다고 정중하게 말해 보세요.",
+          "modelAnswers": [
+            "I'd be more than happy to send you the details."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_as_much_as_id_like_to",
+      "patternKey": "as_much_as_id_like_to",
+      "text": "As much as I'd like to, I can't make it.",
+      "ko": "정말 그러고 싶지만 갈 수는 없어.",
+      "cefr": "B2",
+      "pattern": "as much as I'd like to + clause",
+      "patternExplanation": "원하는 마음은 있으나 현실적인 이유로 불가능함을 완곡하게 말한다.",
+      "youglishQuery": "as much as I'd like to",
+      "difficulty": 57,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'as much as I'd like to + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "돕고 싶지만 시간이 없다고 말해 보세요.",
+          "modelAnswers": [
+            "As much as I'd like to help, I don't have the time."
+          ]
+        },
+        "50": {
+          "situationKo": "여행에 가고 싶지만 이번에는 못 간다고 말해 보세요.",
+          "modelAnswers": [
+            "As much as I'd love to go, I can't this time."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_come_across_as",
+      "patternKey": "come_across_as",
+      "text": "I don't want to come across as rude.",
+      "ko": "무례하게 보이고 싶지는 않아.",
+      "cefr": "B2",
+      "pattern": "come across as + adjective/noun",
+      "patternExplanation": "의도와 상관없이 타인에게 어떤 인상을 주는지 설명한다.",
+      "youglishQuery": "come across as",
+      "difficulty": 55,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'come across as + adjective/noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "너무 직접적으로 들리고 싶지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "I don't want to come across as too direct."
+          ]
+        },
+        "50": {
+          "situationKo": "그 사람이 자신만만하긴 하지만 거만하게 보이진 않는다고 말해 보세요.",
+          "modelAnswers": [
+            "He comes across as confident, not arrogant."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    }
+  ]
+}

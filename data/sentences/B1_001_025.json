@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "sentences": [
+    {
+      "id": "sent_have_been_meaning_to",
+      "patternKey": "have_been_meaning_to",
+      "text": "I've been meaning to call you.",
+      "ko": "너에게 전화하려고 계속 생각하고 있었어.",
+      "cefr": "B1",
+      "pattern": "have been meaning to + verb",
+      "patternExplanation": "이전부터 하려고 생각했지만 아직 실행하지 못한 일을 말한다.",
+      "youglishQuery": "I've been meaning to",
+      "difficulty": 43,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have been meaning to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 예전부터 물어보려던 것이 있다고 말을 꺼내 보세요.",
+          "modelAnswers": [
+            "I've been meaning to ask you something."
+          ]
+        },
+        "50": {
+          "situationKo": "오랫동안 해보려던 운동을 드디어 시작하려고 한다고 말해 보세요.",
+          "modelAnswers": [
+            "I've been meaning to start exercising again."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_supposed_to",
+      "patternKey": "be_supposed_to",
+      "text": "We're supposed to meet at six.",
+      "ko": "우리는 여섯 시에 만나기로 되어 있어.",
+      "cefr": "B1",
+      "pattern": "be supposed to + verb",
+      "patternExplanation": "예정·규칙·기대되는 행동을 말한다.",
+      "youglishQuery": "supposed to meet",
+      "difficulty": 39,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be supposed to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 내일까지 보고서를 제출하기로 되어 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm supposed to submit the report by tomorrow."
+          ]
+        },
+        "50": {
+          "situationKo": "가게 규칙상 여기서는 사진을 찍으면 안 된다고 말해 보세요.",
+          "modelAnswers": [
+            "We're not supposed to take pictures here."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_used_to",
+      "patternKey": "used_to",
+      "text": "I used to walk to school.",
+      "ko": "나는 예전에 걸어서 학교에 다녔어.",
+      "cefr": "B1",
+      "pattern": "used to + verb",
+      "patternExplanation": "과거의 습관이나 상태가 지금과 다름을 나타낸다.",
+      "youglishQuery": "I used to",
+      "difficulty": 34,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'used to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "예전에는 커피를 안 마셨다고 말해 보세요.",
+          "modelAnswers": [
+            "I didn't use to drink coffee."
+          ]
+        },
+        "50": {
+          "situationKo": "어릴 때 이 동네에 살았다고 말해 보세요.",
+          "modelAnswers": [
+            "I used to live in this neighborhood."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_used_to",
+      "patternKey": "be_used_to",
+      "text": "I'm used to getting up early.",
+      "ko": "나는 일찍 일어나는 데 익숙해.",
+      "cefr": "B1",
+      "pattern": "be used to + noun/gerund",
+      "patternExplanation": "이미 익숙한 상태를 나타낸다. used to 동사원형과 구분한다.",
+      "youglishQuery": "used to getting up",
+      "difficulty": 44,
+      "practicality": 72,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be used to + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "혼자 일하는 데 익숙하다고 설명해 보세요.",
+          "modelAnswers": [
+            "I'm used to working alone."
+          ]
+        },
+        "50": {
+          "situationKo": "시끄러운 환경에서 공부하는 데 익숙하다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm used to studying with some background noise."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_get_used_to",
+      "patternKey": "get_used_to",
+      "text": "You'll get used to the new schedule.",
+      "ko": "새 일정에 곧 익숙해질 거야.",
+      "cefr": "B1",
+      "pattern": "get used to + noun/gerund",
+      "patternExplanation": "시간이 지나면서 익숙해지는 변화를 나타낸다.",
+      "youglishQuery": "get used to",
+      "difficulty": 43,
+      "practicality": 71,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'get used to + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "새 업무 방식에 점차 익숙해지고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm getting used to the new system."
+          ]
+        },
+        "50": {
+          "situationKo": "처음엔 힘들겠지만 곧 그곳 생활에 익숙해질 거라고 위로해 보세요.",
+          "modelAnswers": [
+            "You'll get used to living there."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_would_rather",
+      "patternKey": "would_rather",
+      "text": "I'd rather stay home tonight.",
+      "ko": "오늘 밤은 차라리 집에 있고 싶어.",
+      "cefr": "B1",
+      "pattern": "would rather + verb",
+      "patternExplanation": "다른 선택지보다 한 행동을 더 선호함을 나타낸다.",
+      "youglishQuery": "I'd rather",
+      "difficulty": 39,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'would rather + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "차보다 걸어가는 편이 낫다고 말해 보세요.",
+          "modelAnswers": [
+            "I'd rather walk than take a taxi."
+          ]
+        },
+        "50": {
+          "situationKo": "지금 답하기보다 내일 이야기하고 싶다고 말해 보세요.",
+          "modelAnswers": [
+            "I'd rather talk about it tomorrow."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_prefer_to",
+      "patternKey": "prefer_to",
+      "text": "I prefer tea to coffee.",
+      "ko": "나는 커피보다 차를 더 좋아해.",
+      "cefr": "B1",
+      "pattern": "prefer A to B",
+      "patternExplanation": "두 대상 중 한쪽을 선호할 때 쓴다.",
+      "youglishQuery": "prefer tea to",
+      "difficulty": 30,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'prefer A to B' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "여행할 때 호텔보다 작은 숙소가 좋다고 말해 보세요.",
+          "modelAnswers": [
+            "I prefer small guesthouses to big hotels."
+          ]
+        },
+        "50": {
+          "situationKo": "일할 때 전화보다 이메일을 선호한다고 설명해 보세요.",
+          "modelAnswers": [
+            "I prefer emails to phone calls at work."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_would_like_to",
+      "patternKey": "would_like_to",
+      "text": "I'd like to ask a question.",
+      "ko": "질문 하나 하고 싶어요.",
+      "cefr": "B1",
+      "pattern": "would like to + verb",
+      "patternExplanation": "원하는 일을 정중하게 표현한다.",
+      "youglishQuery": "I'd like to",
+      "difficulty": 26,
+      "practicality": 88,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'would like to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "식당에서 주문하고 싶다고 정중하게 말해 보세요.",
+          "modelAnswers": [
+            "I'd like to order now."
+          ]
+        },
+        "50": {
+          "situationKo": "회의에서 의견을 하나 더 덧붙이고 싶다고 말해 보세요.",
+          "modelAnswers": [
+            "I'd like to add one more point."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_look_forward_to",
+      "patternKey": "look_forward_to",
+      "text": "I'm looking forward to seeing you.",
+      "ko": "널 만나기를 기대하고 있어.",
+      "cefr": "B1",
+      "pattern": "look forward to + noun/gerund",
+      "patternExplanation": "앞으로 일어날 일을 기대한다. to 뒤에 동명사가 올 수 있다.",
+      "youglishQuery": "looking forward to",
+      "difficulty": 42,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'look forward to + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "여행을 무척 기대하고 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm looking forward to our trip."
+          ]
+        },
+        "50": {
+          "situationKo": "새 팀과 함께 일하게 될 것을 기대한다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm looking forward to working with the new team."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_have_trouble_ing",
+      "patternKey": "have_trouble_ing",
+      "text": "I'm having trouble finding the address.",
+      "ko": "주소를 찾는 데 어려움을 겪고 있어.",
+      "cefr": "B1",
+      "pattern": "have trouble + gerund",
+      "patternExplanation": "어떤 일을 하는 데 어려움이 있음을 나타낸다.",
+      "youglishQuery": "having trouble",
+      "difficulty": 42,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have trouble + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "밤에 잠드는 데 어려움이 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm having trouble falling asleep."
+          ]
+        },
+        "50": {
+          "situationKo": "설명서를 이해하는 데 어려움이 있다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm having trouble understanding the instructions."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_it_takes_time_to",
+      "patternKey": "it_takes_time_to",
+      "text": "It takes me an hour to get there.",
+      "ko": "거기에 가는 데 한 시간이 걸려.",
+      "cefr": "B1",
+      "pattern": "it takes + person + time + to + verb",
+      "patternExplanation": "어떤 일에 드는 시간을 말한다.",
+      "youglishQuery": "it takes me",
+      "difficulty": 31,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'it takes + person + time + to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "학교까지 버스로 30분 걸린다고 말해 보세요.",
+          "modelAnswers": [
+            "It takes me thirty minutes to get to school by bus."
+          ]
+        },
+        "50": {
+          "situationKo": "새 기술을 배우는 데는 시간이 걸린다고 말해 보세요.",
+          "modelAnswers": [
+            "It takes time to learn a new skill."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_worth_ing",
+      "patternKey": "worth_ing",
+      "text": "It's worth giving it a try.",
+      "ko": "한번 시도해 볼 만한 가치가 있어.",
+      "cefr": "B1",
+      "pattern": "be worth + gerund",
+      "patternExplanation": "시간이나 노력을 들일 가치가 있음을 나타낸다.",
+      "youglishQuery": "worth giving it a try",
+      "difficulty": 45,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be worth + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 영화를 볼 만하다고 추천해 보세요.",
+          "modelAnswers": [
+            "That movie is worth watching."
+          ]
+        },
+        "50": {
+          "situationKo": "조금 돌아가더라도 그 박물관을 가볼 만하다고 말해 보세요.",
+          "modelAnswers": [
+            "The museum is worth visiting even if it's a bit far."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_no_point_in_ing",
+      "patternKey": "no_point_in_ing",
+      "text": "There's no point in arguing now.",
+      "ko": "지금 논쟁해 봐야 소용없어.",
+      "cefr": "B1",
+      "pattern": "there is no point in + gerund",
+      "patternExplanation": "특정 행동이 무의미하다고 말한다.",
+      "youglishQuery": "no point in",
+      "difficulty": 48,
+      "practicality": 56,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'there is no point in + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이미 결정된 일이라 걱정해도 소용없다고 말해 보세요.",
+          "modelAnswers": [
+            "There's no point in worrying about it now."
+          ]
+        },
+        "50": {
+          "situationKo": "아무도 안 들으면 계속 설명할 소용이 없다고 말해 보세요.",
+          "modelAnswers": [
+            "There's no point in explaining it if no one listens."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_cannot_help_ing",
+      "patternKey": "cannot_help_ing",
+      "text": "I can't help laughing when I see it.",
+      "ko": "그걸 보면 웃음이 나오는 걸 참을 수 없어.",
+      "cefr": "B1",
+      "pattern": "cannot help + gerund",
+      "patternExplanation": "자신도 모르게 어떤 행동을 하게 됨을 표현한다.",
+      "youglishQuery": "can't help laughing",
+      "difficulty": 50,
+      "practicality": 56,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'cannot help + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그 노래를 들으면 미소 짓게 된다고 말해 보세요.",
+          "modelAnswers": [
+            "I can't help smiling when I hear that song."
+          ]
+        },
+        "50": {
+          "situationKo": "그 소식을 듣고 걱정되는 걸 어쩔 수 없다고 말해 보세요.",
+          "modelAnswers": [
+            "I can't help worrying about the news."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_cannot_afford_to",
+      "patternKey": "cannot_afford_to",
+      "text": "I can't afford to buy a new laptop.",
+      "ko": "새 노트북을 살 여유가 없어.",
+      "cefr": "B1",
+      "pattern": "cannot afford to + verb",
+      "patternExplanation": "돈·시간·위험 등의 여유가 없음을 나타낸다.",
+      "youglishQuery": "can't afford to",
+      "difficulty": 38,
+      "practicality": 72,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'cannot afford to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이번 달에 휴가를 갈 경제적 여유가 없다고 말해 보세요.",
+          "modelAnswers": [
+            "I can't afford to go on vacation this month."
+          ]
+        },
+        "50": {
+          "situationKo": "이 프로젝트에서 또 실수할 여유가 없다고 말해 보세요.",
+          "modelAnswers": [
+            "We can't afford to make another mistake on this project."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_manage_to",
+      "patternKey": "manage_to",
+      "text": "We managed to catch the last train.",
+      "ko": "우리는 간신히 막차를 탔어.",
+      "cefr": "B1",
+      "pattern": "manage to + verb",
+      "patternExplanation": "어려움에도 불구하고 해낸 일을 말한다.",
+      "youglishQuery": "managed to",
+      "difficulty": 39,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'manage to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "늦었지만 제시간에 도착했다고 말해 보세요.",
+          "modelAnswers": [
+            "I managed to arrive on time."
+          ]
+        },
+        "50": {
+          "situationKo": "여러 번 시도한 끝에 파일을 복구했다고 말해 보세요.",
+          "modelAnswers": [
+            "We managed to recover the file."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_end_up_ing",
+      "patternKey": "end_up_ing",
+      "text": "We ended up staying longer than planned.",
+      "ko": "우리는 결국 계획보다 오래 머물렀어.",
+      "cefr": "B1",
+      "pattern": "end up + gerund",
+      "patternExplanation": "예상하지 않았던 최종 결과를 나타낸다.",
+      "youglishQuery": "ended up",
+      "difficulty": 47,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'end up + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "길을 잘못 들어 결국 한참 걸었다고 말해 보세요.",
+          "modelAnswers": [
+            "We ended up walking for an hour."
+          ]
+        },
+        "50": {
+          "situationKo": "여러 후보를 살펴보다 결국 그 아파트를 선택했다고 말해 보세요.",
+          "modelAnswers": [
+            "We ended up choosing that apartment."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_keep_ing",
+      "patternKey": "keep_ing",
+      "text": "He keeps asking the same question.",
+      "ko": "그는 계속 같은 질문을 해.",
+      "cefr": "B1",
+      "pattern": "keep + gerund",
+      "patternExplanation": "어떤 행동을 계속하거나 반복함을 말한다.",
+      "youglishQuery": "keeps asking",
+      "difficulty": 29,
+      "practicality": 71,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'keep + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "휴대폰이 계속 꺼진다고 말해 보세요.",
+          "modelAnswers": [
+            "My phone keeps turning off."
+          ]
+        },
+        "50": {
+          "situationKo": "누군가 회의 중 계속 말을 끊는다고 불평해 보세요.",
+          "modelAnswers": [
+            "He keeps interrupting me during meetings."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_put_off_ing",
+      "patternKey": "put_off_ing",
+      "text": "I've been putting off cleaning my room.",
+      "ko": "방 청소를 계속 미루고 있었어.",
+      "cefr": "B1",
+      "pattern": "put off + gerund",
+      "patternExplanation": "해야 할 일을 나중으로 미루다.",
+      "youglishQuery": "putting off",
+      "difficulty": 48,
+      "practicality": 69,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'put off + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "병원 예약을 미루고 있었다고 말해 보세요.",
+          "modelAnswers": [
+            "I've been putting off making a doctor's appointment."
+          ]
+        },
+        "50": {
+          "situationKo": "어려운 대화를 계속 미루면 안 된다고 말해 보세요.",
+          "modelAnswers": [
+            "We shouldn't keep putting off that conversation."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_make_sure_that",
+      "patternKey": "make_sure_that",
+      "text": "Make sure you lock the door.",
+      "ko": "문 잠그는 걸 꼭 확인해.",
+      "cefr": "B1",
+      "pattern": "make sure + clause",
+      "patternExplanation": "어떤 일이 확실히 이루어지도록 확인하라고 한다.",
+      "youglishQuery": "make sure you",
+      "difficulty": 32,
+      "practicality": 86,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'make sure + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "상대에게 출발 전에 배터리를 확인하라고 말해 보세요.",
+          "modelAnswers": [
+            "Make sure your phone is charged before you leave."
+          ]
+        },
+        "50": {
+          "situationKo": "회의 전에 모두가 자료를 받았는지 확인해 달라고 말해 보세요.",
+          "modelAnswers": [
+            "Please make sure everyone has the documents before the meeting."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_likely_to",
+      "patternKey": "be_likely_to",
+      "text": "It's likely to rain this afternoon.",
+      "ko": "오늘 오후에 비가 올 가능성이 높아.",
+      "cefr": "B1",
+      "pattern": "be likely to + verb",
+      "patternExplanation": "일어날 가능성이 높은 일을 말한다.",
+      "youglishQuery": "likely to",
+      "difficulty": 45,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be likely to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "길이 막힐 가능성이 높다고 말해 보세요.",
+          "modelAnswers": [
+            "Traffic is likely to be heavy."
+          ]
+        },
+        "50": {
+          "situationKo": "계획이 다음 주에 바뀔 가능성이 높다고 설명해 보세요.",
+          "modelAnswers": [
+            "The schedule is likely to change next week."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_unlikely_to",
+      "patternKey": "be_unlikely_to",
+      "text": "She's unlikely to change her mind.",
+      "ko": "그녀가 마음을 바꿀 가능성은 낮아.",
+      "cefr": "B1",
+      "pattern": "be unlikely to + verb",
+      "patternExplanation": "가능성이 낮은 일을 말한다.",
+      "youglishQuery": "unlikely to",
+      "difficulty": 46,
+      "practicality": 53,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be unlikely to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "오늘 회의가 일찍 끝날 것 같지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "The meeting is unlikely to finish early."
+          ]
+        },
+        "50": {
+          "situationKo": "이 오래된 기기가 곧 고장 나지는 않을 것 같다고 말해 보세요.",
+          "modelAnswers": [
+            "It's unlikely to break down soon."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_it_turns_out_that",
+      "patternKey": "it_turns_out_that",
+      "text": "It turns out that we were wrong.",
+      "ko": "알고 보니 우리가 틀렸어.",
+      "cefr": "B1",
+      "pattern": "it turns out that + clause",
+      "patternExplanation": "나중에 알게 된 예상 밖의 사실을 말한다.",
+      "youglishQuery": "it turns out that",
+      "difficulty": 46,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'it turns out that + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "알고 보니 그 가게는 월요일에 문을 닫는다고 말해 보세요.",
+          "modelAnswers": [
+            "It turns out that the shop is closed on Mondays."
+          ]
+        },
+        "50": {
+          "situationKo": "알고 보니 두 사람이 같은 학교를 다녔다고 말해 보세요.",
+          "modelAnswers": [
+            "It turns out that they went to the same school."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_as_far_as_i_know",
+      "patternKey": "as_far_as_i_know",
+      "text": "As far as I know, the store closes at nine.",
+      "ko": "내가 알기로는 그 가게가 아홉 시에 문을 닫아.",
+      "cefr": "B1",
+      "pattern": "as far as I know + clause",
+      "patternExplanation": "자신이 아는 범위 안에서 정보를 전한다.",
+      "youglishQuery": "as far as I know",
+      "difficulty": 39,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'as far as I know + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "내가 알기로는 내일 시험이 없다고 말해 보세요.",
+          "modelAnswers": [
+            "As far as I know, we don't have a test tomorrow."
+          ]
+        },
+        "50": {
+          "situationKo": "아는 한 그 계획은 아직 확정되지 않았다고 말해 보세요.",
+          "modelAnswers": [
+            "As far as I know, the plan hasn't been finalized yet."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_from_what_i_understand",
+      "patternKey": "from_what_i_understand",
+      "text": "From what I understand, the meeting has been canceled.",
+      "ko": "내가 이해하기로는 회의가 취소됐어.",
+      "cefr": "B1",
+      "pattern": "from what I understand + clause",
+      "patternExplanation": "들은 정보나 이해를 바탕으로 조심스럽게 말한다.",
+      "youglishQuery": "from what I understand",
+      "difficulty": 46,
+      "practicality": 58,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'from what I understand + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "이해한 바로는 신청서가 필요하다고 설명해 보세요.",
+          "modelAnswers": [
+            "From what I understand, we need to fill out a form."
+          ]
+        },
+        "50": {
+          "situationKo": "듣기로는 새 정책이 다음 달부터 적용된다고 말해 보세요.",
+          "modelAnswers": [
+            "From what I understand, the new policy starts next month."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    }
+  ]
+}

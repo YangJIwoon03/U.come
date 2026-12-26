@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "8b44556a0cc2b233",
+  "contentSha256": "8b44556a0cc2b2332bbc24368fbce7376d7b5c971abeeddfaca767985ed30fdc",
+  "editorialStatus": "prototype_unverified",
+  "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+  "scoreRubricVersion": "v1.4",
+  "difficultyWeights": {
+    "coreStructure": 40,
+    "meaningNuance": 25,
+    "sentenceGrammar": 20,
+    "vocabulary": 15
+  },
+  "practicalityGuide": "90+ reserved for nearly indispensable everyday patterns; editorial judgment, not corpus frequency.",
+  "source": "project-original examples; CEFR labels and scores provisional",
+  "totalSentences": 100,
+  "canonicalPatternCount": 100,
+  "shards": [
+    {
+      "path": "/data/sentences/B1_001_025.json",
+      "count": 25
+    },
+    {
+      "path": "/data/sentences/B1_026_050.json",
+      "count": 25
+    },
+    {
+      "path": "/data/sentences/B1_051_075.json",
+      "count": 25
+    },
+    {
+      "path": "/data/sentences/B1_076_100.json",
+      "count": 25
+    }
+  ]
+}

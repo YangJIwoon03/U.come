@@ -1,0 +1,48 @@
+name: Test and deploy English Pattern Lab
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check learning data and progression
+        run: |
+          python -m unittest discover -s tests -p 'test_*.py' -v
+          node --test frontend/tests/*.test.mjs
+      - name: Build public-only static site
+        env:
+          EPL_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          EPL_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: python scripts/build_static_site.py
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/site
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4

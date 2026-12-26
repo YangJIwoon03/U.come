@@ -8,6 +8,7 @@ __pycache__/
 seed_catalog.backup_*.psv
 node_modules/
 .coverage/
+# Generated website artifacts and local Supabase settings
 dist/
 supabase/.temp/
 supabase/.branches/

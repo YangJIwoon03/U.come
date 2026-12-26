@@ -1,0 +1,101 @@
+﻿index,pattern_key,text,difficulty,practicality
+1,have_been_meaning_to,I've been meaning to call you.,43,92
+2,be_supposed_to,We're supposed to meet at six.,39,91
+3,used_to,I used to walk to school.,34,90
+4,be_used_to,I'm used to getting up early.,44,84
+5,get_used_to,You'll get used to the new schedule.,43,83
+6,would_rather,I'd rather stay home tonight.,39,89
+7,prefer_to,I prefer tea to coffee.,30,82
+8,would_like_to,I'd like to ask a question.,26,96
+9,look_forward_to,I'm looking forward to seeing you.,42,91
+10,have_trouble_ing,I'm having trouble finding the address.,42,90
+11,it_takes_time_to,It takes me an hour to get there.,31,91
+12,worth_ing,It's worth giving it a try.,45,88
+13,no_point_in_ing,There's no point in arguing now.,48,68
+14,cannot_help_ing,I can't help laughing when I see it.,50,68
+15,cannot_afford_to,I can't afford to buy a new laptop.,38,84
+16,manage_to,We managed to catch the last train.,39,87
+17,end_up_ing,We ended up staying longer than planned.,47,87
+18,keep_ing,He keeps asking the same question.,29,83
+19,put_off_ing,I've been putting off cleaning my room.,48,81
+20,make_sure_that,Make sure you lock the door.,32,95
+21,be_likely_to,It's likely to rain this afternoon.,45,82
+22,be_unlikely_to,She's unlikely to change her mind.,46,65
+23,it_turns_out_that,It turns out that we were wrong.,46,91
+24,as_far_as_i_know,"As far as I know, the store closes at nine.",39,89
+25,from_what_i_understand,"From what I understand, the meeting has been canceled.",52,64
+26,it_depends_on,It depends on the weather.,27,95
+27,be_up_to,It's up to you to decide.,38,85
+28,have_no_idea,I have no idea what happened.,29,92
+29,have_a_feeling_that,I have a feeling that something is wrong.,41,77
+30,not_sure_whether,I'm not sure whether I can come.,43,85
+31,i_wonder_if,I wonder if she's free tomorrow.,34,92
+32,do_you_mind_if,Do you mind if I open the window?,36,90
+33,would_you_mind_ing,Would you mind speaking more slowly?,45,88
+34,is_it_okay_if,Is it okay if I leave early?,31,86
+35,could_you_let_me_know,Could you let me know when you arrive?,37,95
+36,do_you_happen_to,Do you happen to know his number?,46,78
+37,how_come,How come you're still here?,39,76
+38,what_if,What if we miss the train?,35,91
+39,why_dont_we,Why don't we take a short break?,28,92
+40,how_about_ing,How about meeting after work?,29,89
+41,might_as_well,We might as well leave now.,54,61
+42,would_it_be_possible_to,Would it be possible to change the date?,48,63
+43,if_i_were_you,"If I were you, I'd wait a little longer.",47,87
+44,unless,We won't leave unless everyone is ready.,43,82
+45,as_long_as,You can borrow it as long as you return it tomorrow.,42,84
+46,in_case,Take an umbrella in case it rains.,38,86
+47,even_though,"Even though I was tired, I kept working.",39,80
+48,despite_ing,"Despite feeling nervous, she gave a great speech.",51,58
+49,no_matter_what,I'll support you no matter what happens.,42,79
+50,so_that,I wrote it down so that I wouldn't forget.,44,87
+51,too_adj_to,It's too late to change the plan.,32,85
+52,adj_enough_to,She's old enough to travel alone.,32,76
+53,so_adj_that,The movie was so good that I watched it twice.,37,80
+54,such_a_that,It was such a busy day that I skipped lunch.,53,54
+55,the_more_the_more,"The more I practice, the more confident I feel.",54,81
+56,not_as_as,This one isn't as expensive as that one.,31,79
+57,far_more_than,This task is far more difficult than I expected.,44,69
+58,neither_nor,Neither my brother nor I knew the answer.,45,56
+59,either_or,We can either walk or take the bus.,33,84
+60,not_only_but_also,She's not only smart but also kind.,46,78
+61,the_reason_why,The reason why I left early was that I felt sick.,51,76
+62,what_matters_is,What matters is how you handle it.,47,79
+63,what_i_like_about,What I like about this place is the atmosphere.,47,81
+64,one_of_the_reasons,One of the reasons I moved was the commute.,48,63
+65,i_find_it_adj_to,I find it hard to focus in noisy places.,47,83
+66,it_makes_me_feel,This song makes me feel relaxed.,37,84
+67,i_cant_believe_that,I can't believe we won the game.,35,83
+68,be_about_to,I was about to call you.,32,91
+69,just_in_time_to,We arrived just in time to catch the train.,40,67
+70,by_the_time,"By the time I got there, the shop had closed.",53,79
+71,as_soon_as,I'll text you as soon as I get home.,34,94
+72,ever_since,I've felt better ever since I changed my routine.,50,76
+73,no_longer,I no longer work there.,35,71
+74,not_anymore,I don't live there anymore.,30,89
+75,have_something_done,I had my phone repaired yesterday.,55,77
+76,get_something_done,I need to get this report finished today.,54,82
+77,have_someone_do,I'll have my assistant send you the file.,54,59
+78,let_someone_do,My parents let me stay out late.,31,89
+79,make_someone_do,The news made me change my mind.,40,84
+80,ask_someone_to,I asked him to wait outside.,31,92
+81,remind_someone_to,Please remind me to pay the bill.,35,87
+82,warn_someone_not_to,She warned me not to touch it.,43,65
+83,be_told_to,We were told to wait in the lobby.,43,69
+84,be_allowed_to,Are we allowed to park here?,37,85
+85,be_able_to,I won't be able to join tomorrow.,31,93
+86,have_to_do_with,This problem has nothing to do with you.,48,80
+87,take_into_account,We need to take the cost into account.,52,81
+88,make_a_difference,Even a small change can make a difference.,36,86
+89,make_up_mind,I haven't made up my mind yet.,44,87
+90,be_in_charge_of,Who's in charge of this project?,43,83
+91,be_responsible_for,I'm responsible for checking the schedule.,42,90
+92,be_familiar_with,Are you familiar with this software?,38,78
+93,be_interested_in,I'm interested in learning Spanish.,29,85
+94,be_good_at,She's good at solving problems.,28,83
+95,struggle_with,I'm struggling with this assignment.,40,79
+96,run_out_of,We've run out of milk.,36,89
+97,come_up_with,She came up with a great idea.,47,86
+98,look_into,I'll look into the problem tomorrow.,42,82
+99,catch_up_with,I need to catch up with my classmates.,46,80
+100,take_care_of,Can you take care of the dog?,32,91

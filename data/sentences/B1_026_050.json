@@ -1,0 +1,930 @@
+{
+  "schemaVersion": 1,
+  "sentences": [
+    {
+      "id": "sent_it_depends_on",
+      "patternKey": "it_depends_on",
+      "text": "It depends on the weather.",
+      "ko": "그건 날씨에 달려 있어.",
+      "cefr": "B1",
+      "pattern": "it depends on + noun",
+      "patternExplanation": "조건에 따라 결과가 달라짐을 나타낸다.",
+      "youglishQuery": "it depends on",
+      "difficulty": 27,
+      "practicality": 85,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'it depends on + noun' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "참석할지는 일정에 달렸다고 말해 보세요.",
+          "modelAnswers": [
+            "It depends on my schedule."
+          ]
+        },
+        "50": {
+          "situationKo": "어떤 방식을 택할지는 예산에 달려 있다고 설명해 보세요.",
+          "modelAnswers": [
+            "It depends on the budget."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_be_up_to",
+      "patternKey": "be_up_to",
+      "text": "It's up to you to decide.",
+      "ko": "결정은 네게 달려 있어.",
+      "cefr": "B1",
+      "pattern": "be up to + person",
+      "patternExplanation": "결정이나 책임이 누구에게 있는지 말한다.",
+      "youglishQuery": "it's up to you",
+      "difficulty": 38,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be up to + person' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "오늘 어디서 먹을지 친구에게 맡긴다고 말해 보세요.",
+          "modelAnswers": [
+            "It's up to you where we eat today."
+          ]
+        },
+        "50": {
+          "situationKo": "최종 선택은 팀장에게 달렸다고 말해 보세요.",
+          "modelAnswers": [
+            "The final choice is up to the team leader."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_have_no_idea",
+      "patternKey": "have_no_idea",
+      "text": "I have no idea what happened.",
+      "ko": "무슨 일이 일어났는지 전혀 모르겠어.",
+      "cefr": "B1",
+      "pattern": "have no idea + question clause",
+      "patternExplanation": "어떤 사실을 전혀 모른다고 말한다.",
+      "youglishQuery": "I have no idea",
+      "difficulty": 29,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have no idea + question clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그가 왜 화났는지 전혀 모른다고 말해 보세요.",
+          "modelAnswers": [
+            "I have no idea why he's upset."
+          ]
+        },
+        "50": {
+          "situationKo": "여기에 어떻게 도착했는지 전혀 모르겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I have no idea how we got here."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_have_a_feeling_that",
+      "patternKey": "have_a_feeling_that",
+      "text": "I have a feeling that something is wrong.",
+      "ko": "뭔가 잘못됐다는 느낌이 들어.",
+      "cefr": "B1",
+      "pattern": "have a feeling that + clause",
+      "patternExplanation": "확실한 근거 없이 직감이나 예감을 말한다.",
+      "youglishQuery": "have a feeling that",
+      "difficulty": 41,
+      "practicality": 65,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'have a feeling that + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "그가 오늘 늦을 것 같다는 느낌이 든다고 말해 보세요.",
+          "modelAnswers": [
+            "I have a feeling that he'll be late today."
+          ]
+        },
+        "50": {
+          "situationKo": "이번 계획이 잘 풀릴 것 같다는 예감이 든다고 말해 보세요.",
+          "modelAnswers": [
+            "I have a feeling that this plan will work."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_not_sure_whether",
+      "patternKey": "not_sure_whether",
+      "text": "I'm not sure whether I can come.",
+      "ko": "내가 갈 수 있을지 확실하지 않아.",
+      "cefr": "B1",
+      "pattern": "be not sure whether + clause",
+      "patternExplanation": "두 가능성 사이에서 확신하지 못함을 말한다.",
+      "youglishQuery": "not sure whether",
+      "difficulty": 43,
+      "practicality": 73,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'be not sure whether + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "참가할 수 있을지 모르겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not sure whether I can join."
+          ]
+        },
+        "50": {
+          "situationKo": "새 제품이 출시됐는지 확실하지 않다고 말해 보세요.",
+          "modelAnswers": [
+            "I'm not sure whether the new product is out yet."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_i_wonder_if",
+      "patternKey": "i_wonder_if",
+      "text": "I wonder if she's free tomorrow.",
+      "ko": "그녀가 내일 시간이 있을지 궁금해.",
+      "cefr": "B1",
+      "pattern": "I wonder if + clause",
+      "patternExplanation": "어떤 사실이 궁금하거나 조심스럽게 제안한다.",
+      "youglishQuery": "I wonder if",
+      "difficulty": 34,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'I wonder if + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "도서관이 아직 열려 있는지 궁금하다고 말해 보세요.",
+          "modelAnswers": [
+            "I wonder if the library is still open."
+          ]
+        },
+        "50": {
+          "situationKo": "이 방법이 효과가 있을지 궁금하다고 말해 보세요.",
+          "modelAnswers": [
+            "I wonder if this approach will work."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_do_you_mind_if",
+      "patternKey": "do_you_mind_if",
+      "text": "Do you mind if I open the window?",
+      "ko": "창문을 열어도 될까요?",
+      "cefr": "B1",
+      "pattern": "do you mind if + clause",
+      "patternExplanation": "상대방에게 정중하게 허락을 구한다.",
+      "youglishQuery": "do you mind if",
+      "difficulty": 36,
+      "practicality": 78,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'do you mind if + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "여기 앉아도 되는지 물어보세요.",
+          "modelAnswers": [
+            "Do you mind if I sit here?"
+          ]
+        },
+        "50": {
+          "situationKo": "잠깐 통화해도 되는지 정중하게 물어보세요.",
+          "modelAnswers": [
+            "Do you mind if I make a quick call?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_would_you_mind_ing",
+      "patternKey": "would_you_mind_ing",
+      "text": "Would you mind speaking more slowly?",
+      "ko": "좀 더 천천히 말씀해 주시겠어요?",
+      "cefr": "B1",
+      "pattern": "would you mind + gerund",
+      "patternExplanation": "상대에게 행동을 정중하게 요청한다.",
+      "youglishQuery": "would you mind",
+      "difficulty": 45,
+      "practicality": 76,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'would you mind + gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "문을 닫아달라고 정중히 부탁해 보세요.",
+          "modelAnswers": [
+            "Would you mind closing the door?"
+          ]
+        },
+        "50": {
+          "situationKo": "문서를 한 번 더 확인해 달라고 부탁해 보세요.",
+          "modelAnswers": [
+            "Would you mind checking the document once more?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_is_it_okay_if",
+      "patternKey": "is_it_okay_if",
+      "text": "Is it okay if I leave early?",
+      "ko": "제가 일찍 가도 괜찮을까요?",
+      "cefr": "B1",
+      "pattern": "is it okay if + clause",
+      "patternExplanation": "허락이나 동의를 비교적 부드럽게 요청한다.",
+      "youglishQuery": "is it okay if",
+      "difficulty": 31,
+      "practicality": 74,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'is it okay if + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "충전기를 잠깐 써도 되는지 물어보세요.",
+          "modelAnswers": [
+            "Is it okay if I use your charger for a minute?"
+          ]
+        },
+        "50": {
+          "situationKo": "회의를 녹음해도 되는지 물어보세요.",
+          "modelAnswers": [
+            "Is it okay if I record the meeting?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_could_you_let_me_know",
+      "patternKey": "could_you_let_me_know",
+      "text": "Could you let me know when you arrive?",
+      "ko": "도착하면 알려줄 수 있어요?",
+      "cefr": "B1",
+      "pattern": "could you let me know + clause",
+      "patternExplanation": "상대에게 정보를 알려 달라고 정중히 요청한다.",
+      "youglishQuery": "could you let me know",
+      "difficulty": 37,
+      "practicality": 86,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'could you let me know + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "회의 시간이 바뀌면 알려 달라고 부탁해 보세요.",
+          "modelAnswers": [
+            "Could you let me know if the meeting time changes?"
+          ]
+        },
+        "50": {
+          "situationKo": "검토가 끝나면 알려 달라고 정중히 부탁해 보세요.",
+          "modelAnswers": [
+            "Could you let me know when you've finished reviewing it?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_do_you_happen_to",
+      "patternKey": "do_you_happen_to",
+      "text": "Do you happen to know his number?",
+      "ko": "혹시 그의 전화번호를 알고 있어요?",
+      "cefr": "B1",
+      "pattern": "do you happen to + verb",
+      "patternExplanation": "우연히 알고 있거나 가능한지 조심스럽게 묻는다.",
+      "youglishQuery": "do you happen to",
+      "difficulty": 46,
+      "practicality": 66,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'do you happen to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "혹시 근처에 약국이 있는지 아는지 물어보세요.",
+          "modelAnswers": [
+            "Do you happen to know if there's a pharmacy nearby?"
+          ]
+        },
+        "50": {
+          "situationKo": "혹시 여분의 펜을 갖고 있는지 물어보세요.",
+          "modelAnswers": [
+            "Do you happen to have a spare pen?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_how_come",
+      "patternKey": "how_come",
+      "text": "How come you're still here?",
+      "ko": "어떻게 아직 여기 있어?",
+      "cefr": "B1",
+      "pattern": "how come + clause",
+      "patternExplanation": "이유를 구어체로 묻는다. 뒤에 평서문 어순이 흔하다.",
+      "youglishQuery": "how come",
+      "difficulty": 39,
+      "practicality": 64,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'how come + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "왜 그렇게 일찍 일어났는지 물어보세요.",
+          "modelAnswers": [
+            "How come you woke up so early?"
+          ]
+        },
+        "50": {
+          "situationKo": "왜 아무도 그 사실을 말하지 않았는지 물어보세요.",
+          "modelAnswers": [
+            "How come nobody told me about it?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_what_if",
+      "patternKey": "what_if",
+      "text": "What if we miss the train?",
+      "ko": "기차를 놓치면 어떡하지?",
+      "cefr": "B1",
+      "pattern": "what if + clause",
+      "patternExplanation": "가능한 상황이나 걱정, 대안을 제기한다.",
+      "youglishQuery": "what if we",
+      "difficulty": 35,
+      "practicality": 79,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'what if + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "비가 오면 어떡할지 친구에게 물어보세요.",
+          "modelAnswers": [
+            "What if it rains?"
+          ]
+        },
+        "50": {
+          "situationKo": "이 계획이 실패하면 어떻게 될지 말해 보세요.",
+          "modelAnswers": [
+            "What if our plan doesn't work?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_why_dont_we",
+      "patternKey": "why_dont_we",
+      "text": "Why don't we take a short break?",
+      "ko": "잠깐 쉬는 게 어때?",
+      "cefr": "B1",
+      "pattern": "why don't we + verb",
+      "patternExplanation": "함께 할 일을 제안한다.",
+      "youglishQuery": "why don't we",
+      "difficulty": 28,
+      "practicality": 80,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'why don't we + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "지금 점심을 먹으러 가자고 제안해 보세요.",
+          "modelAnswers": [
+            "Why don't we grab lunch now?"
+          ]
+        },
+        "50": {
+          "situationKo": "다른 해결책을 시험해 보자고 제안해 보세요.",
+          "modelAnswers": [
+            "Why don't we try another solution?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_how_about_ing",
+      "patternKey": "how_about_ing",
+      "text": "How about meeting after work?",
+      "ko": "퇴근 후에 만나는 게 어때?",
+      "cefr": "B1",
+      "pattern": "how about + noun/gerund",
+      "patternExplanation": "대안이나 계획을 제안한다.",
+      "youglishQuery": "how about meeting",
+      "difficulty": 29,
+      "practicality": 77,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'how about + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "주말에 등산하는 게 어떠냐고 제안해 보세요.",
+          "modelAnswers": [
+            "How about going hiking this weekend?"
+          ]
+        },
+        "50": {
+          "situationKo": "먼저 간단한 시제품을 만드는 게 어떠냐고 말해 보세요.",
+          "modelAnswers": [
+            "How about building a simple prototype first?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_might_as_well",
+      "patternKey": "might_as_well",
+      "text": "We might as well leave now.",
+      "ko": "이왕 이렇게 된 거 지금 떠나는 게 낫겠어.",
+      "cefr": "B1",
+      "pattern": "might as well + verb",
+      "patternExplanation": "다른 좋은 대안이 없어 그 행동을 선택함을 나타낸다.",
+      "youglishQuery": "might as well",
+      "difficulty": 54,
+      "practicality": 49,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'might as well + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "기다리는 김에 커피나 마시자고 말해 보세요.",
+          "modelAnswers": [
+            "We might as well get some coffee while we wait."
+          ]
+        },
+        "50": {
+          "situationKo": "이미 여기까지 왔으니 끝까지 가보자고 말해 보세요.",
+          "modelAnswers": [
+            "We might as well keep going since we're already here."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_would_it_be_possible_to",
+      "patternKey": "would_it_be_possible_to",
+      "text": "Would it be possible to change the date?",
+      "ko": "날짜를 바꾸는 게 가능할까요?",
+      "cefr": "B1",
+      "pattern": "would it be possible to + verb",
+      "patternExplanation": "상대에게 매우 정중하게 가능성을 묻는다.",
+      "youglishQuery": "would it be possible to",
+      "difficulty": 48,
+      "practicality": 51,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'would it be possible to + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "예약 시간을 늦출 수 있는지 문의해 보세요.",
+          "modelAnswers": [
+            "Would it be possible to move the reservation to a later time?"
+          ]
+        },
+        "50": {
+          "situationKo": "작업 마감일을 하루 연장할 수 있는지 요청해 보세요.",
+          "modelAnswers": [
+            "Would it be possible to extend the deadline by one day?"
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_if_i_were_you",
+      "patternKey": "if_i_were_you",
+      "text": "If I were you, I'd wait a little longer.",
+      "ko": "내가 너라면 조금 더 기다리겠어.",
+      "cefr": "B1",
+      "pattern": "if I were you, I would + verb",
+      "patternExplanation": "상대에게 자신의 입장에서 조언한다.",
+      "youglishQuery": "if I were you",
+      "difficulty": 47,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'if I were you, I would + verb' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "친구에게 그 제안을 받아들이라고 조언해 보세요.",
+          "modelAnswers": [
+            "If I were you, I'd accept the offer."
+          ]
+        },
+        "50": {
+          "situationKo": "무리한 일정이라면 하루 쉬라고 조언해 보세요.",
+          "modelAnswers": [
+            "If I were you, I'd take a day off."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_unless",
+      "patternKey": "unless",
+      "text": "We won't leave unless everyone is ready.",
+      "ko": "모두 준비되지 않으면 출발하지 않을 거야.",
+      "cefr": "B1",
+      "pattern": "unless + clause",
+      "patternExplanation": "어떤 조건이 충족되지 않으면 결과가 달라짐을 나타낸다.",
+      "youglishQuery": "unless everyone",
+      "difficulty": 43,
+      "practicality": 70,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'unless + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "비가 오지 않으면 산책하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll go for a walk unless it rains."
+          ]
+        },
+        "50": {
+          "situationKo": "더 좋은 대안이 없으면 현재 계획을 유지하겠다고 말해 보세요.",
+          "modelAnswers": [
+            "We'll stick to the current plan unless we find a better option."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_as_long_as",
+      "patternKey": "as_long_as",
+      "text": "You can borrow it as long as you return it tomorrow.",
+      "ko": "내일까지 돌려준다면 빌려도 돼.",
+      "cefr": "B1",
+      "pattern": "as long as + clause",
+      "patternExplanation": "조건이 충족되는 한 허용되거나 가능함을 표현한다.",
+      "youglishQuery": "as long as you",
+      "difficulty": 42,
+      "practicality": 72,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'as long as + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "조용히 한다면 여기서 공부해도 된다고 말해 보세요.",
+          "modelAnswers": [
+            "You can study here as long as you're quiet."
+          ]
+        },
+        "50": {
+          "situationKo": "약속을 지키는 한 믿겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll trust you as long as you keep your promise."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_in_case",
+      "patternKey": "in_case",
+      "text": "Take an umbrella in case it rains.",
+      "ko": "비가 올지 모르니 우산을 가져가.",
+      "cefr": "B1",
+      "pattern": "in case + clause",
+      "patternExplanation": "발생할지도 모르는 상황에 대비한다.",
+      "youglishQuery": "in case it rains",
+      "difficulty": 38,
+      "practicality": 74,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'in case + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "길을 잃을 경우를 대비해 지도를 저장하라고 말해 보세요.",
+          "modelAnswers": [
+            "Save the map in case you get lost."
+          ]
+        },
+        "50": {
+          "situationKo": "인터넷이 안 될 수도 있으니 파일을 미리 내려받으라고 말해 보세요.",
+          "modelAnswers": [
+            "Download the file in case the internet goes down."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_even_though",
+      "patternKey": "even_though",
+      "text": "Even though I was tired, I kept working.",
+      "ko": "피곤했지만 계속 일했어.",
+      "cefr": "B1",
+      "pattern": "even though + clause",
+      "patternExplanation": "사실과 반대되는 결과를 강조한다.",
+      "youglishQuery": "even though I",
+      "difficulty": 39,
+      "practicality": 68,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'even though + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "날씨가 추웠지만 밖에 나갔다고 말해 보세요.",
+          "modelAnswers": [
+            "Even though it was cold, I went outside."
+          ]
+        },
+        "50": {
+          "situationKo": "준비 시간이 부족했지만 발표를 잘 마쳤다고 말해 보세요.",
+          "modelAnswers": [
+            "Even though we had little time to prepare, the presentation went well."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_despite_ing",
+      "patternKey": "despite_ing",
+      "text": "Despite feeling nervous, she gave a great speech.",
+      "ko": "긴장했지만 그녀는 훌륭한 연설을 했어.",
+      "cefr": "B1",
+      "pattern": "despite + noun/gerund",
+      "patternExplanation": "불리한 상황에도 불구한 결과를 나타낸다.",
+      "youglishQuery": "despite feeling",
+      "difficulty": 51,
+      "practicality": 46,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'despite + noun/gerund' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "비가 많이 왔지만 경기를 했다고 말해 보세요.",
+          "modelAnswers": [
+            "Despite the heavy rain, we played the game."
+          ]
+        },
+        "50": {
+          "situationKo": "처음에는 어려웠지만 끝까지 해냈다고 말해 보세요.",
+          "modelAnswers": [
+            "Despite having a difficult start, we finished the project."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_no_matter_what",
+      "patternKey": "no_matter_what",
+      "text": "I'll support you no matter what happens.",
+      "ko": "무슨 일이 생기든 널 응원할게.",
+      "cefr": "B1",
+      "pattern": "no matter what + clause",
+      "patternExplanation": "상황이 어떻게 바뀌어도 결과가 같음을 나타낸다.",
+      "youglishQuery": "no matter what happens",
+      "difficulty": 42,
+      "practicality": 67,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'no matter what + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "어떤 일이 있어도 약속을 지키겠다고 말해 보세요.",
+          "modelAnswers": [
+            "I'll keep my promise no matter what happens."
+          ]
+        },
+        "50": {
+          "situationKo": "얼마나 시간이 걸리든 끝내겠다고 다짐해 보세요.",
+          "modelAnswers": [
+            "I'll keep trying no matter what happens."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    },
+    {
+      "id": "sent_so_that",
+      "patternKey": "so_that",
+      "text": "I wrote it down so that I wouldn't forget.",
+      "ko": "잊지 않으려고 적어뒀어.",
+      "cefr": "B1",
+      "pattern": "so that + clause",
+      "patternExplanation": "행동의 목적을 설명한다.",
+      "youglishQuery": "so that I",
+      "difficulty": 44,
+      "practicality": 75,
+      "scoreMethod": "editorial_recalibrated_v1_4_not_corpus_measured",
+      "scoreRubricVersion": "v1.4",
+      "scoreReason": {
+        "difficulty": "핵심 표현 구조 40%, 의미·뉘앙스 25%, 문장 전체 문법 20%, 어휘 15%를 기준으로 한 편집 평가(코퍼스 실측 아님).",
+        "practicality": "'so that + clause' 표현의 일상 필요성과 다른 상황에서의 재사용 가능성을 고려해 v1.4에서 보정한 편집 평가(실측 아님)."
+      },
+      "reviewPrompts": {
+        "7": {
+          "situationKo": "모두가 볼 수 있도록 화면을 공유했다고 말해 보세요.",
+          "modelAnswers": [
+            "I shared my screen so that everyone could see it."
+          ]
+        },
+        "50": {
+          "situationKo": "동료가 이해할 수 있도록 쉽게 설명했다고 말해 보세요.",
+          "modelAnswers": [
+            "I explained it simply so that my colleague could understand."
+          ]
+        }
+      },
+      "source": {
+        "type": "original_editorial_example",
+        "license": "project_original",
+        "needsNativeSpeakerReview": true
+      }
+    }
+  ]
+}

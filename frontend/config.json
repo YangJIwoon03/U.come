@@ -1,0 +1,6 @@
+{
+  "mode": "local",
+  "supabaseUrl": "",
+  "publishableKey": "",
+  "apiFunction": "study-api"
+}

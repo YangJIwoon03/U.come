@@ -1,0 +1,439 @@
+{
+  "schemaVersion": 1,
+  "status": "editorial_seed_only_no_corpus_statistics",
+  "note": "관계는 사람이 선별한 연결 후보이며 raw_frequency/logdice 수치를 만들지 않았습니다. 실제 지도에 빈도/확률이라고 표시하면 안 됩니다.",
+  "words": [
+    {
+      "lemma": "responsibility",
+      "pos": "noun"
+    },
+    {
+      "lemma": "take",
+      "pos": "verb"
+    },
+    {
+      "lemma": "accept",
+      "pos": "verb"
+    },
+    {
+      "lemma": "assume",
+      "pos": "verb"
+    },
+    {
+      "lemma": "for",
+      "pos": "preposition"
+    },
+    {
+      "lemma": "decision",
+      "pos": "noun"
+    },
+    {
+      "lemma": "make",
+      "pos": "verb"
+    },
+    {
+      "lemma": "reach",
+      "pos": "verb"
+    },
+    {
+      "lemma": "about",
+      "pos": "preposition"
+    },
+    {
+      "lemma": "care",
+      "pos": "noun"
+    },
+    {
+      "lemma": "of",
+      "pos": "preposition"
+    },
+    {
+      "lemma": "attention",
+      "pos": "noun"
+    },
+    {
+      "lemma": "pay",
+      "pos": "verb"
+    },
+    {
+      "lemma": "to",
+      "pos": "preposition"
+    },
+    {
+      "lemma": "risk",
+      "pos": "noun"
+    },
+    {
+      "lemma": "action",
+      "pos": "noun"
+    },
+    {
+      "lemma": "break",
+      "pos": "noun"
+    },
+    {
+      "lemma": "difference",
+      "pos": "noun"
+    }
+  ],
+  "phrases": [
+    "responsibility",
+    "take",
+    "take responsibility",
+    "accept responsibility",
+    "assume responsibility",
+    "responsibility for",
+    "take responsibility for",
+    "decision",
+    "make",
+    "make a decision",
+    "reach a decision",
+    "make a decision about",
+    "care",
+    "take care",
+    "take care of",
+    "attention",
+    "pay attention",
+    "pay attention to",
+    "risk",
+    "take a risk",
+    "action",
+    "take action",
+    "break",
+    "take a break",
+    "difference",
+    "make a difference"
+  ],
+  "connections": [
+    {
+      "from": "responsibility",
+      "word": "take",
+      "direction": "left",
+      "to": "take responsibility",
+      "priority": 1
+    },
+    {
+      "from": "responsibility",
+      "word": "accept",
+      "direction": "left",
+      "to": "accept responsibility",
+      "priority": 2
+    },
+    {
+      "from": "responsibility",
+      "word": "assume",
+      "direction": "left",
+      "to": "assume responsibility",
+      "priority": 3
+    },
+    {
+      "from": "responsibility",
+      "word": "for",
+      "direction": "right",
+      "to": "responsibility for",
+      "priority": 1
+    },
+    {
+      "from": "take",
+      "word": "responsibility",
+      "direction": "right",
+      "to": "take responsibility",
+      "priority": 1
+    },
+    {
+      "from": "take responsibility",
+      "word": "for",
+      "direction": "right",
+      "to": "take responsibility for",
+      "priority": 1
+    },
+    {
+      "from": "responsibility for",
+      "word": "take",
+      "direction": "left",
+      "to": "take responsibility for",
+      "priority": 1
+    },
+    {
+      "from": "decision",
+      "word": "make",
+      "direction": "left",
+      "to": "make a decision",
+      "priority": 1
+    },
+    {
+      "from": "decision",
+      "word": "reach",
+      "direction": "left",
+      "to": "reach a decision",
+      "priority": 2
+    },
+    {
+      "from": "make",
+      "word": "decision",
+      "direction": "right",
+      "to": "make a decision",
+      "priority": 1
+    },
+    {
+      "from": "make a decision",
+      "word": "about",
+      "direction": "right",
+      "to": "make a decision about",
+      "priority": 1
+    },
+    {
+      "from": "care",
+      "word": "take",
+      "direction": "left",
+      "to": "take care",
+      "priority": 1
+    },
+    {
+      "from": "take care",
+      "word": "of",
+      "direction": "right",
+      "to": "take care of",
+      "priority": 1
+    },
+    {
+      "from": "take",
+      "word": "care",
+      "direction": "right",
+      "to": "take care",
+      "priority": 2
+    },
+    {
+      "from": "attention",
+      "word": "pay",
+      "direction": "left",
+      "to": "pay attention",
+      "priority": 1
+    },
+    {
+      "from": "pay attention",
+      "word": "to",
+      "direction": "right",
+      "to": "pay attention to",
+      "priority": 1
+    },
+    {
+      "from": "risk",
+      "word": "take",
+      "direction": "left",
+      "to": "take a risk",
+      "priority": 1
+    },
+    {
+      "from": "action",
+      "word": "take",
+      "direction": "left",
+      "to": "take action",
+      "priority": 1
+    },
+    {
+      "from": "break",
+      "word": "take",
+      "direction": "left",
+      "to": "take a break",
+      "priority": 1
+    },
+    {
+      "from": "difference",
+      "word": "make",
+      "direction": "left",
+      "to": "make a difference",
+      "priority": 1
+    },
+    {
+      "from": "take",
+      "word": "risk",
+      "direction": "right",
+      "to": "take a risk",
+      "priority": 3
+    },
+    {
+      "from": "take",
+      "word": "action",
+      "direction": "right",
+      "to": "take action",
+      "priority": 4
+    },
+    {
+      "from": "take",
+      "word": "break",
+      "direction": "right",
+      "to": "take a break",
+      "priority": 5
+    },
+    {
+      "from": "make",
+      "word": "difference",
+      "direction": "right",
+      "to": "make a difference",
+      "priority": 2
+    }
+  ],
+  "definitions": [
+    {
+      "phrase": "take responsibility",
+      "en": "To accept a duty or acknowledge that something is your responsibility.",
+      "ko": "책임을 지다",
+      "difficulty": 42,
+      "practicality": 89,
+      "examples": [
+        [
+          "I will take responsibility for what happened.",
+          "무슨 일이 일어났는지에 대한 책임을 내가 지겠다."
+        ]
+      ]
+    },
+    {
+      "phrase": "take responsibility for",
+      "en": "To accept a duty or accountability for something.",
+      "ko": "~에 대한 책임을 지다",
+      "difficulty": 44,
+      "practicality": 89,
+      "examples": [
+        [
+          "She took responsibility for the mistake.",
+          "그녀는 그 실수에 대한 책임을 졌다."
+        ],
+        [
+          "He took responsibility for organizing the event.",
+          "그는 행사 준비를 맡았다."
+        ]
+      ]
+    },
+    {
+      "phrase": "accept responsibility",
+      "en": "To acknowledge that a duty or fault is yours.",
+      "ko": "책임을 인정하다",
+      "difficulty": 45,
+      "practicality": 78,
+      "examples": [
+        [
+          "He accepted responsibility for the error.",
+          "그는 그 오류에 대한 책임을 인정했다."
+        ]
+      ]
+    },
+    {
+      "phrase": "assume responsibility",
+      "en": "To begin to take charge of a duty or task.",
+      "ko": "책임을 맡다",
+      "difficulty": 52,
+      "practicality": 68,
+      "examples": [
+        [
+          "She assumed responsibility for the new project.",
+          "그녀는 새 프로젝트를 맡았다."
+        ]
+      ]
+    },
+    {
+      "phrase": "make a decision",
+      "en": "To choose what to do after considering options.",
+      "ko": "결정을 내리다",
+      "difficulty": 32,
+      "practicality": 94,
+      "examples": [
+        [
+          "We need to make a decision today.",
+          "우리는 오늘 결정을 내려야 한다."
+        ]
+      ]
+    },
+    {
+      "phrase": "reach a decision",
+      "en": "To arrive at a choice after considering something.",
+      "ko": "결론에 도달하다, 결정을 내리다",
+      "difficulty": 47,
+      "practicality": 72,
+      "examples": [
+        [
+          "The committee reached a decision after the meeting.",
+          "위원회는 회의 후 결정을 내렸다."
+        ]
+      ]
+    },
+    {
+      "phrase": "take care of",
+      "en": "To look after someone or something, or to deal with a task.",
+      "ko": "~을 돌보다, ~을 처리하다",
+      "difficulty": 31,
+      "practicality": 93,
+      "examples": [
+        [
+          "I'll take care of the problem.",
+          "그 문제는 내가 처리할게."
+        ]
+      ]
+    },
+    {
+      "phrase": "pay attention to",
+      "en": "To focus on something carefully.",
+      "ko": "~에 주의를 기울이다",
+      "difficulty": 35,
+      "practicality": 90,
+      "examples": [
+        [
+          "Pay attention to the instructions.",
+          "설명에 주의를 기울여."
+        ]
+      ]
+    },
+    {
+      "phrase": "take a risk",
+      "en": "To do something despite a chance of loss or failure.",
+      "ko": "위험을 감수하다",
+      "difficulty": 35,
+      "practicality": 79,
+      "examples": [
+        [
+          "Sometimes you have to take a risk.",
+          "때로는 위험을 감수해야 한다."
+        ]
+      ]
+    },
+    {
+      "phrase": "take action",
+      "en": "To do something to solve a problem or change a situation.",
+      "ko": "조치를 취하다, 행동에 나서다",
+      "difficulty": 38,
+      "practicality": 84,
+      "examples": [
+        [
+          "We should take action before it gets worse.",
+          "상황이 악화되기 전에 조치를 취해야 해."
+        ]
+      ]
+    },
+    {
+      "phrase": "take a break",
+      "en": "To stop working or doing something for a short rest.",
+      "ko": "잠깐 쉬다",
+      "difficulty": 26,
+      "practicality": 93,
+      "examples": [
+        [
+          "Let's take a break for ten minutes.",
+          "10분간 쉬자."
+        ]
+      ]
+    },
+    {
+      "phrase": "make a difference",
+      "en": "To have an effect on a situation or result.",
+      "ko": "변화를 만들다, 영향을 미치다",
+      "difficulty": 38,
+      "practicality": 85,
+      "examples": [
+        [
+          "Your help really made a difference.",
+          "네 도움이 정말 큰 힘이 됐어."
+        ]
+      ]
+    }
+  ]
+}
