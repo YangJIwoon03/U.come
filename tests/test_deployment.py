@@ -54,7 +54,9 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn('path: dist/site', pages)
         self.assertIn('workflow_dispatch', backend)
         self.assertNotIn('push:', backend)
-        self.assertIn('supabase db push --remote="$SUPABASE_PROJECT_ID" --yes', backend)
+        # CI runners lack IPv6 connectivity to direct Postgres; use official HTTPS migrations API.
+        self.assertIn('python3 scripts/deploy_supabase_migrations.py --apply', backend)
+        self.assertTrue((ROOT / 'scripts' / 'deploy_supabase_migrations.py').exists())
         self.assertIn('supabase/setup-cli@v3', backend)
         self.assertIn('bbewoaqalroekqywnuqc', backend)
         self.assertIn('supabase secrets set', backend)
