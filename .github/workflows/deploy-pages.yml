@@ -37,8 +37,8 @@ jobs:
       - name: Build public-only static site
         env:
           EPL_NEWS_API_URL: ${{ vars.NEWS_API_URL || 'https://bbewoaqalroekqywnuqc.supabase.co/functions/v1/guardian-news' }}
-          EPL_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
-          EPL_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+          EPL_SUPABASE_URL: ${{ vars.SUPABASE_URL || 'https://bbewoaqalroekqywnuqc.supabase.co' }}
+          EPL_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_WXbXwWCBTyk9sZRziynvtA_o3MjDFiz' }}
         run: python scripts/build_static_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4

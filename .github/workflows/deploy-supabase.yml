@@ -1,13 +1,8 @@
 name: Initialize Supabase database and study API
 
-# Trigger only when this deployment workflow changes, or when manually dispatched.
-# Routine website and content updates never mutate the database.
+# Manually dispatched only. Routine website updates never mutate the database.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/deploy-supabase.yml'
 
 permissions:
   contents: read
