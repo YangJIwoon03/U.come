@@ -60,3 +60,9 @@
 - 실제 생성된 GitHub 저장소 `YangJIwoon03/U.come`로 Windows 배포 스크립트 업데이트.
 - Supabase 무료 프로젝트 2개 제한과 우회 없는 해결 경로, GitHub Pages 우선 로컬 모드 배포 안내 추가.
 - 문장 100개·점수·핵심패턴·프론트엔드 로직·기존 SQL 데이터 불변.
+
+## v1.8 — 2026-12-26
+- Updated Supabase deploy workflow for CLI v3, project ref fixed, `--remote`/`--yes` added.
+- Automatically syncs optional Guardian key from GitHub Secret to Supabase server Secret.
+- Guardian original article contextual analysis and full-text publishing still disabled pending license clearance.
+- Existing sentence corpus and learning progression unchanged.

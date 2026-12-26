@@ -1,3 +1,9 @@
+# English Pattern Lab v1.8 server deployment readiness
+
+Published GitHub Pages is separate from Supabase backend activation. See [owner activation steps](docs/OWNER_ACTIVATION_v1.8.md). Article full-text processing remains disabled pending permission.
+
+---
+
 # English Pattern Lab — v1.6 (deploy-ready)
 
 **목표:** *I've been meaning to call you.*처럼 쉬운 어휘지만 한국어 화자가 바로 떠올리기 어려운, 자연스럽고 다양한 상황에 응용 가능한 영어 표현 학습. 평가보다 표현 활용 중심.

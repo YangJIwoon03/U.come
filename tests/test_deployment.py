@@ -54,7 +54,12 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn('path: dist/site', pages)
         self.assertIn('workflow_dispatch', backend)
         self.assertNotIn('push:', backend)
-        self.assertIn('supabase db push --yes --remote', backend)
+        self.assertIn('supabase db push --remote="$SUPABASE_PROJECT_ID" --yes', backend)
+        self.assertIn('supabase/setup-cli@v3', backend)
+        self.assertIn('bbewoaqalroekqywnuqc', backend)
+        self.assertIn('supabase secrets set', backend)
+        self.assertIn('GUARDIAN_API_KEY=$GUARDIAN_API_KEY', backend)
+        self.assertIn('--no-verify-jwt --yes', backend)
 
 
 if __name__ == '__main__': unittest.main()

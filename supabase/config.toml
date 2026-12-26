@@ -1,2 +1,5 @@
 [functions.study-api]
 verify_jwt = false
+
+[functions.guardian-news]
+verify_jwt = false
