@@ -1,11 +1,15 @@
 name: Initialize Supabase database and study API
 
-# Deliberately manual: website updates never automatically mutate the database.
+# Manual by design: GitHub Pages updates must not mutate the database.
 on:
   workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: ucome-supabase-provision
+  cancel-in-progress: false
 
 jobs:
   provision:
@@ -13,11 +17,13 @@ jobs:
     environment: supabase-deploy
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-      SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
       SUPABASE_PROJECT_ID: bbewoaqalroekqywnuqc
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
       - uses: supabase/setup-cli@v3
         with:
           version: latest
@@ -25,22 +31,17 @@ jobs:
         shell: bash
         run: |
           test -n "$SUPABASE_ACCESS_TOKEN" || { echo 'Missing SUPABASE_ACCESS_TOKEN repository secret'; exit 1; }
-          test -n "$SUPABASE_DB_PASSWORD" || { echo 'Missing SUPABASE_DB_PASSWORD repository secret'; exit 1; }
+          test -n "$GUARDIAN_API_KEY" || { echo 'Missing GUARDIAN_API_KEY repository secret'; exit 1; }
           echo "Target project: $SUPABASE_PROJECT_ID"
-      - name: Preview database migrations
-        run: supabase db push --remote="$SUPABASE_PROJECT_ID" --dry-run
-      - name: Apply database migrations
-        run: supabase db push --remote="$SUPABASE_PROJECT_ID" --yes
-      - name: Store Guardian key securely (only if configured)
+      - name: Preview database migrations via Supabase Management HTTPS API
+        run: python3 scripts/deploy_supabase_migrations.py --dry-run
+      - name: Apply database migrations via Supabase Management HTTPS API
+        run: python3 scripts/deploy_supabase_migrations.py --apply
+      - name: Store Guardian key securely
         shell: bash
         run: |
-          if [ -n "$GUARDIAN_API_KEY" ]; then
-            echo 'Syncing Guardian key to Supabase without printing the value.'
-            supabase secrets set "GUARDIAN_API_KEY=$GUARDIAN_API_KEY" --remote="$SUPABASE_PROJECT_ID" --yes
-          else
-            echo 'Guardian key absent: news gateway will return a configuration error.'
-          fi
+          supabase secrets set "GUARDIAN_API_KEY=$GUARDIAN_API_KEY" --remote="$SUPABASE_PROJECT_ID" --yes
       - name: Deploy study API
-        run: supabase functions deploy study-api --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
+        run: supabase functions deploy study-api --remote="$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
       - name: Deploy Guardian API gateway
-        run: supabase functions deploy guardian-news --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
+        run: supabase functions deploy guardian-news --remote="$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
