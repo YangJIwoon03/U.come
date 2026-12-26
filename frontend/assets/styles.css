@@ -45,3 +45,9 @@
 .news-article-frame{width:100%;min-height:650px;border:1px solid #e5e8e3;border-radius:12px;background:#fff}
 @media(max-width:1200px){.news-layout{grid-template-columns:minmax(230px,1fr) minmax(360px,1.8fr)}.news-dictionary{grid-column:1/-1;position:static}}
 @media(max-width:750px){.news-layout{grid-template-columns:1fr}.news-dictionary{grid-column:auto}.news-headline{font-size:21px}.news-article-frame{min-height:470px}}
+
+/* Guardian provided HTML is shown unmodified inside an isolated, script-capable frame.
+   Allowing scripts preserves any supplied ads/analytics; frame has an opaque origin. */
+.news-reading{overflow:hidden}
+.news-article-frame{display:block;height:min(73vh,950px);min-height:540px;margin-top:16px;overflow:auto}
+@media(max-width:750px){.news-article-frame{height:66vh;min-height:430px}}

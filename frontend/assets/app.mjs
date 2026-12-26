@@ -1,4 +1,5 @@
 import {createNewsRepository,lookupDictionaryWord} from './news-client.mjs';
+import {buildGuardianArticleDocument} from './guardian-frame.mjs';
 import {seoulPublicationWindow,fixedDailyIds,normalizeSelectedWord,rankSenses,createNewsWordNote} from './news.mjs';
 import {createRemoteRepository} from './remote.mjs';
 import {createSyncController} from './sync.mjs';
@@ -13,7 +14,7 @@ const app=$('#app');
 const ui={authBusy:false, syncStatus:'local', collocationLoading:false, collocationError:'', page:'learn',authMode:'register',selectedIndex:0,searchPhrase:'responsibility',reviewIndex:0,showModel:false,reviewDraft:'',menuOpen:false,error:'',notice:'',loaded:false};
 let cloud=null,cloudMode=false,syncController=null, sentences=[],sentenceMap=new Map(),collocations=null,profile=null,mediaRecorder=null,mediaStream=null,recordChunks=[],recordUrl=null,ygWidget=null,ygScriptLoaded=false,ygPlayCount=0,ygSequenceId=0;
 
-const news={service:null,window:null,articles:[],currentId:'',article:null,loading:false,error:'',dictionaryLoading:false,dictError:'',word:'',senses:[],senseIndex:0,collocations:[],context:'',contextualApproved:false,fullTextApproved:false,fromSample:false};
+const news={service:null,window:null,articles:[],currentId:'',article:null,articleLoading:false,articleLoadedAt:0,readerScroll:0,loading:false,error:'',dictionaryLoading:false,dictError:'',word:'',senses:[],senseIndex:0,collocations:[],context:'',contextualApproved:false,fullTextApproved:false,fromSample:false};
 const readerSample='The committee reached an agreement after several discussions. The group decided to postpone the meeting.';
 const ensureNewsNotes=()=>{if(profile && !Array.isArray(profile.starredNewsWords))profile.starredNewsWords=[];};
 const todayNewsIdsKey=day=>`epl_news_fixed_ids_${day}`;
@@ -146,7 +147,7 @@ function renderNewsDictionary(){
   ${news.dictionaryLoading?'<div class="notice">사전에서 뜻을 찾는 중...</div>':''}
   ${news.dictError?`<div class="notice">${esc(news.dictError)}</div>`:''}
   ${!news.senses.length&&!news.dictionaryLoading?'<p class="info-small">영어 단어를 선택하면 여러 의미와 예문을 볼 수 있어.</p>':''}
-  ${news.senses.length?`<h3 class="definition-title">${esc(news.word)}</h3><p class="info-small">${news.fromSample||news.contextualApproved?'문맥 단어 일치도를 기준으로 정렬한 후보야. 정확도 점수는 아니야.':'사전의 뜻풀이 순서야. Guardian 기사 문맥 자동 분석은 이용 범위 확인 전까지 사용하지 않아.'}</p>
+  ${news.senses.length?`<h3 class="definition-title">${esc(news.word)}</h3><p class="info-small">${news.fromSample?'직접 작성된 예시의 문맥 단어 일치도를 기준으로 정렬한 후보야. 정확도 점수는 아니야.':'독립 사전의 뜻풀이 순서야. Guardian 기사 문맥 자동 분석은 사용하지 않아.'}</p>
   <div class="news-sense-list">${news.senses.slice(0,6).map((sense,i)=>`<button class="news-sense ${i===news.senseIndex?'active':''}" data-act="news-sense" data-val="${i}"><span class="news-small">${esc(sense.partOfSpeech||'word')}</span><span>${esc(sense.definition)}</span>${sense.example?`<em>${esc(sense.example)}</em>`:''}</button>`).join('')}</div>
   ${news.collocations.length?`<div class="divider"></div><div class="callout-heading">DATABASE COLLOCATIONS</div><div class="pill-row">${news.collocations.map(item=>`<button class="chip" data-act="news-to-collocation" data-val="${esc(item.to)}">${esc(item.to)}</button>`).join('')}</div>`:''}
   <button class="btn ${starred?'soft':'primary'}" data-act="news-note-toggle">${starred?'★ 암기노트에서 제거':'☆ 이 의미를 암기노트에 저장'}</button>
@@ -159,7 +160,7 @@ function renderNews(){
   const openSource=selected?.webUrl?.startsWith('https://www.theguardian.com/')?selected.webUrl:'';
   const sourceLink=openSource?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(openSource)}">↗ Guardian 원문 보기</a>`:'';
   return heading('GUARDIAN READER','실제 기사로 영어 읽기',`방문일 ${windowInfo.day}(한국시간) 기준, 전날 ${windowInfo.previousDay}까지 게시된 최신 5편을 선택해. 선택된 목록은 오늘 이 브라우저에서 고정돼.`)+
-  `<div class="news-intro notice">기사 목록은 Guardian Content API에서 불러오며, API 키는 서버에만 보관해. <strong>문맥 분석과 기사 본문 게시</strong>는 허가 범위가 확인된 경우에만 활성화돼. 단어 사전 조회와 별표 저장은 별도로 동작해.</div>
+  `<div class="news-intro notice">기사 목록은 Guardian Content API에서 불러오며, API 키는 서버에만 보관해. Developer API 조건에 따라 원문을 표시하고 출처·광고·임베드 요소를 보존해. <strong>기사 문맥 자동 분석은 사용하지 않아.</strong> 선택한 단어 한 개만 독립 사전에서 조회하고, 원문은 저장하지 않아.</div>
   <div class="news-layout"><section class="panel"><div class="segment-header"><strong>고정 기사 목록</strong><span class="chip">${windowInfo.previousDay} 기준</span></div>
   ${news.loading?'<p class="info-small">기사 목록을 확인하고 있어...</p>':''}
   ${news.error?`<p class="notice">${esc(news.error)}</p>`:''}
@@ -167,8 +168,8 @@ function renderNews(){
   <div class="divider"></div><button class="btn" data-act="news-reload">↻ 기사 목록 다시 확인</button></section>
   <section class="panel news-reading"><div class="overline">ARTICLE READER</div>
   ${selected?`<h2 class="news-headline">${esc(selected.webTitle)}</h2><p class="news-small">${esc(selected.byline||'The Guardian')} · ${esc(selected.sectionName||'News')}</p>
-  ${news.article?.id===selected.id&&news.article?.bodyHtml&&news.article?.fullTextApproved?`<div class="notice">기사 원문이 별도 읽기 영역에 표시돼. 원문 텍스트를 수정하거나 자동 추출하지 않아.</div><iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" sandbox="allow-same-origin" referrerpolicy="no-referrer" srcdoc="${esc(news.article.bodyHtml)}"></iframe>`:
-  `<div class="news-permission"><strong>기사 전문은 승인 후 표시할 수 있어.</strong><p>Guardian API 등록·본문 표시 조건 확인 및 서버 설정이 완료되면 이 영역에 원문이 표시돼. 지금은 원문 사이트에서 읽을 수 있어.</p>${sourceLink}</div>`}
+  ${news.article?.id===selected.id&&news.article?.bodyHtml&&news.article?.fullTextApproved&&Date.now()-news.articleLoadedAt<23*60*60*1000?`<p class="news-small">Guardian 제공 원문 · 광고·임베드·정정 안내 보존 · 기사 본문 미저장 · 단어를 더블클릭하면 사전에서 찾아볼 수 있어.</p><iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" data-article-id="${esc(selected.id)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(buildGuardianArticleDocument(news.article.bodyHtml,news.readerScroll))}"></iframe>`:
+  `<div class="news-permission"><strong>${news.articleLoading?'기사 원문을 불러오는 중...':news.error?'기사를 표시할 수 없어.':news.fullTextApproved?'현재 기사에 표시할 본문이 없어.':'Guardian 기사 본문 표시가 아직 설정되지 않았어.'}</strong><p>${news.articleLoading?'원문을 불러오는 동안 Guardian에서 제공한 출처·광고 요소를 그대로 보존해.':news.fullTextApproved?'Guardian에서 본문을 제공하지 않는 경우 원문 링크로 읽을 수 있어.':'Guardian Developer 라이선스 조건에 따라 게시 설정을 활성화해야 해.'}</p>${sourceLink}</div>`}
   <div class="news-brand"><a href="https://www.theguardian.com/" target="_blank" rel="noopener noreferrer"><img src="https://static.guim.co.uk/sys-images/Guardian/Pix/pictures/2010/03/01/poweredbyguardianBLACK.png" alt="Powered by The Guardian"/></a><span>© Guardian News & Media Limited · <a href="${esc(openSource)}" target="_blank" rel="noopener noreferrer">원문 링크</a></span></div>`:
   `<p class="info-small">왼쪽에서 기사를 선택하면 기사 정보가 표시돼.</p>`}
   <div class="divider"></div><div class="callout-heading">사전 기능 연습 (원문 기사가 아닌 자체 작성 예시)</div>
@@ -183,7 +184,7 @@ function renderNewsNotebook(){
 }
 async function loadNews(force=false){
   const info=seoulPublicationWindow();
-  if(news.window?.day!==info.day){news.articles=[];news.currentId='';news.article=null;news.window=info;pruneOldNewsKeys(info.day)}
+  if(news.window?.day!==info.day){news.articles=[];news.currentId='';news.article=null;news.readerScroll=0;news.articleLoadedAt=0;news.window=info;pruneOldNewsKeys(info.day)}
   if(news.articles.length&&!force){render();return}
   if(!news.service){news.error='뉴스 API 서버 주소가 설정되지 않았어. Supabase guardian-news 기능을 배포해야 해.';render();return}
   news.loading=true;news.error='';render();
@@ -209,11 +210,24 @@ async function loadNews(force=false){
   news.loading=false;render();
 }
 async function selectNewsArticle(id){
-  news.currentId=id;news.article=null;render();
-  if(!news.service)return;
-  try{const r=await news.service.article(id);if(news.currentId===id)news.article=r.item||null;}
-  catch(err){if(news.currentId===id)news.error=err.message;}
-  render();
+  news.currentId=id;news.article=null;news.readerScroll=0;news.articleLoadedAt=0;
+  news.articleLoading=true;news.error='';render();
+  if(!news.service){news.articleLoading=false;render();return}
+  try{
+    const r=await news.service.article(id);
+    if(news.currentId===id){
+      news.article=r.item||null;
+      news.articleLoadedAt=Date.now();
+      const loadedAt=news.articleLoadedAt;
+      // At most 23 hours in volatile browser memory; no Guardian body is persisted.
+      setTimeout(()=>{
+        if(news.currentId===id&&news.articleLoadedAt===loadedAt){
+          news.article=null;news.articleLoadedAt=0;news.readerScroll=0;render();
+        }
+      },23*60*60*1000);
+    }
+  }catch(err){if(news.currentId===id)news.error=err.message}
+  if(news.currentId===id){news.articleLoading=false;render()}
 }
 async function lookupNews(word,context='',fromSample=false){
   const clean=normalizeSelectedWord(word);if(!clean){news.dictError='영어 단어 한 개를 선택해 줘.';render();return}
@@ -226,7 +240,7 @@ async function lookupNews(word,context='',fromSample=false){
     if(news.word!==clean)return;
     const edges=(related?.connections||[]).filter(e=>e.to&&e.from===clean);
     news.collocations=edges;
-    news.senses=(fromSample||news.contextualApproved)?rankSenses(dict.entries,context,edges.map(e=>e.to)):dict.entries;
+    news.senses=fromSample?rankSenses(dict.entries,context,edges.map(e=>e.to)):dict.entries;
     news.senseIndex=0;
     if(!news.senses.length)news.dictError='사전에서 뜻을 찾지 못했어. 원형 단어를 입력해 봐.';
   }catch(err){news.dictError=err.message||'사전 조회에 실패했어.'}
@@ -365,22 +379,20 @@ async function startRecording(){const status=$('#record-status');if(!navigator.m
 function stopRecording(){if(mediaRecorder?.state==='recording')mediaRecorder.stop();const b=$('#stop-record');if(b)b.disabled=true;const s=$('#start-record');if(s)s.disabled=false}
 function closeModal(){ygSequenceId++;try{ygWidget?.pause();ygWidget?.close()}catch{}ygWidget=null;if(mediaRecorder?.state==='recording')mediaRecorder.stop();if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}$('#modal-root').innerHTML=''}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal-root').innerHTML)closeModal()});
-// A sandboxed original-article iframe, if the Guardian publishing permission flag
-// is explicitly enabled. Selection requests a dictionary lookup; it does not mine
-// articles, change the source HTML or persist article text.
-const readerObserver=new MutationObserver(()=>{
+// The sandboxed Guardian frame has an opaque origin: never grant allow-same-origin.
+// Accept only a user-selected single word, never article text or context.
+window.addEventListener('message',event=>{
   const frame=document.getElementById('news-article-frame');
-  if(!frame||frame.dataset.selectionBound)return;
-  frame.dataset.selectionBound='1';
-  frame.addEventListener('load',()=>{
-    try{const doc=frame.contentDocument;if(!doc)return;
-      doc.addEventListener('mouseup',()=>{
-        const selected=doc.getSelection()?.toString().trim();
-        if(selected&&normalizeSelectedWord(selected))void lookupNews(selected,'',false);
-      });
-    }catch{}
-  });
+  if(!frame||event.source!==frame.contentWindow)return;
+  const data=event.data;
+  if(data?.type==='ucome-guardian-scroll'){
+    if(Number.isFinite(data.y)&&data.y>=0)news.readerScroll=data.y;
+    return;
+  }
+  if(data?.type==='ucome-guardian-selected-word'){
+    const word=normalizeSelectedWord(data.word);
+    if(word)void lookupNews(word,'',false);
+  }
 });
-readerObserver.observe(app,{childList:true,subtree:true});
 
 boot();
