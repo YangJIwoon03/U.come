@@ -12,3 +12,36 @@
 /* v1.5: distinguish cloud persistence warnings from normal local mode. */
 .sync-alert { color: #a74435; border-color: #f0c8bf; background: #fff0e9; }
 .sync-notice { margin-bottom: 16px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* v1.7 News reader + dictionary. Word lookup never modifies source article text. */
+.news-layout{display:grid;grid-template-columns:minmax(180px,.78fr) minmax(360px,1.7fr) minmax(220px,1fr);gap:16px;align-items:start}
+.news-layout>.panel{min-width:0}
+.news-intro{margin-bottom:18px;line-height:1.65}
+.news-story{display:flex;flex-direction:column;gap:7px;width:100%;text-align:left;padding:14px 12px;margin:8px 0;border:1px solid var(--line);background:#fff;border-radius:12px;cursor:pointer;color:var(--ink);line-height:1.5;font-family:inherit}
+.news-story:hover{background:#f3f7f5}
+.news-story.active{background:#eaf5ef;border-color:#6b9c88;box-shadow:inset 3px 0 0 #347f62}
+.news-story strong{font-size:13px}
+.news-kicker{font-size:10px;text-transform:uppercase;color:#408065;font-weight:700;letter-spacing:.04em}
+.news-small{font-size:11px;color:var(--muted);line-height:1.65}
+.news-small a{text-decoration:underline}
+.news-reading{line-height:1.75}
+.news-headline{font-size:25px;line-height:1.35;letter-spacing:-.02em;margin:14px 0}
+.news-permission{padding:24px 18px;border-radius:14px;background:#f5f7f4;margin:18px 0}
+.news-permission strong{font-size:14px}
+.news-permission p{font-size:12px;color:var(--muted);line-height:1.75}
+.news-brand{margin:18px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.news-brand img{width:135px;max-width:100%;height:auto;display:block}
+.news-brand span{font-size:10px;color:var(--muted)}
+.news-sample{border-left:3px solid #61a385;background:#f5f9f6;padding:15px;border-radius:0 10px 10px 0;user-select:text;cursor:text;font-size:15px;line-height:1.8}
+.news-sample::selection{background:#bfe6d2}
+.news-word-form{display:flex;gap:6px;margin:12px 0;align-items:center}
+.news-word-form input{flex:1;min-width:0}
+.news-dictionary{position:sticky;top:16px}
+.news-sense-list{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.news-sense{padding:12px;border:1px solid var(--line);background:#fff;border-radius:10px;cursor:pointer;display:flex;text-align:left;flex-direction:column;gap:5px;color:var(--ink);font-size:12px;line-height:1.55;font-family:inherit}
+.news-sense.active{background:#ecf5ee;border-color:#4a8a68}
+.news-sense em{font-size:11px;color:var(--muted)}
+.news-dictionary .btn{margin:6px 0}
+.news-article-frame{width:100%;min-height:650px;border:1px solid #e5e8e3;border-radius:12px;background:#fff}
+@media(max-width:1200px){.news-layout{grid-template-columns:minmax(230px,1fr) minmax(360px,1.8fr)}.news-dictionary{grid-column:1/-1;position:static}}
+@media(max-width:750px){.news-layout{grid-template-columns:1fr}.news-dictionary{grid-column:auto}.news-headline{font-size:21px}.news-article-frame{min-height:470px}}

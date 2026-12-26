@@ -1,3 +1,5 @@
+import {createNewsRepository,lookupDictionaryWord} from './news-client.mjs';
+import {seoulPublicationWindow,fixedDailyIds,normalizeSelectedWord,rankSenses,createNewsWordNote} from './news.mjs';
 import {createRemoteRepository} from './remote.mjs';
 import {createSyncController} from './sync.mjs';
 import {OFFSETS,normalizeName,validName,createProfile,validateSentences,ensureAssignment,dueReviews,reviewKey,sessionProgress,advanceIfComplete,addUnique,toggle,buildYouglishUrl} from './core.mjs';
@@ -11,6 +13,14 @@ const app=$('#app');
 const ui={authBusy:false, syncStatus:'local', collocationLoading:false, collocationError:'', page:'learn',authMode:'register',selectedIndex:0,searchPhrase:'responsibility',reviewIndex:0,showModel:false,reviewDraft:'',menuOpen:false,error:'',notice:'',loaded:false};
 let cloud=null,cloudMode=false,syncController=null, sentences=[],sentenceMap=new Map(),collocations=null,profile=null,mediaRecorder=null,mediaStream=null,recordChunks=[],recordUrl=null,ygWidget=null,ygScriptLoaded=false,ygPlayCount=0,ygSequenceId=0;
 
+const news={service:null,window:null,articles:[],currentId:'',article:null,loading:false,error:'',dictionaryLoading:false,dictError:'',word:'',senses:[],senseIndex:0,collocations:[],context:'',contextualApproved:false,fullTextApproved:false,fromSample:false};
+const readerSample='The committee reached an agreement after several discussions. The group decided to postpone the meeting.';
+const ensureNewsNotes=()=>{if(profile && !Array.isArray(profile.starredNewsWords))profile.starredNewsWords=[];};
+const todayNewsIdsKey=day=>`epl_news_fixed_ids_${day}`;
+function pruneOldNewsKeys(today){
+  for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k?.startsWith('epl_news_fixed_ids_')&&k!==todayNewsIdsKey(today))localStorage.removeItem(k)}
+}
+function currentNewsNoteId(){const sense=news.senses[news.senseIndex];return sense?`${normalizeSelectedWord(sense.word)}|${sense.partOfSpeech||'unknown'}`:'';}
 const profiles=()=>{try{return JSON.parse(localStorage.getItem(storeKey))||[];}catch{return []}};
 function cacheProfile(){
   if(!profile)return;
@@ -29,6 +39,7 @@ function saveProfile(){
 }
 function installRemoteProfile(result){
   profile=result.profile;
+  ensureNewsNotes();
   syncController=createSyncController({revision:result.revision,
     save:(p,revision)=>cloud.save(p.displayName,p,revision),
     onStatus:s=>{
@@ -80,8 +91,12 @@ async function boot(){try{
     collocations=await fetchJSON('../data/collocations/editorial_seed.json');
     const id=localStorage.getItem(activeKey);
     profile=profiles().find(p=>p.id===id)||null;
+    ensureNewsNotes();
     if(profile){const had=Boolean(profile.assignments[String(profile.currentSession)]);ensureAssignment(profile,sentences);if(!had)saveProfile()}
   }
+  news.window=seoulPublicationWindow();
+  pruneOldNewsKeys(news.window.day);
+  try{ news.service=createNewsRepository(cfg); }catch{news.service=null;}
   ui.loaded=true;render();
 }catch(err){app.innerHTML=`<div class="fatal"><h1>학습 데이터를 불러오지 못했어.</h1><p>${esc(err.message)}</p><p>로컬 서버에서 열어줘. <code>python -m http.server 8000</code></p></div>`;console.error(err)}}
 async function setCollocation(phrase){
@@ -100,7 +115,7 @@ async function setCollocation(phrase){
 
 function brand(){return `<div class="brand"><div class="brandmark">e.</div><div><div class="brandname">English<br/>Pattern Lab</div><div class="branddesc">LEARN IN PATTERNS</div></div></div>`}
 function renderAuth(){app.innerHTML=`<div class="auth-screen"><section class="auth-left">${brand()}<div><div class="eyebrow" style="color:#a5d8c8">YOUR ENGLISH, YOUR PATTERNS</div><div class="auth-lead">Think in<br/>English.</div><p class="auth-copy">자연스러운 문장 구조를 익히고, 원어민 발화를 듣고, 자주 연결되는 표현을 찾아보세요. 학습은 비교보다 연습에 집중합니다.</p></div><div class="auth-foot">${cloudMode?'SUPABASE MODE · 이름으로 기록을 불러와.':'LOCAL PREVIEW · 기록은 이 브라우저에만 저장돼.'}</div></section><section class="auth-right"><div class="auth-card"><div class="eyebrow">WELCOME</div><div class="auth-title">${ui.authMode==='register'?'영어 학습 시작하기':'다시 만나서 반가워'}</div><p class="auth-help">이름만 입력하는 간단한 접속 방식이야. 등록된 이름은 중복 가입할 수 없어.</p><div class="auth-tabs"><button class="auth-tab ${ui.authMode==='register'?'active':''}" data-act="auth-mode" data-val="register">회원가입</button><button class="auth-tab ${ui.authMode==='login'?'active':''}" data-act="auth-mode" data-val="login">기존 사용자</button></div><form id="auth-form"><label class="label" for="name">사용자 이름</label><input class="field" id="name" name="name" maxlength="60" autocomplete="nickname" placeholder="이름을 입력하세요" required/><div class="auth-error">${esc(ui.error)}</div><button class="btn primary" style="width:100%" type="submit" ${ui.authBusy?'disabled':''}>${ui.authMode==='register'?'이름으로 가입하기':'내 학습 이어하기'} →</button></form><p class="auth-bottom">${cloudMode?'Supabase 연결 모드 · 이름만으로 기록을 불러와.':'시험판에서는 브라우저별로 이름과 진도가 저장돼. 설정 파일을 바꾸면 Supabase를 연결할 수 있어.'}</p></div></section></div>`}
-const navs=[{title:'문장 학습',items:[['learn','새 차시'],['review3','3일 복습'],['review7','7일 복습'],['review20','20일 복습'],['review50','50일 복습']]},{title:'Collocation 학습',items:[['collocation','Collocation 탐색']]},{title:'학습장',items:[['notebookSentences','문장'],['notebookCollocations','Collocation']]}];
+const navs=[{title:'문장 학습',items:[['learn','새 차시'],['review3','3일 복습'],['review7','7일 복습'],['review20','20일 복습'],['review50','50일 복습']]},{title:'뉴스 학습',items:[['news','Guardian 기사']]},{title:'Collocation 학습',items:[['collocation','Collocation 탐색']]},{title:'학습장',items:[['notebookSentences','문장'],['notebookCollocations','Collocation'],['notebookNews','뉴스 단어']]}];
 function navMarkup(){return `<div>${navs.map(group=>`<section class="nav-section"><div class="nav-heading">${group.title}</div>${group.items.map(([key,label])=>`<button class="nav-btn ${ui.page===key?'active':''}" data-act="nav" data-val="${key}"><span class="nav-dot"></span>${label}</button>`).join('')}</section>`).join('')}</div>`}
 function shell(content){const progress=sessionProgress(profile);return `<div class="shell"><aside class="sidebar">${brand()}${navMarkup()}<div class="user-chip"><div class="avatar">${esc(profile.displayName.slice(0,1))}</div><div style="flex:1;min-width:0"><div class="user-name">${esc(profile.displayName)}</div><div class="user-sub">${profile.currentSession}차시 진행 중</div></div><button class="tiny-link" data-act="logout">변경</button></div></aside><div class="mobile-top">${brand()}<button class="btn" data-act="toggle-menu">☰ 메뉴</button></div>${ui.menuOpen?`<div class="mobile-menu">${navMarkup()}<button class="btn" data-act="logout">사용자 변경</button></div>`:''}<main class="main"><div class="main-inner"><div class="topbar"><div class="crumb">ENGLISH PATTERN LAB / ${esc(navLabel())}</div><div class="top-right"><span class="pill good">${profile.currentSession}차시</span><span class="pill">새 문장 ${progress.newDone}/${progress.newTotal}</span><span id="sync-status" class="offline-tag">${cloudMode?esc({saved:"클라우드 저장 완료",saving:"저장 중...",pending:"저장 대기...",conflict:"다른 기기 수정 감지",error:"저장 실패"}[ui.syncStatus]||"클라우드 모드"):"로컬 시험 모드"}</span></div></div>${cloudMode&&['error','conflict'].includes(ui.syncStatus)?`<div class="notice sync-notice">${ui.syncStatus==='conflict'?'다른 기기에서 변경된 기록이 있어. 새로고침 후 최신 서버 기록을 불러와 줘.':'서버에 저장하지 못했어. 연결을 확인하고 재시도해 줘.'} ${ui.syncStatus==='error'?'<button class="btn" data-act="retry-sync">저장 재시도</button>':''}</div>`:''}${content}<footer style="padding:40px 0;color:#80928b;font-size:11px;line-height:1.8">학습용 프로토타입 · 문장 점수는 코퍼스 실측이 아닌 초기 평가 · YouGlish 영상은 외부 서비스에서 제공<br/><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/t/terms">YouTube 이용약관</a> · <a target="_blank" rel="noopener noreferrer" href="https://policies.google.com/privacy">Google 개인정보처리방침</a></footer></div></main></div>`}
 function navLabel(){for(const n of navs)for(const [id,name] of n.items)if(id===ui.page)return name;return '새 차시'}
@@ -114,7 +129,116 @@ function renderReview(offset){const ids=reviewRows(offset),done=ids.filter(id=>p
 function renderCollocation(){const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase),left=edges.filter(e=>e.direction==='left').sort((a,b)=>a.priority-b.priority),right=edges.filter(e=>e.direction==='right').sort((a,b)=>a.priority-b.priority),def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase),starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);return heading('COLLOCATION EXPLORER','단어의 연결을 탐색해 봐','앞에 오는 단어는 왼쪽, 뒤에 오는 단어는 오른쪽에 표시해. 클릭하면 표현을 계속 확장할 수 있어.')+`<div class="search-row"><input id="collocationInput" class="field" placeholder="예: responsibility, take, decision" value="${esc(ui.searchPhrase)}" list="phrase-options"/><datalist id="phrase-options">${collocations.phrases.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist><button class="btn primary" data-act="search-collocation">탐색</button></div><div class="split"><section class="panel graph-panel"><div class="segment-header" style="padding:10px 8px"><strong>${esc(ui.searchPhrase)}</strong><span class="chip">${cloudMode?'Supabase 연결 데이터':'시범 연결 데이터'}</span></div>${collocationGraph(left,right,ui.searchPhrase)}${ui.collocationLoading?'<p class="info-small">Supabase에서 연결 정보를 가져오는 중...</p>':''}${ui.collocationError?`<p class="notice">${esc(ui.collocationError)}</p>`:''}<div class="graph-axis"><span>← 앞에 연결되는 단어</span><span>뒤에 연결되는 단어 →</span></div><p class="graph-note">점과 선의 강조는 편집 우선순위야. 코퍼스 검증 전에는 실제 확률이나 빈도를 의미하지 않아.</p><div class="divider"></div><div class="segment-header"><strong>연결 후보</strong><span class="count">총 ${edges.length}개</span></div><div class="pill-row">${edges.map(e=>`<button class="btn" data-act="expand-phrase" data-val="${esc(e.to)}">${e.direction==='left'?'← ':'→ '}${esc(e.word)}</button>`).join('')||'<span class="muted small">이 표현에서 더 확장할 수 있는 후보가 없어.</span>'}</div></section><aside class="panel"><div class="overline">CURRENT EXPRESSION</div><div class="definition-title">${esc(ui.searchPhrase)}</div>${def?`<div class="chip green">완성된 학습 표현</div>${scoreBoxes(def)}<div class="callout"><div class="callout-heading">ENGLISH DEFINITION</div><p>${esc(def.en)}</p></div><h3 class="panel-title" style="margin-top:20px">한국어 의미</h3><p class="translation">${esc(def.ko)}</p><h3 class="panel-title" style="margin-top:20px">Examples</h3>${(def.examples||[]).map(([en,ko])=>`<div class="example">${esc(en)}<em>${esc(ko)}</em></div>`).join('')}<div class="divider"></div><button class="btn ${starred?'soft':'primary'}" data-act="star-collocation" data-val="${esc(ui.searchPhrase)}">${starred?'★ 학습장 별표 해제':'☆ 학습장에 별표 저장'}</button>`:`<p class="info-small">아직 학습용 영영 정의와 예문이 등록되지 않은 탐색 중간 단계야. 연결을 선택해 표현을 완성해 봐.</p>`}<div class="divider"></div><button class="btn" data-act="reset-collocation">처음으로 돌아가기</button></aside></div>`}
 function collocationGraph(left,right,term){const cx=360,cy=190,radius=183;const nodes=[...left.map((e,i)=>({e,i,total:left.length,side:'left'})),...right.map((e,i)=>({e,i,total:right.length,side:'right'}))];const angleFor=(i,side)=>{let step=i===0?0:Math.ceil(i/2)*28*(i%2===1?1:-1);step=Math.max(-58,Math.min(58,step));return (side==='left'?180:0)+step};const lines=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.23,.72-i*.13);return `<line class="graph-line" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="${Math.max(1.5,5-i)}" opacity="${o}"/>`}).join('');const labels=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.30,.75-i*.1);return `<g class="graph-label" data-act="expand-phrase" data-val="${esc(e.to)}" role="button" tabindex="0" aria-label="${esc(e.to)}로 확장"><rect x="${(x-64).toFixed(1)}" y="${(y-18).toFixed(1)}" width="128" height="36" rx="18" fill="${side==='left'?'#2563eb':'#0f766e'}" opacity="${o}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" fill="#ffffff" font-size="${e.word.length>14?10:13}" text-anchor="middle">${esc(e.word)}</text></g>`}).join('');return `<svg class="graph" viewBox="0 0 720 380" role="img" aria-label="${esc(term)}의 앞뒤 단어 연결 그래프"><rect class="graph-bg" x="0" y="0" width="720" height="380" rx="18"/>${lines}<rect class="graph-center" x="265" y="164" width="190" height="52" rx="26"/><text class="graph-centertext" x="360" y="195" text-anchor="middle" font-size="${term.length>20?14:19}">${esc(term)}</text>${labels}</svg>`}
 function renderNotebook(kind){const sentenceKind=kind==='sentences',ids=sentenceKind?profile.starredSentenceIds:profile.starredCollocationPhrases;return heading('PERSONAL NOTEBOOK',sentenceKind?'학습장 · 문장':'학습장 · Collocation','학습 중 직접 별표를 누른 표현만 여기에 보여줘. 전체 학습 진도는 별도로 관리돼.')+`<section class="panel"><div class="notebook-head"><h2 class="panel-title" style="margin:0">별표한 ${sentenceKind?'문장':'표현'}</h2><span class="badge-count">${ids.length}개</span></div>${!ids.length?`<div class="empty"><div class="empty-icon">☆</div><strong>아직 별표한 표현이 없어.</strong>학습 화면에서 마음에 드는 문장이나 표현에 별표를 눌러봐.</div>`:ids.map(id=>{const s=sentenceKind?sentenceMap.get(id):collocations.definitions.find(d=>d.phrase===id);return `<div class="notebook-card"><div style="min-width:0;flex:1"><div class="notebook-text">${esc(sentenceKind?(s?.text||id):id)}</div><div class="notebook-translation">${esc(sentenceKind?(s?.ko||'현재 JSON에서 찾을 수 없는 문장이야.'):(s?.ko||''))}</div>${s?`<div class="notebook-score">난이도 ${s.difficulty} · 실용성 ${s.practicality}</div>`:''}</div><button class="star active" aria-label="별표 해제" data-act="${sentenceKind?'star-sentence':'star-collocation'}" data-${sentenceKind?'id':'val'}="${esc(id)}">★</button></div>`}).join('')}</section>`}
-function render(){if(!ui.loaded)return;if(!profile){renderAuth();return}const wasAssigned=Boolean(profile.assignments[String(profile.currentSession)]);ensureAssignment(profile,sentences);if(!wasAssigned)saveProfile();let content;if(ui.page==='learn')content=renderLearn();else if(ui.page.startsWith('review'))content=renderReview(Number(ui.page.replace('review','')));else if(ui.page==='collocation')content=renderCollocation();else content=renderNotebook(ui.page==='notebookSentences'?'sentences':'collocations');app.innerHTML=shell(content)}
+
+function newsCard(a){
+  const chosen=a.id===news.currentId;
+  return `<button class="news-story ${chosen?'active':''}" data-act="news-select" data-val="${esc(a.id)}">
+    <span class="news-kicker">${esc(a.sectionName||'News')} · ${esc(new Date(a.webPublicationDate).toLocaleTimeString('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit'}))} KST</span>
+    <strong>${esc(a.webTitle)}</strong><span class="news-small">${esc(a.byline||'The Guardian')}</span>
+  </button>`;
+}
+function renderNewsDictionary(){
+  const selected=news.senses[news.senseIndex];const savedId=currentNewsNoteId();
+  const starred=Boolean(savedId && (profile.starredNewsWords||[]).some(n=>n.id===savedId));
+  return `<aside class="panel news-dictionary" aria-live="polite"><div class="overline">DICTIONARY · 학습 도구</div>
+  <h2 class="panel-title">단어 뜻·용법</h2><p class="info-small">본문에서 단어를 선택하거나 아래에 직접 입력해. 조회만으로는 암기노트에 저장되지 않아.</p>
+  <form id="news-word-form" class="news-word-form"><input id="news-word-input" class="field" name="word" autocomplete="off" placeholder="예: agreement" value="${esc(news.word)}" aria-label="찾을 영어 단어"/><button class="btn primary" type="submit">검색</button></form>
+  ${news.dictionaryLoading?'<div class="notice">사전에서 뜻을 찾는 중...</div>':''}
+  ${news.dictError?`<div class="notice">${esc(news.dictError)}</div>`:''}
+  ${!news.senses.length&&!news.dictionaryLoading?'<p class="info-small">영어 단어를 선택하면 여러 의미와 예문을 볼 수 있어.</p>':''}
+  ${news.senses.length?`<h3 class="definition-title">${esc(news.word)}</h3><p class="info-small">${news.fromSample||news.contextualApproved?'문맥 단어 일치도를 기준으로 정렬한 후보야. 정확도 점수는 아니야.':'사전의 뜻풀이 순서야. Guardian 기사 문맥 자동 분석은 이용 범위 확인 전까지 사용하지 않아.'}</p>
+  <div class="news-sense-list">${news.senses.slice(0,6).map((sense,i)=>`<button class="news-sense ${i===news.senseIndex?'active':''}" data-act="news-sense" data-val="${i}"><span class="news-small">${esc(sense.partOfSpeech||'word')}</span><span>${esc(sense.definition)}</span>${sense.example?`<em>${esc(sense.example)}</em>`:''}</button>`).join('')}</div>
+  ${news.collocations.length?`<div class="divider"></div><div class="callout-heading">DATABASE COLLOCATIONS</div><div class="pill-row">${news.collocations.map(item=>`<button class="chip" data-act="news-to-collocation" data-val="${esc(item.to)}">${esc(item.to)}</button>`).join('')}</div>`:''}
+  <button class="btn ${starred?'soft':'primary'}" data-act="news-note-toggle">${starred?'★ 암기노트에서 제거':'☆ 이 의미를 암기노트에 저장'}</button>
+  <p class="news-small">사전: <a href="https://dictionaryapi.dev/" target="_blank" rel="noopener noreferrer">Free Dictionary API</a> · <a href="${esc(selected?.dictionaryUrl||'https://en.wiktionary.org/') }" target="_blank" rel="noopener noreferrer">Wiktionary 원문</a> (CC BY-SA)</p>`:''}
+  </aside>`;
+}
+function renderNews(){
+  const windowInfo=news.window||seoulPublicationWindow();
+  const selected=news.articles.find(a=>a.id===news.currentId);
+  const openSource=selected?.webUrl?.startsWith('https://www.theguardian.com/')?selected.webUrl:'';
+  const sourceLink=openSource?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(openSource)}">↗ Guardian 원문 보기</a>`:'';
+  return heading('GUARDIAN READER','실제 기사로 영어 읽기',`방문일 ${windowInfo.day}(한국시간) 기준, 전날 ${windowInfo.previousDay}까지 게시된 최신 5편을 선택해. 선택된 목록은 오늘 이 브라우저에서 고정돼.`)+
+  `<div class="news-intro notice">기사 목록은 Guardian Content API에서 불러오며, API 키는 서버에만 보관해. <strong>문맥 분석과 기사 본문 게시</strong>는 허가 범위가 확인된 경우에만 활성화돼. 단어 사전 조회와 별표 저장은 별도로 동작해.</div>
+  <div class="news-layout"><section class="panel"><div class="segment-header"><strong>고정 기사 목록</strong><span class="chip">${windowInfo.previousDay} 기준</span></div>
+  ${news.loading?'<p class="info-small">기사 목록을 확인하고 있어...</p>':''}
+  ${news.error?`<p class="notice">${esc(news.error)}</p>`:''}
+  ${news.articles.map(newsCard).join('')||'<p class="info-small">기사 목록이 아직 없어. Guardian API 키와 Edge Function 배포가 필요해.</p>'}
+  <div class="divider"></div><button class="btn" data-act="news-reload">↻ 기사 목록 다시 확인</button></section>
+  <section class="panel news-reading"><div class="overline">ARTICLE READER</div>
+  ${selected?`<h2 class="news-headline">${esc(selected.webTitle)}</h2><p class="news-small">${esc(selected.byline||'The Guardian')} · ${esc(selected.sectionName||'News')}</p>
+  ${news.article?.id===selected.id&&news.article?.bodyHtml&&news.article?.fullTextApproved?`<div class="notice">기사 원문이 별도 읽기 영역에 표시돼. 원문 텍스트를 수정하거나 자동 추출하지 않아.</div><iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" sandbox="allow-same-origin" referrerpolicy="no-referrer" srcdoc="${esc(news.article.bodyHtml)}"></iframe>`:
+  `<div class="news-permission"><strong>기사 전문은 승인 후 표시할 수 있어.</strong><p>Guardian API 등록·본문 표시 조건 확인 및 서버 설정이 완료되면 이 영역에 원문이 표시돼. 지금은 원문 사이트에서 읽을 수 있어.</p>${sourceLink}</div>`}
+  <div class="news-brand"><a href="https://www.theguardian.com/" target="_blank" rel="noopener noreferrer"><img src="https://static.guim.co.uk/sys-images/Guardian/Pix/pictures/2010/03/01/poweredbyguardianBLACK.png" alt="Powered by The Guardian"/></a><span>© Guardian News & Media Limited · <a href="${esc(openSource)}" target="_blank" rel="noopener noreferrer">원문 링크</a></span></div>`:
+  `<p class="info-small">왼쪽에서 기사를 선택하면 기사 정보가 표시돼.</p>`}
+  <div class="divider"></div><div class="callout-heading">사전 기능 연습 (원문 기사가 아닌 자체 작성 예시)</div>
+  <p class="news-sample" id="news-sample">${esc(readerSample)}</p><p class="news-small">위 예시에서 단어를 드래그하거나 더블클릭해 봐. 이 예시에는 문맥 기반 자동 의미 순위 기능이 적용돼.</p>
+  </section>${renderNewsDictionary()}</div>`;
+}
+function renderNewsNotebook(){
+  ensureNewsNotes();const items=profile.starredNewsWords;
+  return heading('PERSONAL NOTEBOOK','학습장 · 뉴스 단어','직접 선택해서 저장한 단어의 뜻만 기록돼. Guardian 기사 본문은 저장하지 않아.')+
+  `<section class="panel"><div class="notebook-head"><h2 class="panel-title">뉴스 단어 암기노트</h2><span class="badge-count">${items.length}개</span></div>
+  ${items.length?items.map(n=>`<div class="notebook-card"><div style="flex:1;min-width:0"><strong class="notebook-text">${esc(n.word)}</strong><span class="chip">${esc(n.partOfSpeech)}</span><p class="notebook-translation">${esc(n.definition)}</p><p class="news-small">${n.articleUrl?`<a href="${esc(n.articleUrl)}" target="_blank" rel="noopener noreferrer">기사 출처</a> · `:''}<a href="${esc(n.dictionaryUrl)}" target="_blank" rel="noopener noreferrer">Wiktionary</a> · CC BY-SA</p></div><button class="star active" data-act="news-note-remove" data-val="${esc(n.id)}" aria-label="저장 해제">★</button></div>`).join(''):'<div class="empty"><strong>아직 저장한 단어가 없어.</strong><p>뉴스에서 단어를 조회하고 직접 저장해 봐.</p></div>'}</section>`;
+}
+async function loadNews(force=false){
+  const info=seoulPublicationWindow();
+  if(news.window?.day!==info.day){news.articles=[];news.currentId='';news.article=null;news.window=info;pruneOldNewsKeys(info.day)}
+  if(news.articles.length&&!force){render();return}
+  if(!news.service){news.error='뉴스 API 서버 주소가 설정되지 않았어. Supabase guardian-news 기능을 배포해야 해.';render();return}
+  news.loading=true;news.error='';render();
+  try{
+    const raw=localStorage.getItem(todayNewsIdsKey(info.day));let pinned=[];
+    try{pinned=JSON.parse(raw||'[]')}catch{}
+    const response=await news.service.list(info.day,pinned);
+    news.fullTextApproved=Boolean(response.fullTextApproved);news.contextualApproved=Boolean(response.contextualAnalysisApproved);
+    let selection=fixedDailyIds(pinned,response.items,info.cutoffUtc);
+    if(pinned.length&&selection.length!==pinned.length){
+      const found=new Map(selection.map(x=>[x.id,x]));
+      for(const id of pinned){if(found.has(id))continue;
+        try{const r=await news.service.article(id);if(r.item?.id===id)found.set(id,r.item)}catch{}
+      }
+      selection=pinned.map(id=>found.get(id)).filter(Boolean);
+    }
+    if(!pinned.length&&selection.length)localStorage.setItem(todayNewsIdsKey(info.day),JSON.stringify(selection.map(x=>x.id)));
+    news.articles=selection;
+    if(!news.articles.some(a=>a.id===news.currentId))news.currentId=news.articles[0]?.id||'';
+    news.article=null;
+    if(news.currentId)void selectNewsArticle(news.currentId);
+  }catch(err){news.error=err.message||'뉴스를 불러오지 못했어.'}
+  news.loading=false;render();
+}
+async function selectNewsArticle(id){
+  news.currentId=id;news.article=null;render();
+  if(!news.service)return;
+  try{const r=await news.service.article(id);if(news.currentId===id)news.article=r.item||null;}
+  catch(err){if(news.currentId===id)news.error=err.message;}
+  render();
+}
+async function lookupNews(word,context='',fromSample=false){
+  const clean=normalizeSelectedWord(word);if(!clean){news.dictError='영어 단어 한 개를 선택해 줘.';render();return}
+  news.word=clean;news.context=context;news.fromSample=fromSample;news.dictError='';news.senses=[];news.collocations=[];news.dictionaryLoading=true;render();
+  try{
+    const [dict,related]=await Promise.all([
+      lookupDictionaryWord(clean),
+      cloudMode?cloud.collocation(clean).catch(()=>null):Promise.resolve({connections:(collocations?.connections||[]).filter(e=>e.from===clean)})
+    ]);
+    if(news.word!==clean)return;
+    const edges=(related?.connections||[]).filter(e=>e.to&&e.from===clean);
+    news.collocations=edges;
+    news.senses=(fromSample||news.contextualApproved)?rankSenses(dict.entries,context,edges.map(e=>e.to)):dict.entries;
+    news.senseIndex=0;
+    if(!news.senses.length)news.dictError='사전에서 뜻을 찾지 못했어. 원형 단어를 입력해 봐.';
+  }catch(err){news.dictError=err.message||'사전 조회에 실패했어.'}
+  news.dictionaryLoading=false;render();
+}
+function toggleNewsNote(){const sense=news.senses[news.senseIndex];if(!sense)return;
+  ensureNewsNotes();const item=createNewsWordNote(sense,news.articles.find(a=>a.id===news.currentId)?.webUrl||'',news.window?.day||'');
+  const index=profile.starredNewsWords.findIndex(n=>n.id===item.id);
+  if(index>=0)profile.starredNewsWords.splice(index,1);else profile.starredNewsWords.push(item);
+  saveProfile();render();
+}
+function render(){if(!ui.loaded)return;if(!profile){renderAuth();return}ensureNewsNotes();const wasAssigned=Boolean(profile.assignments[String(profile.currentSession)]);ensureAssignment(profile,sentences);if(!wasAssigned)saveProfile();let content;if(ui.page==='learn')content=renderLearn();else if(ui.page.startsWith('review'))content=renderReview(Number(ui.page.replace('review','')));else if(ui.page==='collocation')content=renderCollocation();else if(ui.page==='news')content=renderNews();else if(ui.page==='notebookNews')content=renderNewsNotebook();else content=renderNotebook(ui.page==='notebookSentences'?'sentences':'collocations');app.innerHTML=shell(content)}
 function resetReviewView(){ui.reviewIndex=0;ui.showModel=false;ui.reviewDraft=''}
 function commitAndAdvance(){const was=profile.currentSession;const advanced=advanceIfComplete(profile,sentences);if(advanced){ui.page='learn';ui.selectedIndex=0;resetReviewView();flash(`${was}차시 완료! ${profile.currentSession}차시가 열렸어.`)}saveProfile();render()}
 async function doSignup(form){
@@ -141,10 +265,18 @@ async function doSignup(form){
   finally{ui.authBusy=false;render()}
 }
 
-app.addEventListener('submit',evt=>{if(evt.target.id==='auth-form'){evt.preventDefault();void doSignup(evt.target)}});
+app.addEventListener('submit',evt=>{
+  if(evt.target.id==='auth-form'){evt.preventDefault();void doSignup(evt.target);return}
+  if(evt.target.id==='news-word-form'){evt.preventDefault();void lookupNews(new FormData(evt.target).get('word'));return}
+});
+app.addEventListener('mouseup',evt=>{
+  if(!evt.target.closest('#news-sample'))return;
+  const selection=window.getSelection();const word=selection?.toString()?.trim();
+  if(word&&normalizeSelectedWord(word))void lookupNews(word,readerSample,true);
+});
 app.addEventListener('click',evt=>{const btn=evt.target.closest('[data-act]');if(!btn)return;const {act,val,id,offset,query}=btn.dataset;
   if(act==='auth-mode'){ui.authMode=val;ui.error='';renderAuth();return}
-  if(act==='nav'){ui.page=val;ui.menuOpen=false;resetReviewView();if(val==='collocation')void setCollocation(ui.searchPhrase);else render();return}
+  if(act==='nav'){ui.page=val;ui.menuOpen=false;resetReviewView();if(val==='collocation')void setCollocation(ui.searchPhrase);else if(val==='news')void loadNews();else render();return}
   if(act==='toggle-menu'){ui.menuOpen=!ui.menuOpen;render();return}
   if(act==='logout'){if(syncController)void syncController.flush();profile=null;syncController=null;localStorage.removeItem(activeKey);localStorage.removeItem('epl_cloud_name_v1');ui.menuOpen=false;ui.authMode='login';render();return}
   if(act==='select-sentence'){ui.selectedIndex=Number(val);render();return}
@@ -159,6 +291,12 @@ app.addEventListener('click',evt=>{const btn=evt.target.closest('[data-act]');if
   if(act==='expand-phrase'){void setCollocation(val);return}
   if(act==='reset-collocation'){void setCollocation('responsibility');return}
   if(act==='retry-sync'){syncController?.retry();render();return}
+  if(act==='news-reload'){void loadNews(true);return}
+  if(act==='news-select'){void selectNewsArticle(val);return}
+  if(act==='news-sense'){news.senseIndex=Number(val);render();return}
+  if(act==='news-note-toggle'){toggleNewsNote();return}
+  if(act==='news-note-remove'){ensureNewsNotes();profile.starredNewsWords=profile.starredNewsWords.filter(x=>x.id!==val);saveProfile();render();return}
+  if(act==='news-to-collocation'){ui.page='collocation';void setCollocation(val);return}
   if(act==='youglish'){openYouglish(query);return}
 });
 app.addEventListener('keydown',evt=>{const node=evt.target.closest('svg [data-act]');if(node&&(evt.key==='Enter'||evt.key===' ')){evt.preventDefault();node.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
@@ -227,4 +365,22 @@ async function startRecording(){const status=$('#record-status');if(!navigator.m
 function stopRecording(){if(mediaRecorder?.state==='recording')mediaRecorder.stop();const b=$('#stop-record');if(b)b.disabled=true;const s=$('#start-record');if(s)s.disabled=false}
 function closeModal(){ygSequenceId++;try{ygWidget?.pause();ygWidget?.close()}catch{}ygWidget=null;if(mediaRecorder?.state==='recording')mediaRecorder.stop();if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}$('#modal-root').innerHTML=''}
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal-root').innerHTML)closeModal()});
+// A sandboxed original-article iframe, if the Guardian publishing permission flag
+// is explicitly enabled. Selection requests a dictionary lookup; it does not mine
+// articles, change the source HTML or persist article text.
+const readerObserver=new MutationObserver(()=>{
+  const frame=document.getElementById('news-article-frame');
+  if(!frame||frame.dataset.selectionBound)return;
+  frame.dataset.selectionBound='1';
+  frame.addEventListener('load',()=>{
+    try{const doc=frame.contentDocument;if(!doc)return;
+      doc.addEventListener('mouseup',()=>{
+        const selected=doc.getSelection()?.toString().trim();
+        if(selected&&normalizeSelectedWord(selected))void lookupNews(selected,'',false);
+      });
+    }catch{}
+  });
+});
+readerObserver.observe(app,{childList:true,subtree:true});
+
 boot();

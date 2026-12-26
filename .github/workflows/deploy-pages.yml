@@ -36,6 +36,7 @@ jobs:
           node --test frontend/tests/*.test.mjs
       - name: Build public-only static site
         env:
+          EPL_NEWS_API_URL: ${{ vars.NEWS_API_URL || 'https://bbewoaqalroekqywnuqc.supabase.co/functions/v1/guardian-news' }}
           EPL_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
           EPL_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
         run: python scripts/build_static_site.py

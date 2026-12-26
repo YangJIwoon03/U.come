@@ -2,5 +2,6 @@
   "mode": "local",
   "supabaseUrl": "",
   "publishableKey": "",
-  "apiFunction": "study-api"
+  "apiFunction": "study-api",
+  "newsApiUrl": ""
 }

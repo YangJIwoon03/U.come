@@ -33,3 +33,5 @@ jobs:
         run: supabase db push --yes --remote
       - name: Deploy name-only study API
         run: supabase functions deploy study-api --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+      - name: Deploy Guardian news gateway (API key stored as server secret)
+        run: supabase functions deploy guardian-news --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
