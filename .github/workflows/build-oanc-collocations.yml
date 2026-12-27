@@ -1,0 +1,116 @@
+name: Build OANC collocation candidates and import
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oanc-collocation-import
+  cancel-in-progress: false
+
+jobs:
+  build-and-import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    environment: supabase-deploy
+    env:
+      SUPABASE_PROJECT_ID: bbewoaqalroekqywnuqc
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Download current official OANC GrAF archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.parse import urljoin
+          from urllib.request import Request, urlopen
+
+          page = "https://anc.org/data/oanc/download/"
+          req = Request(page, headers={"User-Agent": "English-Pattern-Lab/1.0"})
+          html = urlopen(req, timeout=45).read().decode("utf-8", "replace")
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.hrefs = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.hrefs.extend(v for k, v in attrs if k == "href" and v)
+
+          parser = Links()
+          parser.feed(html)
+          candidates = [urljoin(page, href) for href in parser.hrefs
+                        if "graf" in href.lower() and (".zip" in href.lower() or ".tgz" in href.lower() or ".tar.gz" in href.lower())]
+          if not candidates:
+              raise SystemExit("Official OANC download page did not expose a GrAF archive link.")
+          archive_url = next((url for url in candidates if url.lower().endswith(".zip")), candidates[0])
+          print(f"Official OANC archive selected: {archive_url}")
+          with urlopen(Request(archive_url, headers={"User-Agent": "English-Pattern-Lab/1.0"}), timeout=120) as response, open("/tmp/oanc_graf_archive", "wb") as output:
+              while True:
+                  chunk = response.read(1024 * 1024)
+                  if not chunk:
+                      break
+                  output.write(chunk)
+          PY
+          file /tmp/oanc_graf_archive
+          sha256sum /tmp/oanc_graf_archive
+
+      - name: Extract OANC collocation candidates
+        run: |
+          mkdir -p "$RUNNER_TEMP/oanc"
+          unzip -q /tmp/oanc_graf_archive -d "$RUNNER_TEMP/oanc"
+          python scripts/build_oanc_collocations.py "$RUNNER_TEMP/oanc" --min-count 10 --output "$RUNNER_TEMP/oanc_candidates.json"
+          python scripts/export_oanc_candidate_migrations.py "$RUNNER_TEMP/oanc_candidates.json" --output-dir supabase/migrations --batch-size 400
+          echo "OANC_SHA256=$(sha256sum /tmp/oanc_graf_archive | cut -d' ' -f1)" >> "$GITHUB_ENV"
+
+      - name: Preview pending database migrations
+        run: python scripts/deploy_supabase_migrations.py --dry-run
+
+      - name: Apply additive corpus candidate migrations
+        run: python scripts/deploy_supabase_migrations.py --apply
+
+      - name: Deploy updated study API
+        uses: supabase/setup-cli@v3
+        with:
+          version: latest
+
+      - name: Deploy Edge Function
+        run: supabase functions deploy study-api --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+
+      - name: Verify database and API
+        env:
+          SUPABASE_URL: https://bbewoaqalroekqywnuqc.supabase.co
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY || 'sb_publishable_WXbXwWCBTyk9sZRziynvtA_o3MjDFiz' }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          request = urllib.request.Request(
+              os.environ["SUPABASE_URL"] + "/functions/v1/study-api",
+              data=json.dumps({"action": "health"}).encode(),
+              headers={"Content-Type": "application/json", "apikey": os.environ["SUPABASE_PUBLISHABLE_KEY"]},
+              method="POST",
+          )
+          with urllib.request.urlopen(request, timeout=30) as response:
+              result = json.load(response)
+          if result.get("ok") is not True or result.get("database") != "connected":
+              raise SystemExit(f"Health check failed: {result}")
+          print("study-api health check passed; database connected.")
+          PY
+
+      - name: Preserve candidate data and generated SQL for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: oanc-collocation-candidates-${{ github.run_number }}
+          retention-days: 14
+          path: |
+            ${{ runner.temp }}/oanc_candidates.json
+            supabase/migrations/*_oanc_collocation_candidates_*.sql
