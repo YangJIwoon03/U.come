@@ -70,7 +70,7 @@ function installRemoteProfile(result){
   if(recovered||!alreadyAssigned)saveProfile();
 }
 function updateSyncStatus(){const node=$('#sync-status');if(!node)return;
-  const descriptions={local:'로컬 시험 모드',saved:'클라우드 저장 완료',saving:'저장 중...',pending:'저장 대기...',conflict:'다른 기기 수정 감지: 새로고침 필요',error:'저장 실패: 다시 저장 필요'};
+  const descriptions={local:'로컬 저장',saved:'저장 완료',saving:'저장 중...',pending:'저장 대기...',conflict:'동기화 충돌',error:'저장 실패'};
   node.textContent=descriptions[ui.syncStatus]||ui.syncStatus;
   node.className='offline-tag '+(['error','conflict'].includes(ui.syncStatus)?'sync-alert':'');
 }
@@ -135,7 +135,6 @@ const heading=(kicker,title,desc='')=>`<div class="view-header"><div><div class=
 
 function renderDashboard(){
  const progress=sessionProgress(profile);
- const totalNews=Object.values(profile.activityLog||{}).reduce((a,x)=>a+(Array.isArray(x?.articleIds)?x.articleIds.length:0),0);
  return `<div class="dashboard-head"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>안녕하세요, ${esc(profile.displayName)}!</h1><p>${profile.currentSession}차시 · 새 문장 ${progress.newDone}/5 · 복습 ${progress.reviewDone}/${progress.reviewTotal}</p></div><div class="dash-bulldog">${bulldogSvg}</div></div>
  <div class="dashboard-grid">${navs.map(([key,label],i)=>`<button class="dash-tile dash-${key}" data-act="nav" data-val="${key}"><span class="dash-symbol">${['▣','↻','▤','◇','☆'][i]}</span><span>${label}</span><span class="dash-arrow">↗</span></button>`).join('')}</div>
  <div class="dashboard-actions"><button class="calendar-launch" data-act="calendar"><span>🗓️</span><strong>학습 기록 달력</strong><span>→</span></button><button class="btn dash-logout" data-act="logout">로그아웃</button></div>`
@@ -191,7 +190,19 @@ function renderReview(){
  ${current&&sentence?`<div class="pane-actions"><span class="news-small">${queue.done+1}번째 문장</span><button class="btn primary" data-act="complete-review" data-id="${esc(current.id)}" data-offset="${current.offset}">${listening?'듣기 완료':'확인 완료'} →</button></div>`:''}
  </section>`;
 }
-function renderCollocation(){const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase),left=edges.filter(e=>e.direction==='left').sort((a,b)=>a.priority-b.priority),right=edges.filter(e=>e.direction==='right').sort((a,b)=>a.priority-b.priority),def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase),starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);return heading('COLLOCATION EXPLORER','단어의 연결을 탐색해 봐','앞에 오는 단어는 왼쪽, 뒤에 오는 단어는 오른쪽에 표시해. 클릭하면 표현을 계속 확장할 수 있어.')+`<div class="search-row"><input id="collocationInput" class="field" placeholder="예: responsibility, take, decision" value="${esc(ui.searchPhrase)}" list="phrase-options"/><datalist id="phrase-options">${collocations.phrases.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist><button class="btn primary" data-act="search-collocation">탐색</button></div><div class="split"><section class="panel graph-panel"><div class="segment-header" style="padding:10px 8px"><strong>${esc(ui.searchPhrase)}</strong><span class="chip">${cloudMode?'Supabase 연결 데이터':'시범 연결 데이터'}</span></div>${collocationGraph(left,right,ui.searchPhrase)}${ui.collocationLoading?'<p class="info-small">Supabase에서 연결 정보를 가져오는 중...</p>':''}${ui.collocationError?`<p class="notice">${esc(ui.collocationError)}</p>`:''}<div class="graph-axis"><span>← 앞에 연결되는 단어</span><span>뒤에 연결되는 단어 →</span></div><p class="graph-note">점과 선의 강조는 편집 우선순위야. 코퍼스 검증 전에는 실제 확률이나 빈도를 의미하지 않아.</p><div class="divider"></div><div class="segment-header"><strong>연결 후보</strong><span class="count">총 ${edges.length}개</span></div><div class="pill-row">${edges.map(e=>`<button class="btn" data-act="expand-phrase" data-val="${esc(e.to)}">${e.direction==='left'?'← ':'→ '}${esc(e.word)}</button>`).join('')||'<span class="muted small">이 표현에서 더 확장할 수 있는 후보가 없어.</span>'}</div></section><aside class="panel"><div class="overline">CURRENT EXPRESSION</div><div class="definition-title">${esc(ui.searchPhrase)}</div>${def?`<div class="chip green">완성된 학습 표현</div>${scoreBoxes(def)}<div class="callout"><div class="callout-heading">ENGLISH DEFINITION</div><p>${esc(def.en)}</p></div><h3 class="panel-title" style="margin-top:20px">한국어 의미</h3><p class="translation">${esc(def.ko)}</p><h3 class="panel-title" style="margin-top:20px">Examples</h3>${(def.examples||[]).map(([en,ko])=>`<div class="example">${esc(en)}<em>${esc(ko)}</em></div>`).join('')}<div class="divider"></div><button class="btn ${starred?'soft':'primary'}" data-act="star-collocation" data-val="${esc(ui.searchPhrase)}">${starred?'★ 학습장 별표 해제':'☆ 학습장에 별표 저장'}</button>`:`<p class="info-small">아직 학습용 영영 정의와 예문이 등록되지 않은 탐색 중간 단계야. 연결을 선택해 표현을 완성해 봐.</p>`}<div class="divider"></div><button class="btn" data-act="reset-collocation">처음으로 돌아가기</button></aside></div>`}
+function renderCollocation(){
+ const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase).sort((a,b)=>a.priority-b.priority);
+ const def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase);
+ const starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);
+ return heading('COLLOCATION EXPLORER','Collocation')+
+ '<div class="search-row"><input id="collocationInput" class="field" aria-label="검색할 단어" placeholder="permission, responsibility, decision…" value="'+esc(ui.searchPhrase)+'" list="phrase-options"/><datalist id="phrase-options">'+collocations.phrases.map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist><button class="btn primary" data-act="search-collocation">검색</button></div>'+
+ '<div class="collocation-layout"><section class="panel viewport-panel collocation-results"><div class="segment-header"><strong>'+esc(ui.searchPhrase)+'</strong><span class="count">'+edges.length+'개 연결</span></div><div class="pane-scroll">'+
+ (ui.collocationLoading?'<p class="info-small">검색 중...</p>':'')+(ui.collocationError?'<div class="notice">'+esc(ui.collocationError)+'</div>':'')+
+ (edges.length?edges.map(e=>'<button class="collocation-result" data-act="expand-phrase" data-val="'+esc(e.to)+'"><span class="collocation-direction">'+(e.direction==='left'?'← 앞에 연결':'뒤에 연결 →')+'</span><strong>'+esc(e.to)+'</strong><span class="collocation-action">↗</span></button>').join(''):'<div class="empty">아직 연결 데이터가 없어. 초기 편집 목록을 확장 중이야.</div>')+'</div></section>'+
+ '<aside class="panel viewport-panel collocation-details"><div class="pane-scroll"><div class="overline">EXPRESSION</div><div class="definition-title">'+esc(ui.searchPhrase)+'</div>'+
+ (def?'<div class="callout"><div class="callout-heading">의미</div><p>'+esc(def.ko)+'</p></div><p class="info-small">'+esc(def.en)+'</p>'+(def.examples||[]).map(([en,ko])=>'<div class="example">'+esc(en)+'<em>'+esc(ko)+'</em></div>').join(''):'<p class="info-small">연결된 표현을 선택해 예문과 뜻을 확인해 봐.</p>')+
+ '</div><div class="pane-actions">'+(def?'<button class="btn '+(starred?'soft':'primary')+'" data-act="star-collocation" data-val="'+esc(ui.searchPhrase)+'">'+(starred?'★ 저장 취소':'☆ 학습장 저장')+'</button>':'')+'<button class="btn" data-act="reset-collocation">↻ permission</button></div></aside></div>';
+}
 function collocationGraph(left,right,term){const cx=360,cy=190,radius=183;const nodes=[...left.map((e,i)=>({e,i,total:left.length,side:'left'})),...right.map((e,i)=>({e,i,total:right.length,side:'right'}))];const angleFor=(i,side)=>{let step=i===0?0:Math.ceil(i/2)*28*(i%2===1?1:-1);step=Math.max(-58,Math.min(58,step));return (side==='left'?180:0)+step};const lines=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.23,.72-i*.13);return `<line class="graph-line" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="${Math.max(1.5,5-i)}" opacity="${o}"/>`}).join('');const labels=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.30,.75-i*.1);return `<g class="graph-label" data-act="expand-phrase" data-val="${esc(e.to)}" role="button" tabindex="0" aria-label="${esc(e.to)}로 확장"><rect x="${(x-64).toFixed(1)}" y="${(y-18).toFixed(1)}" width="128" height="36" rx="18" fill="${side==='left'?'#2563eb':'#0f766e'}" opacity="${o}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" fill="#ffffff" font-size="${e.word.length>14?10:13}" text-anchor="middle">${esc(e.word)}</text></g>`}).join('');return `<svg class="graph" viewBox="0 0 720 380" role="img" aria-label="${esc(term)}의 앞뒤 단어 연결 그래프"><rect class="graph-bg" x="0" y="0" width="720" height="380" rx="18"/>${lines}<rect class="graph-center" x="265" y="164" width="190" height="52" rx="26"/><text class="graph-centertext" x="360" y="195" text-anchor="middle" font-size="${term.length>20?14:19}">${esc(term)}</text>${labels}</svg>`}
 function renderNotebook(kind){const sentenceKind=kind==='sentences',ids=sentenceKind?profile.starredSentenceIds:profile.starredCollocationPhrases;return `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title" style="margin:0">별표한 ${sentenceKind?'문장':'표현'}</h2><span class="badge-count">${ids.length}개</span></div>${!ids.length?`<div class="empty"><div class="empty-icon">☆</div><strong>아직 별표한 표현이 없어.</strong>학습 화면에서 마음에 드는 문장이나 표현에 별표를 눌러봐.</div>`:ids.map(id=>{const s=sentenceKind?sentenceMap.get(id):collocations.definitions.find(d=>d.phrase===id);return `<div class="notebook-card"><div style="min-width:0;flex:1"><div class="notebook-text">${esc(sentenceKind?(s?.text||id):id)}</div><div class="notebook-translation">${esc(sentenceKind?(s?.ko||'현재 JSON에서 찾을 수 없는 문장이야.'):(s?.ko||''))}</div>${s?`<div class="notebook-score">난이도 ${s.difficulty} · 실용성 ${s.practicality}</div>`:''}</div><button class="star active" aria-label="별표 해제" data-act="${sentenceKind?'star-sentence':'star-collocation'}" data-${sentenceKind?'id':'val'}="${esc(id)}">★</button></div>`}).join('')}</section>`}
 
@@ -205,18 +216,18 @@ function newsCard(a){
 function renderNewsDictionary(){
   const selected=news.senses[news.senseIndex];const savedId=currentNewsNoteId();
   const starred=Boolean(savedId && (profile.starredNewsWords||[]).some(n=>n.id===savedId));
-  return `<aside class="panel news-dictionary" aria-live="polite"><div class="overline">DICTIONARY · 학습 도구</div>
-  <h2 class="panel-title">단어 검색</h2>
+  return `<aside class="panel news-dictionary viewport-panel" aria-live="polite"><div class="overline">DICTIONARY · 학습 도구</div>
+  <h2 class="panel-title">단어 검색</h2><div class="dictionary-scroll">
   <form id="news-word-form" class="news-word-form"><input id="news-word-input" class="field" name="word" autocomplete="off" placeholder="예: agreement" value="${esc(news.word)}" aria-label="찾을 영어 단어"/><button class="btn primary" type="submit">검색</button></form>
   ${news.dictionaryLoading?'<div class="notice">사전에서 뜻을 찾는 중...</div>':''}
   ${news.dictError?`<div class="notice">${esc(news.dictError)}</div>`:''}
   ${!news.senses.length&&!news.dictionaryLoading?'<p class="info-small">영어 단어를 선택하면 여러 의미와 예문을 볼 수 있어.</p>':''}
-  ${news.senses.length?`<h3 class="definition-title">${esc(news.word)}</h3><p class="info-small">${news.fromSample?'직접 작성된 예시의 문맥 단어 일치도를 기준으로 정렬한 후보야. 정확도 점수는 아니야.':'독립 사전의 뜻풀이 순서야. Guardian 기사 문맥 자동 분석은 사용하지 않아.'}</p>
+  ${news.senses.length?`<h3 class="definition-title">${esc(news.word)}</h3>
   <div class="news-sense-list">${news.senses.slice(0,6).map((sense,i)=>`<button class="news-sense ${i===news.senseIndex?'active':''}" data-act="news-sense" data-val="${i}"><span class="news-small">${esc(sense.partOfSpeech||'word')}</span><span>${esc(sense.definition)}</span>${sense.example?`<em>${esc(sense.example)}</em>`:''}</button>`).join('')}</div>
   ${news.collocations.length?`<div class="divider"></div><div class="callout-heading">DATABASE COLLOCATIONS</div><div class="pill-row">${news.collocations.map(item=>`<button class="chip" data-act="news-to-collocation" data-val="${esc(item.to)}">${esc(item.to)}</button>`).join('')}</div>`:''}
   <button class="btn ${starred?'soft':'primary'}" data-act="news-note-toggle">${starred?'★ 암기노트에서 제거':'☆ 이 의미를 암기노트에 저장'}</button>
   <p class="news-small">사전: <a href="https://dictionaryapi.dev/" target="_blank" rel="noopener noreferrer">Free Dictionary API</a> · <a href="${esc(selected?.dictionaryUrl||'https://en.wiktionary.org/') }" target="_blank" rel="noopener noreferrer">Wiktionary 원문</a> (CC BY-SA)</p>`:''}
-  </aside>`;
+  </div></aside>`;
 }
 function renderNews(){
  const info=news.window||seoulPublicationWindow();
@@ -240,8 +251,7 @@ function renderNewsDetail(){
 
 function renderNewsNotebook(){
   ensureNewsNotes();const items=profile.starredNewsWords;
-  return 
-  `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title">뉴스 단어 암기노트</h2><span class="badge-count">${items.length}개</span></div>
+  return `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title">뉴스 단어 암기노트</h2><span class="badge-count">${items.length}개</span></div>
   ${items.length?items.map(n=>`<div class="notebook-card"><div style="flex:1;min-width:0"><strong class="notebook-text">${esc(n.word)}</strong><span class="chip">${esc(n.partOfSpeech)}</span><p class="notebook-translation">${esc(n.definition)}</p><p class="news-small">${n.articleUrl?`<a href="${esc(n.articleUrl)}" target="_blank" rel="noopener noreferrer">기사 출처</a> · `:''}<a href="${esc(n.dictionaryUrl)}" target="_blank" rel="noopener noreferrer">Wiktionary</a> · CC BY-SA</p></div><button class="star active" data-act="news-note-remove" data-val="${esc(n.id)}" aria-label="저장 해제">★</button></div>`).join(''):'<div class="empty"><strong>아직 저장한 단어가 없어.</strong><p>뉴스에서 단어를 조회하고 직접 저장해 봐.</p></div>'}</section>`;
 }
 async function loadNews(force=false){
@@ -345,7 +355,7 @@ async function doSignup(form){
   const name=String(new FormData(form).get('name')||'').trim().replace(/\s+/g,' ');
   if(!validName(name)){ui.error='이름을 1~60자로 입력해 줘.';renderAuth();return}
   if(ui.authBusy)return;
-  ui.authBusy=true;ui.error='';renderAuth();
+  ui.authBusy=true;ui.error='';const submit=form.querySelector('button[type="submit"]');if(submit)submit.disabled=true;
   try{
     if(cloudMode){
       const result=ui.authMode==='register'?await cloud.register(name):await cloud.login(name);
