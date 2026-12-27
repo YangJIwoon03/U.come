@@ -1,6 +1,9 @@
 name: Build OANC collocation candidates and import
 
 on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/build-oanc-collocations.yml']
   workflow_dispatch:
 
 permissions:
