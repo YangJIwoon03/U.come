@@ -1,4 +1,4 @@
-name: Build OANC collocation candidates and import
+name: Build OANC GrAF collocation candidates and import
 
 on:
   push:
