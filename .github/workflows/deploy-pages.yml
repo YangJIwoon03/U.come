@@ -34,6 +34,10 @@ jobs:
         run: |
           python -m unittest discover -s tests -p 'test_*.py' -v
           node --test frontend/tests/*.test.mjs
+          node --check frontend/assets/app.mjs
+          node --check frontend/assets/activity.mjs
+          node --check frontend/assets/guardian-frame.mjs
+          node --check frontend/assets/news-client.mjs
       - name: Build public-only static site
         env:
           EPL_NEWS_API_URL: ${{ vars.NEWS_API_URL || 'https://bbewoaqalroekqywnuqc.supabase.co/functions/v1/guardian-news' }}
