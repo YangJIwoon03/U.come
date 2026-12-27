@@ -124,6 +124,6 @@ Deno.serve(async req => {
     const code=typeof err?.code==='string'?err.code:'unknown';
     const status=typeof err?.status==='number'?err.status:undefined;
     console.error('study-api request failure', {code,status,action:typeof payload?.action==='string'?payload.action:'unknown'});
-    return reply({error:'서버 요청 처리에 실패했습니다. SQL과 Edge Function 설정을 확인하세요.',code:'server_error'},500);
+    return reply({error:'서버 요청 처리에 실패했습니다. SQL과 Edge Function 설정을 확인하세요.',code:'server_error',dbCode:code,dbStatus:status||null},500);
   }
 });
