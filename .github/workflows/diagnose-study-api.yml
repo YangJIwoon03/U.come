@@ -1,4 +1,4 @@
-name: Diagnose study API safely (one-time)
+name: Final verify study API safely (one-time)
 on:
   push:
     branches: [main]
