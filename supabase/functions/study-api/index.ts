@@ -98,8 +98,8 @@ Deno.serve(async req => {
       if(se)throw se;
       if(!source)return reply({phrase,connections:[],definition:null});
       const {data:edges,error:ee}=await admin.from('collocation_connections')
-        .select('direction,editorial_priority,source_phrase_id,result_phrase_id,added_word_id')
-        .eq('source_phrase_id',source.id).order('editorial_priority',{ascending:true}).limit(100);
+        .select('direction,editorial_priority,source_phrase_id,result_phrase_id,added_word_id,raw_frequency,logdice,corpus_name,data_status,relation_type')
+        .eq('source_phrase_id',source.id).order('editorial_priority',{ascending:true,nullsFirst:false}).order('logdice',{ascending:false,nullsFirst:false}).order('raw_frequency',{ascending:false,nullsFirst:false}).limit(500);
       if(ee)throw ee;
       const targets=await selectMany(admin,'collocation_phrases','id,phrase','id',(edges||[]).map(e=>e.result_phrase_id));
       const words=await selectMany(admin,'collocation_words','id,lemma','id',(edges||[]).map(e=>e.added_word_id));
@@ -113,7 +113,7 @@ Deno.serve(async req => {
       if(xe)throw xe;
       return reply({phrase,connections:(edges||[]).map(e=>({
         from:phrase,word:wordMap.get(e.added_word_id)||'',to:targetMap.get(e.result_phrase_id)||'',
-        direction:e.direction,priority:e.editorial_priority||9
+        direction:e.direction,priority:e.editorial_priority,rawFrequency:e.raw_frequency,logDice:e.logdice,corpus:e.corpus_name,dataStatus:e.data_status,relationType:e.relation_type
       })),definition:d?{phrase,en:d.definition_en,ko:d.meaning_ko,
         difficulty:d.difficulty,practicality:d.practicality,examples:(ex||[]).map(x=>[x.sentence_en,x.translation_ko])}:null});
     }
