@@ -109,13 +109,14 @@ Deno.serve(async req => {
         .select('definition_en,meaning_ko,difficulty,practicality').eq('phrase_id',source.id).maybeSingle();
       if(de)throw de;
       const {data:ex,error:xe}=await admin.from('collocation_examples')
-        .select('sentence_en,translation_ko').eq('phrase_id',source.id).order('id',{ascending:true}).limit(10);
+        .select('sentence_en,translation_ko,source_note').eq('phrase_id',source.id).order('id',{ascending:true}).limit(10);
       if(xe)throw xe;
       return reply({phrase,connections:(edges||[]).map(e=>({
         from:phrase,word:wordMap.get(e.added_word_id)||'',to:targetMap.get(e.result_phrase_id)||'',
         direction:e.direction,priority:e.editorial_priority,rawFrequency:e.raw_frequency,logDice:e.logdice,corpus:e.corpus_name,dataStatus:e.data_status,relationType:e.relation_type
-      })),definition:d?{phrase,en:d.definition_en,ko:d.meaning_ko,
-        difficulty:d.difficulty,practicality:d.practicality,examples:(ex||[]).map(x=>[x.sentence_en,x.translation_ko])}:null});
+      })),examples:(ex||[]).map(x=>[x.sentence_en,x.translation_ko,x.source_note]),
+      definition:d?{phrase,en:d.definition_en,ko:d.meaning_ko,
+        difficulty:d.difficulty,practicality:d.practicality,examples:(ex||[]).map(x=>[x.sentence_en,x.translation_ko,x.source_note])}:null});
     }
     if(action==='health'){await dbPing();return reply({ok:true,service:'study-api-v1.6',database:'connected'});}
     return reply({error:'지원하지 않는 요청'},400);
