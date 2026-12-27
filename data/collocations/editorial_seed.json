@@ -74,6 +74,46 @@
     {
       "lemma": "difference",
       "pos": "noun"
+    },
+    {
+      "lemma": "permission",
+      "pos": "noun"
+    },
+    {
+      "lemma": "get",
+      "pos": "verb"
+    },
+    {
+      "lemma": "ask for",
+      "pos": "verb phrase"
+    },
+    {
+      "lemma": "obtain",
+      "pos": "verb"
+    },
+    {
+      "lemma": "seek",
+      "pos": "verb"
+    },
+    {
+      "lemma": "request",
+      "pos": "verb"
+    },
+    {
+      "lemma": "grant",
+      "pos": "verb"
+    },
+    {
+      "lemma": "give",
+      "pos": "verb"
+    },
+    {
+      "lemma": "with",
+      "pos": "preposition"
+    },
+    {
+      "lemma": "from",
+      "pos": "preposition"
     }
   ],
   "phrases": [
@@ -102,7 +142,21 @@
     "break",
     "take a break",
     "difference",
-    "make a difference"
+    "make a difference",
+    "permission",
+    "get",
+    "ask for",
+    "get permission",
+    "ask for permission",
+    "obtain permission",
+    "seek permission",
+    "request permission",
+    "grant permission",
+    "give permission",
+    "permission to",
+    "permission from",
+    "permission for",
+    "with permission"
   ],
   "connections": [
     {
@@ -272,6 +326,97 @@
       "direction": "right",
       "to": "make a difference",
       "priority": 2
+    },
+    {
+      "from": "permission",
+      "word": "get",
+      "direction": "left",
+      "to": "get permission",
+      "priority": 1
+    },
+    {
+      "from": "permission",
+      "word": "ask for",
+      "direction": "left",
+      "to": "ask for permission",
+      "priority": 2
+    },
+    {
+      "from": "permission",
+      "word": "obtain",
+      "direction": "left",
+      "to": "obtain permission",
+      "priority": 3
+    },
+    {
+      "from": "permission",
+      "word": "seek",
+      "direction": "left",
+      "to": "seek permission",
+      "priority": 4
+    },
+    {
+      "from": "permission",
+      "word": "request",
+      "direction": "left",
+      "to": "request permission",
+      "priority": 5
+    },
+    {
+      "from": "permission",
+      "word": "grant",
+      "direction": "left",
+      "to": "grant permission",
+      "priority": 6
+    },
+    {
+      "from": "permission",
+      "word": "give",
+      "direction": "left",
+      "to": "give permission",
+      "priority": 7
+    },
+    {
+      "from": "permission",
+      "word": "to",
+      "direction": "right",
+      "to": "permission to",
+      "priority": 1
+    },
+    {
+      "from": "permission",
+      "word": "from",
+      "direction": "right",
+      "to": "permission from",
+      "priority": 2
+    },
+    {
+      "from": "permission",
+      "word": "for",
+      "direction": "right",
+      "to": "permission for",
+      "priority": 3
+    },
+    {
+      "from": "permission",
+      "word": "with",
+      "direction": "left",
+      "to": "with permission",
+      "priority": 8
+    },
+    {
+      "from": "get",
+      "word": "permission",
+      "direction": "right",
+      "to": "get permission",
+      "priority": 1
+    },
+    {
+      "from": "ask for",
+      "word": "permission",
+      "direction": "right",
+      "to": "ask for permission",
+      "priority": 1
     }
   ],
   "definitions": [
@@ -432,6 +577,149 @@
         [
           "Your help really made a difference.",
           "네 도움이 정말 큰 힘이 됐어."
+        ]
+      ]
+    },
+    {
+      "phrase": "get permission",
+      "en": "To receive approval or authorization to do something.",
+      "ko": "허가를 받다",
+      "difficulty": 29,
+      "practicality": 91,
+      "examples": [
+        [
+          "You need to get permission before entering.",
+          "들어가기 전에 허가를 받아야 한다."
+        ]
+      ]
+    },
+    {
+      "phrase": "ask for permission",
+      "en": "To request approval before taking an action.",
+      "ko": "허락을 구하다",
+      "difficulty": 33,
+      "practicality": 94,
+      "examples": [
+        [
+          "Please ask for permission before using the equipment.",
+          "장비를 사용하기 전에 허락을 구하세요."
+        ]
+      ]
+    },
+    {
+      "phrase": "obtain permission",
+      "en": "To formally secure approval, often from an authority.",
+      "ko": "(공식적인) 허가를 받다",
+      "difficulty": 45,
+      "practicality": 75,
+      "examples": [
+        [
+          "We obtained permission to use the images.",
+          "우리는 그 이미지들을 사용할 허가를 받았다."
+        ]
+      ]
+    },
+    {
+      "phrase": "seek permission",
+      "en": "To try to gain approval or authorization.",
+      "ko": "허가를 구하다",
+      "difficulty": 47,
+      "practicality": 68,
+      "examples": [
+        [
+          "The researchers sought permission to publish the data.",
+          "연구자들은 데이터를 공개할 허가를 구했다."
+        ]
+      ]
+    },
+    {
+      "phrase": "request permission",
+      "en": "To formally ask for authorization.",
+      "ko": "허가를 요청하다",
+      "difficulty": 37,
+      "practicality": 76,
+      "examples": [
+        [
+          "Employees must request permission to work remotely.",
+          "직원은 재택근무 허가를 요청해야 한다."
+        ]
+      ]
+    },
+    {
+      "phrase": "grant permission",
+      "en": "To officially allow someone to do something.",
+      "ko": "허가를 내주다",
+      "difficulty": 38,
+      "practicality": 84,
+      "examples": [
+        [
+          "The school granted permission for the trip.",
+          "학교는 그 여행을 허가했다."
+        ]
+      ]
+    },
+    {
+      "phrase": "give permission",
+      "en": "To allow someone to do something.",
+      "ko": "허락해 주다",
+      "difficulty": 27,
+      "practicality": 88,
+      "examples": [
+        [
+          "Her parents gave permission for the visit.",
+          "부모님이 그 방문을 허락했다."
+        ]
+      ]
+    },
+    {
+      "phrase": "permission to",
+      "en": "Approval or authority to perform an action.",
+      "ko": "~할 허가",
+      "difficulty": 32,
+      "practicality": 83,
+      "examples": [
+        [
+          "They received permission to leave early.",
+          "그들은 일찍 떠나도 된다는 허락을 받았다."
+        ]
+      ]
+    },
+    {
+      "phrase": "permission from",
+      "en": "Approval granted by a person or organization.",
+      "ko": "~로부터 받은 허가",
+      "difficulty": 34,
+      "practicality": 76,
+      "examples": [
+        [
+          "You need permission from the owner.",
+          "소유자의 허가가 필요하다."
+        ]
+      ]
+    },
+    {
+      "phrase": "permission for",
+      "en": "Approval given for a purpose, activity or person.",
+      "ko": "~에 대한 허가",
+      "difficulty": 35,
+      "practicality": 76,
+      "examples": [
+        [
+          "The permit gives permission for limited access.",
+          "그 허가증은 제한적 접근을 허용한다."
+        ]
+      ]
+    },
+    {
+      "phrase": "with permission",
+      "en": "Provided that approval has been given.",
+      "ko": "허가를 받고",
+      "difficulty": 30,
+      "practicality": 70,
+      "examples": [
+        [
+          "Photos may be shared with permission.",
+          "사진은 허가를 받으면 공유할 수 있다."
         ]
       ]
     }

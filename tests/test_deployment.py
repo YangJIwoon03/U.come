@@ -41,7 +41,7 @@ class DeploymentTests(unittest.TestCase):
 
     def test_db_migrations_are_numbered_and_ordered(self):
         migrations = sorted((ROOT / 'supabase' / 'migrations').glob('*.sql'))
-        self.assertGreaterEqual(len(migrations), 4)
+        self.assertGreaterEqual(len(migrations), 5)
         self.assertTrue(all(f.name[:14].isdigit() for f in migrations))
         self.assertIn('CREATE TABLE IF NOT EXISTS public.app_users', migrations[0].read_text())
         self.assertIn('collocation_words', migrations[1].read_text())
