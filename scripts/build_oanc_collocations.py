@@ -58,7 +58,7 @@ def read_primary_text(path: Path) -> str:
     raise UnicodeError(f"Cannot decode OANC primary text: {path}")
 
 
-def sentence_records(pos_path: Path):
+def sentence_records(pos_path: Path, corpus_root: Path):
     suffix = "-penn.xml" if pos_path.name.endswith("-penn.xml") else "-hepple.xml"
     stem = pos_path.name[:-len(suffix)]
     text_path = pos_path.with_name(stem + ".txt")
@@ -88,7 +88,7 @@ def sentence_records(pos_path: Path):
             j += 1
         if selected:
             sentence = re.sub(r"\s+", " ", text[start:end]).strip()
-            yield text_path.relative_to(text_path.parents[1]).as_posix(), selected, sentence
+            yield text_path.relative_to(corpus_root).as_posix(), selected, sentence
 
 
 def logdice(joint: int, left: int, right: int) -> float:
@@ -113,7 +113,7 @@ def collect(root: Path, min_count: int):
             item["examples"].append({"text": sentence[:700], "source": source})
 
     for pos_path in pos_files:
-        for source, tokens, sentence in sentence_records(pos_path):
+        for source, tokens, sentence in sentence_records(pos_path, root):
             for token in tokens:
                 if token["pos"] in NOUN | VERB | ADJECTIVE | {"IN", "TO"}:
                     unigrams[(token["lemma"], token["pos"])]+=1
