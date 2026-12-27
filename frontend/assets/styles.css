@@ -607,3 +607,27 @@ html,body{background:#f5f2eb}
  .lesson-actions .btn.primary{width:112px;min-width:112px;max-width:112px;flex-basis:112px}
  .lesson-actions .btn{padding:7px 5px}
 }
+
+
+/* Collocation: approved four-branch curved-arrow pictogram (dashboard + drawer). */
+.collocation-icon{
+  width:1.25em;
+  height:1.05em;
+  display:block;
+  flex-shrink:0;
+  overflow:visible;
+  color:inherit;
+}
+.nav-icon .collocation-icon{
+  width:25px;
+  height:23px;
+  margin:0 auto;
+}
+.dash-symbol .collocation-icon{
+  width:41px;
+  height:36px;
+  color:#fff;
+}
+@media(max-width:750px){
+  .dash-symbol .collocation-icon{width:28px;height:26px}
+}
