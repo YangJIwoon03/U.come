@@ -28,43 +28,24 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Download current official OANC GrAF archive
+      - name: Download official OANC GrAF archive
         shell: bash
         run: |
           set -euo pipefail
-          python - <<'PY'
-          from html.parser import HTMLParser
-          from urllib.parse import urljoin
-          from urllib.request import Request, urlopen
-
-          page = "https://anc.org/data/oanc/download/"
-          req = Request(page, headers={"User-Agent": "English-Pattern-Lab/1.0"})
-          html = urlopen(req, timeout=45).read().decode("utf-8", "replace")
-
-          class Links(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.hrefs = []
-              def handle_starttag(self, tag, attrs):
-                  if tag == "a":
-                      self.hrefs.extend(v for k, v in attrs if k == "href" and v)
-
-          parser = Links()
-          parser.feed(html)
-          candidates = [urljoin(page, href) for href in parser.hrefs
-                        if "graf" in href.lower() and (".zip" in href.lower() or ".tgz" in href.lower() or ".tar.gz" in href.lower())]
-          if not candidates:
-              raise SystemExit("Official OANC download page did not expose a GrAF archive link.")
-          archive_url = next((url for url in candidates if url.lower().endswith(".zip")), candidates[0])
-          print(f"Official OANC archive selected: {archive_url}")
-          with urlopen(Request(archive_url, headers={"User-Agent": "English-Pattern-Lab/1.0"}), timeout=120) as response, open("/tmp/oanc_graf_archive", "wb") as output:
-              while True:
-                  chunk = response.read(1024 * 1024)
-                  if not chunk:
-                      break
-                  output.write(chunk)
-          PY
+          downloaded=0
+          for url in \
+            https://www.anc.org/OANC/OANC_GrAF.zip \
+            https://anc.org/OANC/OANC_GrAF.zip \
+            http://www.anc.org/OANC/OANC_GrAF.zip; do
+            echo "Trying official OANC archive host: $url"
+            if curl --fail --location --retry 3 --retry-all-errors --retry-delay 4 --connect-timeout 20 --max-time 1800 "$url" -o /tmp/oanc_graf_archive; then
+              downloaded=1
+              break
+            fi
+          done
+          test "$downloaded" = 1
           file /tmp/oanc_graf_archive
+          unzip -tq /tmp/oanc_graf_archive
           sha256sum /tmp/oanc_graf_archive
 
       - name: Extract OANC collocation candidates
