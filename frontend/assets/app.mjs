@@ -193,7 +193,7 @@ function renderReview(){
 }
 function renderCollocation(){const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase),left=edges.filter(e=>e.direction==='left').sort((a,b)=>a.priority-b.priority),right=edges.filter(e=>e.direction==='right').sort((a,b)=>a.priority-b.priority),def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase),starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);return heading('COLLOCATION EXPLORER','단어의 연결을 탐색해 봐','앞에 오는 단어는 왼쪽, 뒤에 오는 단어는 오른쪽에 표시해. 클릭하면 표현을 계속 확장할 수 있어.')+`<div class="search-row"><input id="collocationInput" class="field" placeholder="예: responsibility, take, decision" value="${esc(ui.searchPhrase)}" list="phrase-options"/><datalist id="phrase-options">${collocations.phrases.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist><button class="btn primary" data-act="search-collocation">탐색</button></div><div class="split"><section class="panel graph-panel"><div class="segment-header" style="padding:10px 8px"><strong>${esc(ui.searchPhrase)}</strong><span class="chip">${cloudMode?'Supabase 연결 데이터':'시범 연결 데이터'}</span></div>${collocationGraph(left,right,ui.searchPhrase)}${ui.collocationLoading?'<p class="info-small">Supabase에서 연결 정보를 가져오는 중...</p>':''}${ui.collocationError?`<p class="notice">${esc(ui.collocationError)}</p>`:''}<div class="graph-axis"><span>← 앞에 연결되는 단어</span><span>뒤에 연결되는 단어 →</span></div><p class="graph-note">점과 선의 강조는 편집 우선순위야. 코퍼스 검증 전에는 실제 확률이나 빈도를 의미하지 않아.</p><div class="divider"></div><div class="segment-header"><strong>연결 후보</strong><span class="count">총 ${edges.length}개</span></div><div class="pill-row">${edges.map(e=>`<button class="btn" data-act="expand-phrase" data-val="${esc(e.to)}">${e.direction==='left'?'← ':'→ '}${esc(e.word)}</button>`).join('')||'<span class="muted small">이 표현에서 더 확장할 수 있는 후보가 없어.</span>'}</div></section><aside class="panel"><div class="overline">CURRENT EXPRESSION</div><div class="definition-title">${esc(ui.searchPhrase)}</div>${def?`<div class="chip green">완성된 학습 표현</div>${scoreBoxes(def)}<div class="callout"><div class="callout-heading">ENGLISH DEFINITION</div><p>${esc(def.en)}</p></div><h3 class="panel-title" style="margin-top:20px">한국어 의미</h3><p class="translation">${esc(def.ko)}</p><h3 class="panel-title" style="margin-top:20px">Examples</h3>${(def.examples||[]).map(([en,ko])=>`<div class="example">${esc(en)}<em>${esc(ko)}</em></div>`).join('')}<div class="divider"></div><button class="btn ${starred?'soft':'primary'}" data-act="star-collocation" data-val="${esc(ui.searchPhrase)}">${starred?'★ 학습장 별표 해제':'☆ 학습장에 별표 저장'}</button>`:`<p class="info-small">아직 학습용 영영 정의와 예문이 등록되지 않은 탐색 중간 단계야. 연결을 선택해 표현을 완성해 봐.</p>`}<div class="divider"></div><button class="btn" data-act="reset-collocation">처음으로 돌아가기</button></aside></div>`}
 function collocationGraph(left,right,term){const cx=360,cy=190,radius=183;const nodes=[...left.map((e,i)=>({e,i,total:left.length,side:'left'})),...right.map((e,i)=>({e,i,total:right.length,side:'right'}))];const angleFor=(i,side)=>{let step=i===0?0:Math.ceil(i/2)*28*(i%2===1?1:-1);step=Math.max(-58,Math.min(58,step));return (side==='left'?180:0)+step};const lines=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.23,.72-i*.13);return `<line class="graph-line" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="${Math.max(1.5,5-i)}" opacity="${o}"/>`}).join('');const labels=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.30,.75-i*.1);return `<g class="graph-label" data-act="expand-phrase" data-val="${esc(e.to)}" role="button" tabindex="0" aria-label="${esc(e.to)}로 확장"><rect x="${(x-64).toFixed(1)}" y="${(y-18).toFixed(1)}" width="128" height="36" rx="18" fill="${side==='left'?'#2563eb':'#0f766e'}" opacity="${o}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" fill="#ffffff" font-size="${e.word.length>14?10:13}" text-anchor="middle">${esc(e.word)}</text></g>`}).join('');return `<svg class="graph" viewBox="0 0 720 380" role="img" aria-label="${esc(term)}의 앞뒤 단어 연결 그래프"><rect class="graph-bg" x="0" y="0" width="720" height="380" rx="18"/>${lines}<rect class="graph-center" x="265" y="164" width="190" height="52" rx="26"/><text class="graph-centertext" x="360" y="195" text-anchor="middle" font-size="${term.length>20?14:19}">${esc(term)}</text>${labels}</svg>`}
-function renderNotebook(kind){const sentenceKind=kind==='sentences',ids=sentenceKind?profile.starredSentenceIds:profile.starredCollocationPhrases;return heading('PERSONAL NOTEBOOK',sentenceKind?'학습장 · 문장':'학습장 · Collocation','학습 중 직접 별표를 누른 표현만 여기에 보여줘. 전체 학습 진도는 별도로 관리돼.')+`<section class="panel"><div class="notebook-head"><h2 class="panel-title" style="margin:0">별표한 ${sentenceKind?'문장':'표현'}</h2><span class="badge-count">${ids.length}개</span></div>${!ids.length?`<div class="empty"><div class="empty-icon">☆</div><strong>아직 별표한 표현이 없어.</strong>학습 화면에서 마음에 드는 문장이나 표현에 별표를 눌러봐.</div>`:ids.map(id=>{const s=sentenceKind?sentenceMap.get(id):collocations.definitions.find(d=>d.phrase===id);return `<div class="notebook-card"><div style="min-width:0;flex:1"><div class="notebook-text">${esc(sentenceKind?(s?.text||id):id)}</div><div class="notebook-translation">${esc(sentenceKind?(s?.ko||'현재 JSON에서 찾을 수 없는 문장이야.'):(s?.ko||''))}</div>${s?`<div class="notebook-score">난이도 ${s.difficulty} · 실용성 ${s.practicality}</div>`:''}</div><button class="star active" aria-label="별표 해제" data-act="${sentenceKind?'star-sentence':'star-collocation'}" data-${sentenceKind?'id':'val'}="${esc(id)}">★</button></div>`}).join('')}</section>`}
+function renderNotebook(kind){const sentenceKind=kind==='sentences',ids=sentenceKind?profile.starredSentenceIds:profile.starredCollocationPhrases;return `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title" style="margin:0">별표한 ${sentenceKind?'문장':'표현'}</h2><span class="badge-count">${ids.length}개</span></div>${!ids.length?`<div class="empty"><div class="empty-icon">☆</div><strong>아직 별표한 표현이 없어.</strong>학습 화면에서 마음에 드는 문장이나 표현에 별표를 눌러봐.</div>`:ids.map(id=>{const s=sentenceKind?sentenceMap.get(id):collocations.definitions.find(d=>d.phrase===id);return `<div class="notebook-card"><div style="min-width:0;flex:1"><div class="notebook-text">${esc(sentenceKind?(s?.text||id):id)}</div><div class="notebook-translation">${esc(sentenceKind?(s?.ko||'현재 JSON에서 찾을 수 없는 문장이야.'):(s?.ko||''))}</div>${s?`<div class="notebook-score">난이도 ${s.difficulty} · 실용성 ${s.practicality}</div>`:''}</div><button class="star active" aria-label="별표 해제" data-act="${sentenceKind?'star-sentence':'star-collocation'}" data-${sentenceKind?'id':'val'}="${esc(id)}">★</button></div>`}).join('')}</section>`}
 
 function newsCard(a){
   const chosen=a.id===news.currentId;
@@ -206,7 +206,7 @@ function renderNewsDictionary(){
   const selected=news.senses[news.senseIndex];const savedId=currentNewsNoteId();
   const starred=Boolean(savedId && (profile.starredNewsWords||[]).some(n=>n.id===savedId));
   return `<aside class="panel news-dictionary" aria-live="polite"><div class="overline">DICTIONARY · 학습 도구</div>
-  <h2 class="panel-title">단어 뜻·용법</h2><p class="info-small">본문에서 단어를 선택하거나 아래에 직접 입력해. 조회만으로는 암기노트에 저장되지 않아.</p>
+  <h2 class="panel-title">단어 검색</h2>
   <form id="news-word-form" class="news-word-form"><input id="news-word-input" class="field" name="word" autocomplete="off" placeholder="예: agreement" value="${esc(news.word)}" aria-label="찾을 영어 단어"/><button class="btn primary" type="submit">검색</button></form>
   ${news.dictionaryLoading?'<div class="notice">사전에서 뜻을 찾는 중...</div>':''}
   ${news.dictError?`<div class="notice">${esc(news.dictError)}</div>`:''}
@@ -219,31 +219,29 @@ function renderNewsDictionary(){
   </aside>`;
 }
 function renderNews(){
-  const windowInfo=news.window||seoulPublicationWindow();
-  const selected=news.articles.find(a=>a.id===news.currentId);
-  const openSource=selected?.webUrl?.startsWith('https://www.theguardian.com/')?selected.webUrl:'';
-  const sourceLink=openSource?`<a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(openSource)}">↗ Guardian 원문 보기</a>`:'';
-  return heading('GUARDIAN READER','실제 기사로 영어 읽기',`방문일 ${windowInfo.day}(한국시간) 기준, 전날 ${windowInfo.previousDay}까지 게시된 최신 5편을 선택해. 선택된 목록은 오늘 이 브라우저에서 고정돼.`)+
-  `<div class="news-intro notice">기사 목록은 Guardian Content API에서 불러오며, API 키는 서버에만 보관해. Developer API 조건에 따라 원문을 표시하고 출처·광고·임베드 요소를 보존해. <strong>기사 문맥 자동 분석은 사용하지 않아.</strong> 선택한 단어 한 개만 독립 사전에서 조회하고, 원문은 저장하지 않아.</div>
-  <div class="news-layout"><section class="panel"><div class="segment-header"><strong>고정 기사 목록</strong><span class="chip">${windowInfo.previousDay} 기준</span></div>
-  ${news.loading?'<p class="info-small">기사 목록을 확인하고 있어...</p>':''}
-  ${news.error?`<p class="notice">${esc(news.error)}</p>`:''}
-  ${news.articles.map(newsCard).join('')||'<p class="info-small">기사 목록이 아직 없어. Guardian API 키와 Edge Function 배포가 필요해.</p>'}
-  <div class="divider"></div><button class="btn" data-act="news-reload">↻ 기사 목록 다시 확인</button></section>
-  <section class="panel news-reading"><div class="overline">ARTICLE READER</div>
-  ${selected?`<h2 class="news-headline">${esc(selected.webTitle)}</h2><p class="news-small">${esc(selected.byline||'The Guardian')} · ${esc(selected.sectionName||'News')}</p>
-  ${news.article?.id===selected.id&&news.article?.bodyHtml&&news.article?.fullTextApproved&&Date.now()-news.articleLoadedAt<23*60*60*1000?`<p class="news-small">Guardian 제공 원문 · 광고·임베드·정정 안내 보존 · 기사 본문 미저장 · 단어를 더블클릭하면 사전에서 찾아볼 수 있어.</p><iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" data-article-id="${esc(selected.id)}" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="${esc(buildGuardianArticleDocument(news.article.bodyHtml,news.readerScroll))}"></iframe>`:
-  `<div class="news-permission"><strong>${news.articleLoading?'기사 원문을 불러오는 중...':news.error?'기사를 표시할 수 없어.':news.fullTextApproved?'현재 기사에 표시할 본문이 없어.':'Guardian 기사 본문 표시가 아직 설정되지 않았어.'}</strong><p>${news.articleLoading?'원문을 불러오는 동안 Guardian에서 제공한 출처·광고 요소를 그대로 보존해.':news.fullTextApproved?'Guardian에서 본문을 제공하지 않는 경우 원문 링크로 읽을 수 있어.':'Guardian Developer 라이선스 조건에 따라 게시 설정을 활성화해야 해.'}</p>${sourceLink}</div>`}
-  <div class="news-brand"><a href="https://www.theguardian.com/" target="_blank" rel="noopener noreferrer"><img src="https://static.guim.co.uk/sys-images/Guardian/Pix/pictures/2010/03/01/poweredbyguardianBLACK.png" alt="Powered by The Guardian"/></a><span>© Guardian News & Media Limited · <a href="${esc(openSource)}" target="_blank" rel="noopener noreferrer">원문 링크</a></span></div>`:
-  `<p class="info-small">왼쪽에서 기사를 선택하면 기사 정보가 표시돼.</p>`}
-  <div class="divider"></div><div class="callout-heading">사전 기능 연습 (원문 기사가 아닌 자체 작성 예시)</div>
-  <p class="news-sample" id="news-sample">${esc(readerSample)}</p><p class="news-small">위 예시에서 단어를 드래그하거나 더블클릭해 봐. 이 예시에는 문맥 기반 자동 의미 순위 기능이 적용돼.</p>
-  </section>${renderNewsDictionary()}</div>`;
+ const info=news.window||seoulPublicationWindow();
+ return heading('THE GUARDIAN','기사 읽기')+
+ '<div class="news-list-bar"><span>'+esc(info.previousDay)+'까지 발행된 최신 기사</span><button class="btn" data-act="news-reload">↻ 새로고침</button></div>'+
+ (news.loading?'<div class="info-small">기사를 불러오는 중...</div>':'')+
+ (news.error?'<div class="notice">'+esc(news.error)+'</div>':'')+
+ '<div class="news-card-grid">'+(news.articles.map((a,i)=>'<button class="news-grid-card" data-act="news-select" data-val="'+esc(a.id)+'"><span class="news-card-index">0'+(i+1)+'</span><span class="news-card-section">'+esc(a.sectionName||'NEWS')+'</span><strong>'+esc(a.webTitle)+'</strong><span class="news-card-foot">'+esc(a.byline||'The Guardian')+' <b>↗</b></span></button>').join('')||(!news.loading?'<div class="empty">표시할 기사가 없어.</div>':''))+'</div>';
 }
+function renderNewsDetail(){
+ const selected=news.articles.find(a=>a.id===news.currentId);
+ if(!selected)return heading('THE GUARDIAN','기사 읽기')+'<button class="btn" data-act="news-back">← 목록으로</button>';
+ const source=selected.webUrl?.startsWith('https://www.theguardian.com/')?selected.webUrl:'';
+ const completed=dailyActivity(profile,todayInSeoul()).articleIds.includes(selected.id);
+ const ready=news.article?.id===selected.id&&news.article?.bodyHtml&&news.article?.fullTextApproved&&Date.now()-news.articleLoadedAt<23*60*60*1000;
+ const reader=ready?'<iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" data-article-id="'+esc(selected.id)+'" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="'+esc(buildGuardianArticleDocument(news.article.bodyHtml,news.readerScroll))+'"></iframe>':'<div class="pane-scroll"><div class="news-permission">'+(news.articleLoading?'본문을 불러오는 중...':news.error?esc(news.error):'본문을 표시할 수 없어.')+'</div></div>';
+ return '<div class="article-toolbar"><button class="btn" data-act="news-back">← 기사 목록</button><span>THE GUARDIAN · '+esc(selected.sectionName||'News')+'</span><button class="btn article-complete '+(completed?'completed':'')+'" data-act="news-complete">'+(completed?'✓ 학습 완료':'✓ 학습완료')+'</button></div>'+
+ '<div class="article-layout"><section class="panel news-reading viewport-panel"><div class="article-meta"><h1 class="news-headline">'+esc(selected.webTitle)+'</h1><span>'+esc(selected.byline||'The Guardian')+'</span></div>'+reader+
+ '<div class="guardian-attribution"><a target="_blank" rel="noopener noreferrer" href="'+esc(source||'https://www.theguardian.com/')+'">The Guardian에서 원문 열기 ↗</a><span>© Guardian News & Media Limited</span></div></section>'+renderNewsDictionary()+'</div>';
+}
+
 function renderNewsNotebook(){
   ensureNewsNotes();const items=profile.starredNewsWords;
-  return heading('PERSONAL NOTEBOOK','학습장 · 뉴스 단어','직접 선택해서 저장한 단어의 뜻만 기록돼. Guardian 기사 본문은 저장하지 않아.')+
-  `<section class="panel"><div class="notebook-head"><h2 class="panel-title">뉴스 단어 암기노트</h2><span class="badge-count">${items.length}개</span></div>
+  return 
+  `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title">뉴스 단어 암기노트</h2><span class="badge-count">${items.length}개</span></div>
   ${items.length?items.map(n=>`<div class="notebook-card"><div style="flex:1;min-width:0"><strong class="notebook-text">${esc(n.word)}</strong><span class="chip">${esc(n.partOfSpeech)}</span><p class="notebook-translation">${esc(n.definition)}</p><p class="news-small">${n.articleUrl?`<a href="${esc(n.articleUrl)}" target="_blank" rel="noopener noreferrer">기사 출처</a> · `:''}<a href="${esc(n.dictionaryUrl)}" target="_blank" rel="noopener noreferrer">Wiktionary</a> · CC BY-SA</p></div><button class="star active" data-act="news-note-remove" data-val="${esc(n.id)}" aria-label="저장 해제">★</button></div>`).join(''):'<div class="empty"><strong>아직 저장한 단어가 없어.</strong><p>뉴스에서 단어를 조회하고 직접 저장해 봐.</p></div>'}</section>`;
 }
 async function loadNews(force=false){
@@ -267,14 +265,13 @@ async function loadNews(force=false){
     }
     if(!pinned.length&&selection.length)localStorage.setItem(todayNewsIdsKey(info.day),JSON.stringify(selection.map(x=>x.id)));
     news.articles=selection;
-    if(!news.articles.some(a=>a.id===news.currentId))news.currentId=news.articles[0]?.id||'';
+    if(!news.articles.some(a=>a.id===news.currentId))news.currentId='';
     news.article=null;
-    if(news.currentId)void selectNewsArticle(news.currentId);
   }catch(err){news.error=err.message||'뉴스를 불러오지 못했어.'}
   news.loading=false;render();
 }
 async function selectNewsArticle(id){
-  news.currentId=id;news.article=null;news.readerScroll=0;news.articleLoadedAt=0;
+  news.currentId=id;ui.page='newsDetail';news.article=null;news.readerScroll=0;news.articleLoadedAt=0;
   news.articleLoading=true;news.error='';render();
   if(!news.service){news.articleLoading=false;render();return}
   try{
