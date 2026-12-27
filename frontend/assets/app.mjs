@@ -116,7 +116,9 @@ async function setCollocation(phrase){
   ui.collocationLoading=false;render();
 }
 
-const bulldogSvg=`<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path stroke-width="4.9" d="M28 22Q15 11 10 28Q7 44 22 46L25 35M72 22Q85 11 90 28Q93 44 78 46L75 35M24 31Q32 16 50 19Q68 16 76 31Q81 46 76 68Q73 81 62 85L50 91L38 85Q27 81 24 68Q19 46 24 31Z"/><path stroke-width="4.5" d="M34 51Q39 45 45 51M55 51Q61 45 67 51M40 62Q50 57 60 62L64 72Q62 80 50 81Q38 80 36 72Z"/><path stroke-width="3.8" d="M50 67V73M39 73Q45 77 50 73Q55 77 61 73M31 59Q23 63 29 72M69 59Q77 63 71 72"/><path stroke-width="4.2" d="M44 61Q50 55 56 61Q54 67 50 68Q46 67 44 61Z"/></g></svg>`;
+// Contour-traced from the bulldog in the approved U.come design mock-up.
+// Vector geometry is a graphic asset only; user records and learning IDs are untouched.
+const bulldogSvg=`<svg viewBox="0 0 80 69" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" fill-rule="evenodd"><path d="M5,16 L5,17 L3,19 L3,22 L6,28 L9,31 L11,31 L12,30 L13,31 L13,33 L12,34 L12,38 L11,39 L11,45 L12,46 L12,49 L15,53 L15,61 L20,66 L24,68 L28,68 L32,66 L35,68 L40,68 L41,67 L43,68 L49,68 L52,66 L54,66 L55,67 L62,67 L68,62 L69,60 L69,57 L70,56 L69,53 L71,51 L72,47 L73,46 L73,37 L72,36 L71,32 L72,31 L75,31 L77,29 L79,25 L79,17 L69,7 L65,5 L61,5 L57,7 L53,11 L51,11 L50,10 L34,10 L33,11 L31,11 L28,8 L23,5 L18,5 L16,6 L6,16Z M17,54 L19,51 L19,49 L21,47 L23,43 L34,33 L35,34 L35,38 L39,40 L41,42 L40,43 L36,43 L34,44 L30,48 L28,55 L26,58 L26,63 L27,63 L29,60 L32,49 L38,44 L46,44 L51,47 L53,49 L56,62 L59,62 L59,60 L58,59 L58,57 L57,56 L57,54 L55,51 L54,47 L49,43 L45,43 L43,41 L44,40 L48,39 L49,38 L49,36 L47,35 L45,38 L39,38 L36,34 L38,32 L46,32 L47,33 L49,33 L51,35 L55,37 L63,45 L67,54 L67,59 L61,65 L59,65 L58,66 L54,63 L50,65 L34,65 L31,63 L30,63 L28,65 L23,65 L18,61 L17,59Z M14,35 L21,20 L25,16 L31,13 L34,13 L35,12 L40,12 L41,13 L43,13 L44,12 L49,12 L50,13 L56,14 L62,19 L70,34 L71,44 L70,45 L70,48 L68,50 L64,43 L58,37 L54,35 L51,32 L47,31 L46,30 L38,30 L37,31 L33,32 L31,34 L27,36 L21,42 L18,48 L16,50 L14,48 L14,45 L13,44 L13,41 L14,40Z M34,27 L32,27 L31,28 L27,28 L24,30 L24,32 L25,33 L27,33 L26,31 L28,29 L32,30 L32,29 L34,28Z M49,26 L49,27 L51,28 L53,30 L53,31 L55,29 L56,29 L58,31 L56,33 L59,33 L60,30 L58,28 L53,28 L51,26Z M61,7 L64,7 L66,8 L78,20 L78,22 L76,26 L73,29 L67,23 L63,16 L63,14 L62,13 L60,15 L56,12 L56,11Z M25,9 L28,12 L24,15 L22,13 L19,19 L17,21 L16,24 L11,29 L10,29 L7,25 L6,19 L18,8 L21,7Z"/></svg>`;
 function brand(){return `<button class="brand brand-button" type="button" data-act="dashboard" aria-label="U.come 대시보드"><span class="brandmark">${bulldogSvg}</span><span><span class="brandname">U.come</span><span class="branddesc">ENGLISH PATTERN LAB</span></span></button>`}
 
 function renderAuth(){app.innerHTML=`<div class="auth-screen ${ui.authTransition?'auth-leaving':''}"><section class="auth-left"><div class="auth-brand">${brand()}</div><div class="auth-hero"><div class="eyebrow">LEARN THE PATTERNS</div><h1>English,<br/>one pattern<br/>at a time.</h1></div><div class="auth-foot">U.come · Your learning space</div></section><section class="auth-right"><div class="auth-card"><div class="eyebrow">WELCOME TO U.COME</div><div class="auth-title">${ui.authMode==='register'?'영어 학습 시작하기':'다시 만나서 반가워'}</div><div class="auth-tabs"><button class="auth-tab ${ui.authMode==='register'?'active':''}" data-act="auth-mode" data-val="register">회원가입</button><button class="auth-tab ${ui.authMode==='login'?'active':''}" data-act="auth-mode" data-val="login">기존 사용자</button></div><form id="auth-form"><label class="label" for="name">사용자 이름</label><input class="field" id="name" name="name" maxlength="60" autocomplete="nickname" placeholder="이름을 입력하세요" required/><div class="auth-error">${esc(ui.error)}</div><button class="btn primary" style="width:100%" type="submit" ${ui.authBusy?'disabled':''}>${ui.authMode==='register'?'시작하기':'학습 이어하기'} →</button></form><p class="auth-bottom">${cloudMode?'학습 기록이 클라우드에 저장돼.':'이 브라우저에 학습 기록이 저장돼.'}</p></div></section></div>`}
@@ -125,47 +127,76 @@ const navs=[['learn','새 문장 학습','book-open'],['review','문장 복습',
 const navIcons={learn:'▣',review:'↻',news:'▤',collocation:'◇',notebook:'☆'};
 function navMarkup(){return `<nav class="nav-list" aria-label="학습 메뉴">${navs.map(([key,label])=>`<button class="nav-btn nav-${key} ${ui.page===key||ui.page==='newsDetail'&&key==='news'?'active':''}" data-act="nav" data-val="${key}"><span class="nav-icon">${navIcons[key]}</span><span>${label}</span></button>`).join('')}</nav>`}
 function shell(content){
- const progress=sessionProgress(profile);const label=navs.find(([key])=>key===ui.page)?.[1]||(ui.page==='newsDetail'?'기사 읽기':ui.page==='calendar'?'학습 기록':'대시보드');
- return `<div class="shell theme-${ui.page}"><aside class="sidebar">${brand()}${navMarkup()}<div class="user-chip"><div class="avatar">${esc(profile.displayName.slice(0,1))}</div><div class="user-info"><div class="user-name">${esc(profile.displayName)}</div><div class="user-sub">${profile.currentSession}차시</div></div><button class="tiny-link" data-act="logout">로그아웃</button></div></aside>
- <div class="mobile-top">${brand()}<button class="btn" data-act="toggle-menu">☰</button></div>${ui.menuOpen?`<div class="mobile-menu">${navMarkup()}<button class="btn" data-act="logout">로그아웃</button></div>`:''}
- <main class="main"><div class="main-inner"><div class="topbar"><div class="crumb">${esc(label)}</div><div class="top-right"><span class="pill">${profile.currentSession}차시</span><span id="sync-status" class="offline-tag ${['error','conflict'].includes(ui.syncStatus)?'sync-alert':''}">${cloudMode?esc({saved:"저장 완료",saving:"저장 중",pending:"저장 대기",conflict:"동기화 충돌",error:"저장 실패"}[ui.syncStatus]||"클라우드"):"로컬 저장"}</span></div></div>${cloudMode&&['error','conflict'].includes(ui.syncStatus)?`<div class="notice sync-notice">학습 기록 동기화를 확인해 줘. ${ui.syncStatus==='error'?'<button class="btn" data-act="retry-sync">재시도</button>':''}</div>`:''}<div class="view-body">${content}</div></div></main></div>`
+  const dashboard=ui.page==='dashboard';
+  const menu=(!dashboard&&ui.menuOpen)?'<div class="drawer-layer"><button class="drawer-backdrop" data-act="menu-dismiss" aria-label="메뉴 닫기"></button><aside class="menu-drawer" aria-label="학습 메뉴"><div class="drawer-top">'+brand()+'<button class="drawer-close" data-act="menu-dismiss" aria-label="닫기">×</button></div>'+navMarkup()+'<div class="drawer-bottom"><button class="btn" data-act="dashboard">대시보드</button><button class="btn" data-act="logout">로그아웃</button></div></aside></div>':'';
+  const menuButton=dashboard?'':'<button class="menu-trigger" data-act="toggle-menu" aria-label="메뉴 열기" title="메뉴"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6H20M4 12H20M4 18H20"/></svg></button>';
+  const warning=cloudMode&&['error','conflict'].includes(ui.syncStatus)?'<div class="notice sync-notice" role="alert">클라우드 저장에 문제가 있어. 기존 학습 기록은 보존해 줘. <button class="btn" data-act="retry-sync">다시 시도</button></div>':'';
+  return '<div class="shell theme-'+ui.page+(dashboard?' shell-dashboard':'')+(ui.authTransition?' dashboard-arriving':'')+'">'+
+    '<header class="app-header">'+menuButton+brand()+'</header>'+menu+
+    '<main class="main"><div class="main-inner">'+warning+'<div class="view-body">'+content+'</div></div></main>'+
+    '<span id="sync-status" class="sr-only" role="status" aria-live="polite"></span></div>';
 }
+
 function navLabel(){return navs.find(([id])=>id===ui.page)?.[1]||'대시보드'}
 const heading=(kicker,title,desc='')=>`<div class="view-header"><div><div class="eyebrow">${kicker}</div><h1 class="page-title">${title}</h1></div>${desc?`<p class="subtitle">${desc}</p>`:''}</div>`;
 
 function renderDashboard(){
- const progress=sessionProgress(profile);
- return `<div class="dashboard-head"><div><div class="eyebrow">YOUR LEARNING SPACE</div><h1>안녕하세요, ${esc(profile.displayName)}!</h1><p>${profile.currentSession}차시 · 새 문장 ${progress.newDone}/5 · 복습 ${progress.reviewDone}/${progress.reviewTotal}</p></div><div class="dash-bulldog">${bulldogSvg}</div></div>
- <div class="dashboard-grid">${navs.map(([key,label],i)=>`<button class="dash-tile dash-${key}" data-act="nav" data-val="${key}"><span class="dash-symbol">${['▣','↻','▤','◇','☆'][i]}</span><span>${label}</span><span class="dash-arrow">↗</span></button>`).join('')}</div>
- <div class="dashboard-actions"><button class="calendar-launch" data-act="calendar"><span>🗓️</span><strong>학습 기록 달력</strong><span>→</span></button><button class="btn dash-logout" data-act="logout">로그아웃</button></div>`
-}
-function renderCalendar(){
- const parts=ui.calendarView.split('-').map(Number),month=calendarMonth(parts[0],parts[1]),today=todayInSeoul();
- const cells=Array(month.blank).fill(0).concat(month.days);
- const selected=dailyActivity(profile,ui.calendarSelected);
- const date=(n)=>ui.calendarView+'-'+String(n).padStart(2,'0');
- return `<div class="calendar-view"><div class="calendar-main panel"><div class="calendar-heading"><button class="btn" data-act="calendar-month" data-val="-1" aria-label="이전 달">‹</button><h2>${month.year}년 ${month.month}월</h2><button class="btn" data-act="calendar-month" data-val="1" aria-label="다음 달">›</button></div><div class="calendar-grid">${['월','화','수','목','금','토','일'].map(n=>`<span class="calendar-weekday">${n}</span>`).join('')}${cells.map(n=>n?`<button class="calendar-day ${date(n)===ui.calendarSelected?'selected':''} ${date(n)===today?'today':''} ${(()=>{const x=dailyActivity(profile,date(n));return x.sentenceSessions.length||x.reviewSessions.length||x.articleIds.length})()?'studied':''}" data-act="calendar-day" data-val="${date(n)}">${n}</button>`:'<span></span>').join('')}</div></div>
- <aside class="panel calendar-summary"><h2>${esc(ui.calendarSelected)}</h2><div class="calendar-row"><span>▣ 문장 학습</span><strong>${selected.sentenceSessions.length?selected.sentenceSessions.map(x=>x+'차시').join(', '):'기록 없음'}</strong></div><div class="calendar-row"><span>↻ 문장 복습</span><strong>${selected.reviewSessions.length?selected.reviewSessions.map(x=>x+'차시').join(', '):'기록 없음'}</strong></div><div class="calendar-row"><span>▤ 기사 읽기</span><strong>${selected.articleIds.length}편</strong></div><p class="news-small">기록 기능 도입 이후 완료한 학습부터 표시돼.</p></aside></div>`
+  const progress=sessionProgress(profile);
+  return '<section class="dashboard-head"><div class="dashboard-greeting"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>안녕하세요, '+esc(profile.displayName)+'!</h1><p>'+profile.currentSession+'차시 · 새 문장 '+progress.newDone+'/5 · 복습 '+progress.reviewDone+'/'+progress.reviewTotal+'</p></div><button class="dashboard-logout" data-act="logout" aria-label="로그아웃">로그아웃 <span aria-hidden="true">↗</span></button><div class="dash-bulldog">'+bulldogSvg+'</div></section>'+
+   '<div class="dashboard-grid">'+navs.map(([key,label],i)=>'<button class="dash-tile dash-'+key+'" data-act="nav" data-val="'+key+'"><span class="dash-symbol">'+['▣','↻','▤','◇','☆'][i]+'</span><span>'+label+'</span><span class="dash-arrow">↗</span></button>').join('')+'</div>'+
+   '<div class="dashboard-actions"><button class="dashboard-calendar" data-act="calendar" title="학습 기록 달력" aria-label="학습 기록 달력"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="21" rx="3"/><path d="M10 4v7M22 4v7M4 14h24"/><path d="M10 20h4M18 20h4M10 24h4"/></svg></button></div>';
 }
 
-function scoreBoxes(item){const d=item?.difficulty??0,p=item?.practicality??0;return `<div class="score-grid"><div class="score-box"><div class="score-head"><span>난이도</span><span>${d}/100</span></div><div class="score-bar difficulty"><span style="width:${d}%"></span></div><div class="score-sub">높을수록 복잡한 표현</div></div><div class="score-box"><div class="score-head"><span>실용성</span><span>${p}/100</span></div><div class="score-bar practicality"><span style="width:${p}%"></span></div><div class="score-sub">높을수록 활용도가 높은 표현</div></div></div>`}
+function renderCalendar(){
+  const parts=ui.calendarView.split('-').map(Number);
+  const month=calendarMonth(parts[0],parts[1]);
+  const today=todayInSeoul();
+  const cells=Array(month.blank).fill(0).concat(month.days);
+  const date=(day)=>ui.calendarView+'-'+String(day).padStart(2,'0');
+  const weekdays=['월','화','수','목','금','토','일'];
+  return '<div class="calendar-view calendar-full"><section class="panel calendar-main"><div class="calendar-heading"><button class="btn" data-act="calendar-month" data-val="-1" aria-label="이전 달">‹</button><h2>'+month.year+'년 '+month.month+'월</h2><button class="btn" data-act="calendar-month" data-val="1" aria-label="다음 달">›</button></div>'+
+    '<div class="calendar-grid">'+weekdays.map((day,i)=>'<span class="calendar-weekday '+(i===5?'weekend-saturday':i===6?'weekend-sunday':'')+'">'+day+'</span>').join('')+
+    cells.map((n,i)=>{
+      if(!n)return '<span class="calendar-blank" aria-hidden="true"></span>';
+      const key=date(n),entry=dailyActivity(profile,key);
+      const saturday=i%7===5,sunday=i%7===6;
+      const sentences=entry.sentenceSessions.map(x=>esc(x)+'차시').join('·');
+      const reviews=entry.reviewSessions.map(x=>esc(x)+'차시').join('·');
+      const rec=[
+        sentences?'<span class="cal-activity cal-sentence">문장 '+sentences+'</span>':'',
+        reviews?'<span class="cal-activity cal-review">복습 '+reviews+'</span>':'',
+        entry.articleIds.length?'<span class="cal-activity cal-news">기사 '+entry.articleIds.length+'편</span>':''
+      ].join('');
+      const summary='문장 '+(sentences||'없음')+', 복습 '+(reviews||'없음')+', 기사 '+entry.articleIds.length+'편';
+      return '<button class="calendar-day '+(saturday?'calendar-saturday ':sunday?'calendar-sunday ':'')+
+        (key===ui.calendarSelected?'selected ':'')+(key===today?'today ':'')+(rec?'studied':'')+
+        '" data-act="calendar-day" data-val="'+key+'" title="'+key+' · '+summary+'" aria-label="'+key+' '+summary+
+        '" aria-pressed="'+(key===ui.calendarSelected?'true':'false')+'"><span class="cal-day-number">'+n+'</span><span class="cal-activities">'+rec+'</span></button>';
+    }).join('')+'</div><p class="cal-footnote">학습 완료 기록은 기능 도입일 이후부터 표시돼.</p></section></div>';
+}
+
+function scoreBoxes(item){
+  const box=(title,raw,kind)=>{const value=Math.max(0,Math.min(100,Number(raw)||0));const hue=Math.round(217-(value/100)*209);return '<div class="score-box"><div class="score-head"><span>'+title+'</span><strong>'+value+'/100</strong></div><div class="score-bar '+kind+'" role="meter" aria-label="'+title+'" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+value+'"><span style="width:'+value+'%;background:linear-gradient(90deg,#3268c4,hsl('+hue+' 72% 54%))"></span></div></div>';};
+  return '<div class="score-grid">'+box('난이도',item?.difficulty,'difficulty')+box('실용성',item?.practicality,'practicality')+'</div>';
+}
 
 const progressBar=(done,total)=>`<div class="progress-track"><div class="progress-fill" style="width:${total?100*done/total:0}%"></div></div>`;
-function sentenceCard(s,actions=true){if(!s)return `<div class="notice">기존 차시에 배정된 문장이 새 JSON에서 사라졌어. 고유 ID 복구가 필요해.</div>`;const starred=profile.starredSentenceIds.includes(s.id);return `<div class="inline-title"><div class="overline">${esc(s.cefr)} · ${esc(s.patternKey.replaceAll('_',' '))}</div><button aria-label="${starred?'별표 해제':'별표 추가'}" title="학습장 ${starred?'제외':'추가'}" class="star ${starred?'active':''}" data-act="star-sentence" data-id="${esc(s.id)}">${starred?'★':'☆'}</button></div><div class="lesson-expression">${esc(s.text)}</div><p class="translation">${esc(s.ko)}</p>${scoreBoxes(s)}<div class="callout"><div class="callout-heading">STRUCTURE · 핵심 표현</div><p><strong>${esc(s.pattern)}</strong><br/>${esc(s.patternExplanation)}</p></div><div class="segment-header"><strong>YouGlish 검색어</strong><span class="chip green">전체 문장 아닌 핵심 표현</span></div><div class="button-row"><span class="chip">${esc(s.youglishQuery||s.pattern)}</span><button class="btn soft" data-act="youglish" data-query="${esc(s.youglishQuery||s.pattern)}">▶ 원어민 듣기 + 쉐도잉</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(buildYouglishUrl(s.youglishQuery||s.pattern))}">↗ YouGlish 열기</a></div>${actions?`<div class="divider"></div><div class="button-row"><button class="btn primary wide" data-act="complete-new" data-id="${esc(s.id)}">✓ 학습 완료</button></div>`:''}`}
+function sentenceCard(s,actions=true){if(!s)return `<div class="notice">기존 차시에 배정된 문장이 새 JSON에서 사라졌어. 고유 ID 복구가 필요해.</div>`;const starred=profile.starredSentenceIds.includes(s.id);return `<div class="sentence-study-grid"><div class="sentence-focus"><div class="inline-title"><div class="overline">${esc(s.cefr)} · ${esc(s.patternKey.replaceAll('_',' '))}</div><button aria-label="${starred?'별표 해제':'별표 추가'}" title="학습장 ${starred?'제외':'추가'}" class="star ${starred?'active':''}" data-act="star-sentence" data-id="${esc(s.id)}">${starred?'★':'☆'}</button></div><div class="lesson-expression">${esc(s.text)}</div><p class="translation">${esc(s.ko)}</p></div><aside class="sentence-score">${scoreBoxes(s)}</aside></div><div class="sentence-extras"><div class="callout"><div class="callout-heading">STRUCTURE · 핵심 표현</div><p><strong>${esc(s.pattern)}</strong><br/>${esc(s.patternExplanation)}</p></div><div class="segment-header"><strong>YouGlish 검색어</strong><span class="chip green">전체 문장 아닌 핵심 표현</span></div><div class="button-row"><span class="chip">${esc(s.youglishQuery||s.pattern)}</span><button class="btn soft" data-act="youglish" data-query="${esc(s.youglishQuery||s.pattern)}">▶ 원어민 듣기 + 쉐도잉</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(buildYouglishUrl(s.youglishQuery||s.pattern))}">↗ YouGlish 열기</a></div></div>`}
+
 function renderLearn(){
- const ids=profile.assignments[String(profile.currentSession)]||[];
- const idx=Math.min(ui.selectedIndex,Math.max(0,ids.length-1));ui.selectedIndex=idx;
- const sentence=sentenceMap.get(ids[idx]);
- const done=profile.completedSentenceIds.includes(ids[idx]);
- const progress=sessionProgress(profile);
- return heading('NEW SENTENCES','새 문장 학습')+`
- <div class="lesson-header"><div class="lesson-session"><strong>${profile.currentSession}차시</strong><span>${progress.newDone} / ${progress.newTotal||5}</span></div>${progressBar(progress.newDone,progress.newTotal||5)}</div>
- <section class="panel viewport-panel lesson-panel">
- <div class="lesson-list">${ids.map((id,i)=>`<button data-act="select-sentence" data-val="${i}" class="number-pill ${i===idx?'active':''} ${profile.completedSentenceIds.includes(id)?'done':''}">${i+1}${profile.completedSentenceIds.includes(id)?' ✓':''}</button>`).join('')}</div>
- <div class="pane-scroll lesson-scroll">${ids.length?sentenceCard(sentence,!done):'<p class="info-small">등록된 문장이 없어.</p>'}${done?'<p class="info-small">학습 완료</p>':''}</div>
- <div class="pane-actions"><button class="btn" data-act="prev-sentence" ${idx===0?'disabled':''}>← 이전</button><button class="btn" data-act="next-sentence" ${idx===ids.length-1?'disabled':''}>다음 →</button></div>
- </section>`;
+  const ids=profile.assignments[String(profile.currentSession)]||[];
+  const idx=Math.min(ui.selectedIndex,Math.max(0,ids.length-1));ui.selectedIndex=idx;
+  const sentence=sentenceMap.get(ids[idx]);
+  const done=profile.completedSentenceIds.includes(ids[idx]);
+  const progress=sessionProgress(profile);
+  return heading('NEW SENTENCES','새 문장 학습')+
+    '<div class="lesson-header"><div class="lesson-session"><strong>'+profile.currentSession+'차시</strong><span>'+progress.newDone+' / '+(progress.newTotal||5)+'</span></div>'+progressBar(progress.newDone,progress.newTotal||5)+'</div>'+
+    '<section class="panel viewport-panel lesson-panel"><div class="lesson-list">'+
+    ids.map((id,i)=>'<button data-act="select-sentence" data-val="'+i+'" class="number-pill '+(i===idx?'active ':'')+(profile.completedSentenceIds.includes(id)?'done':'')+'">'+(i+1)+(profile.completedSentenceIds.includes(id)?' ✓':'')+'</button>').join('')+'</div>'+
+    '<div class="pane-scroll lesson-scroll">'+(ids.length?sentenceCard(sentence,false):'<p class="info-small">등록된 문장이 없어.</p>')+'</div>'+
+    '<div class="pane-actions lesson-actions"><button class="btn" data-act="prev-sentence" '+(idx===0?'disabled':'')+'>← 이전</button><button class="btn primary" data-act="complete-new" data-id="'+esc(sentence?.id||'')+'" '+(done||!sentence?'disabled':'')+'>'+(done?'✓ 완료':'✓ 학습 완료')+'</button><button class="btn" data-act="next-sentence" '+(idx===ids.length-1?'disabled':'')+'>다음 →</button></div></section>';
 }
+
 function reviewRows(offset){const info=dueReviews(profile).find(r=>r.offset===offset);return info?info.ids:[]}
 function renderReview(){
  const queue=reviewQueue(profile);
@@ -190,19 +221,8 @@ function renderReview(){
  ${current&&sentence?`<div class="pane-actions"><span class="news-small">${queue.done+1}번째 문장</span><button class="btn primary" data-act="complete-review" data-id="${esc(current.id)}" data-offset="${current.offset}">${listening?'듣기 완료':'확인 완료'} →</button></div>`:''}
  </section>`;
 }
-function renderCollocation(){
- const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase).sort((a,b)=>a.priority-b.priority);
- const def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase);
- const starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);
- return heading('COLLOCATION EXPLORER','Collocation')+
- '<div class="search-row"><input id="collocationInput" class="field" aria-label="검색할 단어" placeholder="permission, responsibility, decision…" value="'+esc(ui.searchPhrase)+'" list="phrase-options"/><datalist id="phrase-options">'+collocations.phrases.map(x=>'<option value="'+esc(x)+'"></option>').join('')+'</datalist><button class="btn primary" data-act="search-collocation">검색</button></div>'+
- '<div class="collocation-layout"><section class="panel viewport-panel collocation-results"><div class="segment-header"><strong>'+esc(ui.searchPhrase)+'</strong><span class="count">'+edges.length+'개 연결</span></div><div class="pane-scroll">'+
- (ui.collocationLoading?'<p class="info-small">검색 중...</p>':'')+(ui.collocationError?'<div class="notice">'+esc(ui.collocationError)+'</div>':'')+
- (edges.length?edges.map(e=>'<button class="collocation-result" data-act="expand-phrase" data-val="'+esc(e.to)+'"><span class="collocation-direction">'+(e.direction==='left'?'← 앞에 연결':'뒤에 연결 →')+'</span><strong>'+esc(e.to)+'</strong><span class="collocation-action">↗</span></button>').join(''):'<div class="empty">아직 연결 데이터가 없어. 초기 편집 목록을 확장 중이야.</div>')+'</div></section>'+
- '<aside class="panel viewport-panel collocation-details"><div class="pane-scroll"><div class="overline">EXPRESSION</div><div class="definition-title">'+esc(ui.searchPhrase)+'</div>'+
- (def?'<div class="callout"><div class="callout-heading">의미</div><p>'+esc(def.ko)+'</p></div><p class="info-small">'+esc(def.en)+'</p>'+(def.examples||[]).map(([en,ko])=>'<div class="example">'+esc(en)+'<em>'+esc(ko)+'</em></div>').join(''):'<p class="info-small">연결된 표현을 선택해 예문과 뜻을 확인해 봐.</p>')+
- '</div><div class="pane-actions">'+(def?'<button class="btn '+(starred?'soft':'primary')+'" data-act="star-collocation" data-val="'+esc(ui.searchPhrase)+'">'+(starred?'★ 저장 취소':'☆ 학습장 저장')+'</button>':'')+'<button class="btn" data-act="reset-collocation">↻ permission</button></div></aside></div>';
-}
+function renderCollocation(){const edges=collocations.connections.filter(e=>e.from===ui.searchPhrase),left=edges.filter(e=>e.direction==='left').sort((a,b)=>a.priority-b.priority),right=edges.filter(e=>e.direction==='right').sort((a,b)=>a.priority-b.priority),def=collocations.definitions.find(d=>d.phrase===ui.searchPhrase),starred=profile.starredCollocationPhrases.includes(ui.searchPhrase);return heading('COLLOCATION EXPLORER','Collocation')+`<div class="search-row"><input id="collocationInput" class="field" placeholder="예: permission, responsibility, decision" value="${esc(ui.searchPhrase)}" list="phrase-options"/><datalist id="phrase-options">${collocations.phrases.map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist><button class="btn primary" data-act="search-collocation">탐색</button></div><div class="collocation-layout"><section class="panel graph-panel viewport-panel"><div class="pane-scroll"><div class="segment-header" style="padding:10px 8px"><strong>${esc(ui.searchPhrase)}</strong><span class="chip">${cloudMode?'Supabase 연결 데이터':'시범 연결 데이터'}</span></div>${collocationGraph(left,right,ui.searchPhrase)}${ui.collocationLoading?'<p class="info-small">Supabase에서 연결 정보를 가져오는 중...</p>':''}${ui.collocationError?`<p class="notice">${esc(ui.collocationError)}</p>`:''}<div class="graph-axis"><span>← 앞에 연결되는 단어</span><span>뒤에 연결되는 단어 →</span></div><p class="graph-note">점과 선의 강조는 편집 우선순위야. 코퍼스 검증 전에는 실제 확률이나 빈도를 의미하지 않아.</p><div class="divider"></div><div class="segment-header"><strong>연결 후보</strong><span class="count">총 ${edges.length}개</span></div><div class="pill-row">${edges.map(e=>`<button class="btn" data-act="expand-phrase" data-val="${esc(e.to)}">${e.direction==='left'?'← ':'→ '}${esc(e.word)}</button>`).join('')||'<span class="muted small">이 표현에서 더 확장할 수 있는 후보가 없어.</span>'}</div></div></section><aside class="panel collocation-details viewport-panel"><div class="pane-scroll"><div class="overline">CURRENT EXPRESSION</div><div class="definition-title">${esc(ui.searchPhrase)}</div>${def?`<div class="chip green">완성된 학습 표현</div>${scoreBoxes(def)}<div class="callout"><div class="callout-heading">ENGLISH DEFINITION</div><p>${esc(def.en)}</p></div><h3 class="panel-title" style="margin-top:20px">한국어 의미</h3><p class="translation">${esc(def.ko)}</p><h3 class="panel-title" style="margin-top:20px">Examples</h3>${(def.examples||[]).map(([en,ko])=>`<div class="example">${esc(en)}<em>${esc(ko)}</em></div>`).join('')}<div class="divider"></div><button class="btn ${starred?'soft':'primary'}" data-act="star-collocation" data-val="${esc(ui.searchPhrase)}">${starred?'★ 학습장 별표 해제':'☆ 학습장에 별표 저장'}</button>`:`<p class="info-small">아직 학습용 영영 정의와 예문이 등록되지 않은 탐색 중간 단계야. 연결을 선택해 표현을 완성해 봐.</p>`}<div class="divider"></div><button class="btn" data-act="reset-collocation">처음으로 돌아가기</button></div></aside></div>`}
+
 function collocationGraph(left,right,term){const cx=360,cy=190,radius=183;const nodes=[...left.map((e,i)=>({e,i,total:left.length,side:'left'})),...right.map((e,i)=>({e,i,total:right.length,side:'right'}))];const angleFor=(i,side)=>{let step=i===0?0:Math.ceil(i/2)*28*(i%2===1?1:-1);step=Math.max(-58,Math.min(58,step));return (side==='left'?180:0)+step};const lines=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.23,.72-i*.13);return `<line class="graph-line" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke-width="${Math.max(1.5,5-i)}" opacity="${o}"/>`}).join('');const labels=nodes.map(({e,i,side})=>{const rad=angleFor(i,side)*Math.PI/180,x=cx+radius*Math.cos(rad),y=cy-radius*Math.sin(rad),o=Math.max(.30,.75-i*.1);return `<g class="graph-label" data-act="expand-phrase" data-val="${esc(e.to)}" role="button" tabindex="0" aria-label="${esc(e.to)}로 확장"><rect x="${(x-64).toFixed(1)}" y="${(y-18).toFixed(1)}" width="128" height="36" rx="18" fill="${side==='left'?'#2563eb':'#0f766e'}" opacity="${o}"/><text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" fill="#ffffff" font-size="${e.word.length>14?10:13}" text-anchor="middle">${esc(e.word)}</text></g>`}).join('');return `<svg class="graph" viewBox="0 0 720 380" role="img" aria-label="${esc(term)}의 앞뒤 단어 연결 그래프"><rect class="graph-bg" x="0" y="0" width="720" height="380" rx="18"/>${lines}<rect class="graph-center" x="265" y="164" width="190" height="52" rx="26"/><text class="graph-centertext" x="360" y="195" text-anchor="middle" font-size="${term.length>20?14:19}">${esc(term)}</text>${labels}</svg>`}
 function renderNotebook(kind){const sentenceKind=kind==='sentences',ids=sentenceKind?profile.starredSentenceIds:profile.starredCollocationPhrases;return `<section class="panel viewport-panel notebook-items"><div class="notebook-head"><h2 class="panel-title" style="margin:0">별표한 ${sentenceKind?'문장':'표현'}</h2><span class="badge-count">${ids.length}개</span></div>${!ids.length?`<div class="empty"><div class="empty-icon">☆</div><strong>아직 별표한 표현이 없어.</strong>학습 화면에서 마음에 드는 문장이나 표현에 별표를 눌러봐.</div>`:ids.map(id=>{const s=sentenceKind?sentenceMap.get(id):collocations.definitions.find(d=>d.phrase===id);return `<div class="notebook-card"><div style="min-width:0;flex:1"><div class="notebook-text">${esc(sentenceKind?(s?.text||id):id)}</div><div class="notebook-translation">${esc(sentenceKind?(s?.ko||'현재 JSON에서 찾을 수 없는 문장이야.'):(s?.ko||''))}</div>${s?`<div class="notebook-score">난이도 ${s.difficulty} · 실용성 ${s.practicality}</div>`:''}</div><button class="star active" aria-label="별표 해제" data-act="${sentenceKind?'star-sentence':'star-collocation'}" data-${sentenceKind?'id':'val'}="${esc(id)}">★</button></div>`}).join('')}</section>`}
 
@@ -328,7 +348,7 @@ function renderUnifiedNotebook(){
  const tabs=[['notebookSentences','문장 학습'],['notebookNews','뉴스 속 단어'],['notebookCollocations','Collocation']];
  const selected=tabs.some(t=>t[0]===ui.notebookTab)?ui.notebookTab:'notebookSentences';
  return heading('YOUR COLLECTION','학습장')+
- '<div class="notebook-tabs">'+tabs.map(([id,label])=>'<button class="notebook-tab '+(id===selected?'active':'')+'" data-act="notebook-tab" data-val="'+id+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="notebook-tabs">'+tabs.map(([id,label])=>'<button class="notebook-tab tab-'+id+' '+(id===selected?'active':'')+'" data-act="notebook-tab" data-val="'+id+'">'+label+'</button>').join('')+'</div>'+
  '<div class="notebook-body">'+(selected==='notebookNews'?renderNewsNotebook():renderNotebook(selected==='notebookSentences'?'sentences':'collocations'))+'</div>';
 }
 function render(){
@@ -349,6 +369,7 @@ function render(){
  else if(ui.page==='calendar')content=renderCalendar();
  else content=renderDashboard();
  app.innerHTML=shell(content);
+ ui.authTransition=false;
 }
 function resetReviewView(){ui.reviewIndex=0;ui.showModel=false;ui.reviewDraft=''}
 function commitAndAdvance(){const was=profile.currentSession;const advanced=advanceIfComplete(profile,sentences);if(advanced){ui.page='learn';ui.selectedIndex=0;resetReviewView();flash(`${was}차시 완료! ${profile.currentSession}차시가 열렸어.`)}saveProfile();render()}
@@ -371,7 +392,7 @@ async function doSignup(form){
         profile=found;ensureAssignment(profile,sentences);saveProfile();
       }
     }
-    ui.error='';ui.page='dashboard';
+    ui.error='';ui.page='dashboard';ui.authTransition=true;
     const screen=app.querySelector('.auth-screen');
     if(screen){screen.classList.add('auth-leaving');await new Promise(resolve=>setTimeout(resolve,440))}
     flash(`${name}님, 환영해!`);
@@ -410,6 +431,7 @@ app.addEventListener('click',evt=>{
  }
  if(act==='notebook-tab'){ui.notebookTab=val;render();return}
  if(act==='toggle-menu'){ui.menuOpen=!ui.menuOpen;render();return}
+ if(act==='menu-dismiss'){ui.menuOpen=false;render();return}
  if(act==='logout'){
    if(syncController)void syncController.flush();
    profile=null;syncController=null;localStorage.removeItem(activeKey);
@@ -518,7 +540,7 @@ function loadYouglish(query, sequence) {
 async function startRecording(){const status=$('#record-status');if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status.textContent='이 브라우저에서는 녹음 기능을 사용할 수 없어. HTTPS 또는 localhost 환경에서 실행해 줘.';return}try{mediaStream=await navigator.mediaDevices.getUserMedia({audio:true});recordChunks=[];mediaRecorder=new MediaRecorder(mediaStream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=()=>{if(recordUrl)URL.revokeObjectURL(recordUrl);recordUrl=URL.createObjectURL(new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'}));const audio=$('#record-playback');if(audio){audio.src=recordUrl;audio.style.display='block'}if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}const s=$('#record-status');if(s)s.textContent='녹음 완료. 아래 재생 버튼을 눌러 직접 비교해 봐.'};mediaRecorder.start();$('#start-record').disabled=true;$('#stop-record').disabled=false;status.textContent='녹음 중... 완료하면 종료를 눌러 줘.'}catch(err){status.textContent='마이크 접근이 허용되지 않았어. 권한을 확인해 줘.';console.warn(err)}}
 function stopRecording(){if(mediaRecorder?.state==='recording')mediaRecorder.stop();const b=$('#stop-record');if(b)b.disabled=true;const s=$('#start-record');if(s)s.disabled=false}
 function closeModal(){ygSequenceId++;try{ygWidget?.pause();ygWidget?.close()}catch{}ygWidget=null;if(mediaRecorder?.state==='recording')mediaRecorder.stop();if(mediaStream){mediaStream.getTracks().forEach(t=>t.stop());mediaStream=null}if(recordUrl){URL.revokeObjectURL(recordUrl);recordUrl=null}$('#modal-root').innerHTML=''}
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#modal-root').innerHTML)closeModal()});
+window.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('#modal-root').innerHTML)closeModal();else if(ui.menuOpen){ui.menuOpen=false;render()}});
 // The sandboxed Guardian frame has an opaque origin: never grant allow-same-origin.
 // Accept only a user-selected single word, never article text or context.
 window.addEventListener('message',event=>{
