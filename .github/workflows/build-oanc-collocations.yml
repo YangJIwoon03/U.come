@@ -52,13 +52,6 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/oanc"
           unzip -q /tmp/oanc_graf_archive -d "$RUNNER_TEMP/oanc"
-          first_pos="$(find "$RUNNER_TEMP/oanc" -type f \( -name '*-penn.xml' -o -name '*-hepple.xml' \) | head -n 1)"
-          echo "Sample POS file: $first_pos"
-          sed -n '1,45p' "$first_pos"
-          sentence_file="${first_pos%-hepple.xml}-s.xml"
-          echo "Sample sentence file: $sentence_file"
-          sed -n '1,100p' "$sentence_file"
-          exit 0
           python scripts/build_oanc_collocations.py "$RUNNER_TEMP/oanc" --min-count 10 --output "$RUNNER_TEMP/oanc_candidates.json"
           python scripts/export_oanc_candidate_migrations.py "$RUNNER_TEMP/oanc_candidates.json" --output-dir supabase/migrations --batch-size 400
           echo "OANC_SHA256=$(sha256sum /tmp/oanc_graf_archive | cut -d' ' -f1)" >> "$GITHUB_ENV"
@@ -75,7 +68,7 @@ jobs:
           version: latest
 
       - name: Deploy Edge Function
-        run: supabase functions deploy study-api --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt
+        run: supabase functions deploy study-api --project-ref "$SUPABASE_PROJECT_ID" --no-verify-jwt --yes
 
       - name: Verify database and API
         env:
