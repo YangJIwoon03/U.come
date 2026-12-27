@@ -144,7 +144,7 @@ function renderDashboard(){
   const progress=sessionProgress(profile);
   return '<section class="dashboard-head"><div class="dashboard-greeting"><div class="eyebrow">YOUR LEARNING SPACE</div><h1>안녕하세요, '+esc(profile.displayName)+'!</h1><p>'+profile.currentSession+'차시 · 새 문장 '+progress.newDone+'/5 · 복습 '+progress.reviewDone+'/'+progress.reviewTotal+'</p></div><button class="dashboard-logout" data-act="logout" aria-label="로그아웃">로그아웃 <span aria-hidden="true">↗</span></button><div class="dash-bulldog">'+bulldogSvg+'</div></section>'+
    '<div class="dashboard-grid">'+navs.map(([key,label],i)=>'<button class="dash-tile dash-'+key+'" data-act="nav" data-val="'+key+'"><span class="dash-symbol">'+['▣','↻','▤','◇','☆'][i]+'</span><span>'+label+'</span><span class="dash-arrow">↗</span></button>').join('')+'</div>'+
-   '<div class="dashboard-actions"><button class="dashboard-calendar" data-act="calendar" title="학습 기록 달력" aria-label="학습 기록 달력"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="24" height="21" rx="3"/><path d="M10 4v7M22 4v7M4 14h24"/><path d="M10 20h4M18 20h4M10 24h4"/></svg></button></div>';
+   '<div class="dashboard-actions"><button class="dashboard-calendar" data-act="calendar" title="학습 기록 달력" aria-label="학습 기록 달력"><span class="calendar-emoji" aria-hidden="true">🗓️</span></button></div>';
 }
 
 function renderCalendar(){
@@ -153,13 +153,13 @@ function renderCalendar(){
   const today=todayInSeoul();
   const cells=Array(month.blank).fill(0).concat(month.days);
   const date=(day)=>ui.calendarView+'-'+String(day).padStart(2,'0');
-  const weekdays=['월','화','수','목','금','토','일'];
-  return '<div class="calendar-view calendar-full"><section class="panel calendar-main"><div class="calendar-heading"><button class="btn" data-act="calendar-month" data-val="-1" aria-label="이전 달">‹</button><h2>'+month.year+'년 '+month.month+'월</h2><button class="btn" data-act="calendar-month" data-val="1" aria-label="다음 달">›</button></div>'+
-    '<div class="calendar-grid">'+weekdays.map((day,i)=>'<span class="calendar-weekday '+(i===5?'weekend-saturday':i===6?'weekend-sunday':'')+'">'+day+'</span>').join('')+
+  const weekdays=['일','월','화','수','목','금','토'];
+  return '<div class="calendar-view calendar-full"><section class="panel calendar-main"><div class="calendar-heading"><div class="calendar-month-control"><button class="btn" data-act="calendar-month" data-val="-1" aria-label="이전 달">‹</button><h2>'+month.year+'년 '+month.month+'월</h2><button class="btn" data-act="calendar-month" data-val="1" aria-label="다음 달">›</button></div><button class="calendar-close" data-act="calendar-close" aria-label="달력 닫기" title="달력 닫기">×</button></div>'+
+    '<div class="calendar-grid">'+weekdays.map((day,i)=>'<span class="calendar-weekday '+(i===6?'weekend-saturday':i===0?'weekend-sunday':'')+'">'+day+'</span>').join('')+
     cells.map((n,i)=>{
       if(!n)return '<span class="calendar-blank" aria-hidden="true"></span>';
       const key=date(n),entry=dailyActivity(profile,key);
-      const saturday=i%7===5,sunday=i%7===6;
+      const saturday=i%7===6,sunday=i%7===0;
       const sentences=entry.sentenceSessions.map(x=>esc(x)+'차시').join('·');
       const reviews=entry.reviewSessions.map(x=>esc(x)+'차시').join('·');
       const rec=[
@@ -181,7 +181,7 @@ function scoreBoxes(item){
 }
 
 const progressBar=(done,total)=>`<div class="progress-track"><div class="progress-fill" style="width:${total?100*done/total:0}%"></div></div>`;
-function sentenceCard(s,actions=true){if(!s)return `<div class="notice">기존 차시에 배정된 문장이 새 JSON에서 사라졌어. 고유 ID 복구가 필요해.</div>`;const starred=profile.starredSentenceIds.includes(s.id);return `<div class="sentence-study-grid"><div class="sentence-focus"><div class="inline-title"><div class="overline">${esc(s.cefr)} · ${esc(s.patternKey.replaceAll('_',' '))}</div><button aria-label="${starred?'별표 해제':'별표 추가'}" title="학습장 ${starred?'제외':'추가'}" class="star ${starred?'active':''}" data-act="star-sentence" data-id="${esc(s.id)}">${starred?'★':'☆'}</button></div><div class="lesson-expression">${esc(s.text)}</div><p class="translation">${esc(s.ko)}</p></div><aside class="sentence-score">${scoreBoxes(s)}</aside></div><div class="sentence-extras"><div class="callout"><div class="callout-heading">STRUCTURE · 핵심 표현</div><p><strong>${esc(s.pattern)}</strong><br/>${esc(s.patternExplanation)}</p></div><div class="segment-header"><strong>YouGlish 검색어</strong><span class="chip green">전체 문장 아닌 핵심 표현</span></div><div class="button-row"><span class="chip">${esc(s.youglishQuery||s.pattern)}</span><button class="btn soft" data-act="youglish" data-query="${esc(s.youglishQuery||s.pattern)}">▶ 원어민 듣기 + 쉐도잉</button><a class="btn" target="_blank" rel="noopener noreferrer" href="${esc(buildYouglishUrl(s.youglishQuery||s.pattern))}">↗ YouGlish 열기</a></div></div>`}
+function sentenceCard(s,actions=true){if(!s)return `<div class="notice">기존 차시에 배정된 문장이 새 JSON에서 사라졌어. 고유 ID 복구가 필요해.</div>`;const starred=profile.starredSentenceIds.includes(s.id);return `<div class="sentence-study-grid"><div class="sentence-focus"><div class="inline-title"><div class="overline">${esc(s.cefr)} · ${esc(s.patternKey.replaceAll('_',' '))}</div><button aria-label="${starred?'별표 해제':'별표 추가'}" title="학습장 ${starred?'제외':'추가'}" class="star ${starred?'active':''}" data-act="star-sentence" data-id="${esc(s.id)}">${starred?'★':'☆'}</button></div><div class="lesson-expression">${esc(s.text)}</div><p class="translation">${esc(s.ko)}</p></div><aside class="sentence-score">${scoreBoxes(s)}</aside></div><div class="sentence-extras"><div class="callout"><div class="callout-heading">STRUCTURE · 핵심 표현</div><p><strong>${esc(s.pattern)}</strong><br/>${esc(s.patternExplanation)}</p></div><div class="button-row lesson-media"><button class="btn soft" data-act="youglish" data-query="${esc(s.youglishQuery||s.pattern)}">▶ 원어민 듣기 + 쉐도잉</button></div></div>`}
 
 function renderLearn(){
   const ids=profile.assignments[String(profile.currentSession)]||[];
@@ -189,8 +189,7 @@ function renderLearn(){
   const sentence=sentenceMap.get(ids[idx]);
   const done=profile.completedSentenceIds.includes(ids[idx]);
   const progress=sessionProgress(profile);
-  return heading('NEW SENTENCES','새 문장 학습')+
-    '<div class="lesson-header"><div class="lesson-session"><strong>'+profile.currentSession+'차시</strong><span>'+progress.newDone+' / '+(progress.newTotal||5)+'</span></div>'+progressBar(progress.newDone,progress.newTotal||5)+'</div>'+
+  return '<div class="lesson-title-row">'+heading('NEW SENTENCES','새 문장 학습')+'<div class="lesson-inline-status"><strong>'+profile.currentSession+'차시</strong><span>'+progress.newDone+' / '+(progress.newTotal||5)+'</span></div></div>'+
     '<section class="panel viewport-panel lesson-panel"><div class="lesson-list">'+
     ids.map((id,i)=>'<button data-act="select-sentence" data-val="'+i+'" class="number-pill '+(i===idx?'active ':'')+(profile.completedSentenceIds.includes(id)?'done':'')+'">'+(i+1)+(profile.completedSentenceIds.includes(id)?' ✓':'')+'</button>').join('')+'</div>'+
     '<div class="pane-scroll lesson-scroll">'+(ids.length?sentenceCard(sentence,false):'<p class="info-small">등록된 문장이 없어.</p>')+'</div>'+
@@ -422,6 +421,7 @@ app.addEventListener('click',evt=>{
    return;
  }
  if(act==='calendar'){ui.page='calendar';ui.menuOpen=false;render();return}
+ if(act==='calendar-close'){ui.page='dashboard';ui.menuOpen=false;render();return}
  if(act==='calendar-day'){ui.calendarSelected=val;render();return}
  if(act==='calendar-month'){
    const [y,m]=ui.calendarView.split('-').map(Number);
