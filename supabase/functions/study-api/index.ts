@@ -41,9 +41,15 @@ Deno.serve(async req => {
   // Supabase may inject legacy service_role or the newer named server secrets.
   let namedSecret = '';
   try { namedSecret = JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS') || '{}').default || ''; } catch {}
-  const secret = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || namedSecret;
+  // Projects created with current API keys must use the named server key.
+  // The legacy service_role JWT can be unavailable or disabled in new projects.
+  const secret = namedSecret || Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') || '';
   if(!url||!secret) return reply({error:'서버 Supabase 설정이 없습니다.'},500);
   const admin=createClient(url,secret,{auth:{persistSession:false,autoRefreshToken:false}});
+  const dbPing = async () => {
+    const {error}=await admin.from('collocation_phrases').select('id',{head:true,count:'exact'}).limit(1);
+    if(error) throw error;
+  };
   let payload;
   try { const raw=await req.text();if(raw.length>2_000_000)return reply({error:'요청 크기 초과'},413);payload=JSON.parse(raw); }
   catch {return reply({error:'잘못된 요청 데이터'},400)}
@@ -111,10 +117,13 @@ Deno.serve(async req => {
       })),definition:d?{phrase,en:d.definition_en,ko:d.meaning_ko,
         difficulty:d.difficulty,practicality:d.practicality,examples:(ex||[]).map(x=>[x.sentence_en,x.translation_ko])}:null});
     }
-    if(action==='health')return reply({ok:true,service:'study-api-v1.5'});
+    if(action==='health'){await dbPing();return reply({ok:true,service:'study-api-v1.6',database:'connected'});}
     return reply({error:'지원하지 않는 요청'},400);
   } catch(err){
-    console.error('study-api error',err);
-    return reply({error:'서버 요청 처리에 실패했습니다. SQL과 Edge Function 설정을 확인하세요.'},500);
+    // Diagnostics without user names, input payloads, API keys or profile data.
+    const code=typeof err?.code==='string'?err.code:'unknown';
+    const status=typeof err?.status==='number'?err.status:undefined;
+    console.error('study-api request failure', {code,status,action:typeof payload?.action==='string'?payload.action:'unknown'});
+    return reply({error:'서버 요청 처리에 실패했습니다. SQL과 Edge Function 설정을 확인하세요.',code:'server_error'},500);
   }
 });
