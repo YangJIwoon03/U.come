@@ -2,8 +2,8 @@
 """Extract reviewable collocation candidates from the open OANC GrAF corpus.
 
 The output is a candidate dataset, not an automatically verified dictionary:
-OANC's POS and shallow annotations are automatic, and this extractor uses
-bounded POS patterns rather than dependency parses. It never edits the live DB.
+OANC's POS annotations are automatic, and these bounded POS patterns are not
+dependency parses.
 """
 from __future__ import annotations
 
@@ -12,7 +12,6 @@ import collections
 import json
 import math
 import re
-import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -28,29 +27,51 @@ def local_name(tag: str) -> str:
     return tag.rsplit("}", 1)[-1]
 
 
-def feature_map(struct: ET.Element) -> dict[str, str]:
+def features(element: ET.Element) -> dict[str, str]:
     return {
-        feat.attrib.get("name", ""): feat.attrib.get("value", "")
-        for feat in struct.iter()
-        if local_name(feat.tag) == "feat"
+        child.attrib.get("name", ""): child.attrib.get("value", "")
+        for child in element.iter()
+        if local_name(child.tag) in {"f", "feat"}
     }
 
 
-def annotations(path: Path):
+def graph_records(path: Path, accepted_labels: set[str]):
+    """Yield (start, end, features) from OANC's XCES/GrAF region-node-a graph."""
+    regions: dict[str, tuple[int, int]] = {}
+    node_regions: dict[str, list[str]] = {}
+    records = []
     for _, element in ET.iterparse(path, events=("end",)):
-        if local_name(element.tag) == "struct":
-            try:
-                start, end = int(element.attrib["from"]), int(element.attrib["to"])
-            except (KeyError, ValueError):
-                element.clear()
-                continue
-            yield start, end, feature_map(element)
-            element.clear()
+        kind = local_name(element.tag)
+        if kind == "region":
+            anchors = element.attrib.get("anchors", "").split()
+            if len(anchors) >= 2:
+                try:
+                    regions[element.attrib.get("{http://www.w3.org/XML/1998/namespace}id", element.attrib.get("id", ""))] = (int(anchors[0]), int(anchors[-1]))
+                except ValueError:
+                    pass
+        elif kind == "node":
+            node_id = element.attrib.get("{http://www.w3.org/XML/1998/namespace}id", element.attrib.get("id", ""))
+            targets = []
+            for link in element.iter():
+                if local_name(link.tag) == "link":
+                    targets.extend(link.attrib.get("targets", "").split())
+            if node_id and targets:
+                node_regions[node_id] = targets
+        elif kind == "a" and element.attrib.get("label", "") in accepted_labels:
+            node_id = element.attrib.get("ref", "")
+            feat = features(element)
+            for region_id in node_regions.get(node_id, []):
+                if region_id in regions:
+                    start, end = regions[region_id]
+                    if end > start:
+                        records.append((start, end, feat))
+        element.clear()
+    yield from sorted(records, key=lambda item: (item[0], item[1]))
 
 
 def read_primary_text(path: Path) -> str:
     raw = path.read_bytes()
-    for encoding in ("utf-16", "utf-8-sig", "utf-8"):
+    for encoding in ("utf-8-sig", "utf-8", "utf-16"):
         try:
             return raw.decode(encoding)
         except UnicodeError:
@@ -67,18 +88,18 @@ def sentence_records(pos_path: Path, corpus_root: Path):
         return
     text = read_primary_text(text_path)
     tokens = []
-    for start, end, feat in annotations(pos_path):
+    for start, end, feat in graph_records(pos_path, {"tok"}):
         surface = text[start:end].strip()
         lemma = feat.get("base", surface).strip().casefold()
         tag = feat.get("msd", "").strip()
         if surface and tag:
             tokens.append({"start": start, "end": end, "surface": surface, "lemma": lemma, "pos": tag})
-    tokens.sort(key=lambda token: (token["start"], token["end"]))
-    boundaries = sorted((a, b) for a, b, _ in annotations(sent_path) if b > a)
+    boundaries = [(a, b) for a, b, _ in graph_records(sent_path, {"s"}) if b > a]
     if not boundaries:
-        boundaries = [(0, len(text))]
+        return
+    tokens.sort(key=lambda token: (token["start"], token["end"]))
     cursor = 0
-    for start, end in boundaries:
+    for start, end in sorted(boundaries):
         while cursor < len(tokens) and tokens[cursor]["end"] <= start:
             cursor += 1
         selected = []
@@ -123,38 +144,37 @@ def collect(root: Path, min_count: int):
         for source, tokens, sentence in sentence_records(pos_path, root):
             for token in tokens:
                 if token["pos"] in NOUN | VERB | ADJECTIVE | {"IN", "TO"}:
-                    unigrams[(token["lemma"], token["pos"])]+=1
+                    unigrams[(token["lemma"], token["pos"])] += 1
             for i, noun in enumerate(tokens):
-                if noun["pos"] not in NOUN:
+                if noun["pos"] not in NOUN or not WORD_RE.fullmatch(noun["lemma"]):
                     continue
-                # Verb + (optional function/modifier tokens) + noun. A POS-pattern
-                # candidate only; no claim that the verb syntactically governs it.
                 verb_candidates = [
                     j for j in range(max(0, i-5), i)
                     if tokens[j]["pos"] in VERB
                     and all(t["pos"] in FUNCTION_BETWEEN for t in tokens[j+1:i])
+                    and WORD_RE.fullmatch(tokens[j]["lemma"])
                 ]
                 if verb_candidates:
                     j = max(verb_candidates)
                     verb = tokens[j]
                     form = " ".join(t["surface"] for t in tokens[j:i+1])
                     add(noun["lemma"], verb["lemma"], "verb", "verb+noun", "left", form, sentence, source)
-                # Adjective + noun, allowing a small number of intervening modifiers.
                 adj_candidates = [
                     j for j in range(max(0, i-3), i)
                     if tokens[j]["pos"] in ADJECTIVE
                     and all(t["pos"] in ADJECTIVE | {"RB", "RBR", "RBS"} for t in tokens[j+1:i])
+                    and WORD_RE.fullmatch(tokens[j]["lemma"])
                 ]
                 if adj_candidates:
                     j = max(adj_candidates)
                     adj = tokens[j]
                     form = " ".join(t["surface"] for t in tokens[j:i+1])
                     add(noun["lemma"], adj["lemma"], "adjective", "adjective+noun", "left", form, sentence, source)
-                # Noun + nearby preposition, preserving intervening adverbs only.
                 prep_candidates = [
                     j for j in range(i+1, min(len(tokens), i+4))
                     if tokens[j]["pos"] in {"IN", "TO"}
                     and all(t["pos"] in {"RB", "RBR", "RBS"} for t in tokens[i+1:j])
+                    and WORD_RE.fullmatch(tokens[j]["lemma"])
                 ]
                 if prep_candidates:
                     j = min(prep_candidates)
@@ -200,10 +220,11 @@ def main():
         "schemaVersion": 1,
         "status": "corpus_candidates_not_editorially_verified",
         "corpus": CORPUS_NAME,
-        "corpusWordsApprox": 15_000_000,
+        "corpusWordsApprox": 14_623_927,
         "source": "https://anc.org/data/oanc/",
+        "archiveSha256": "5a26559a1becba41a527cb674fff4fb9c4fb70b276f60422c4f07a0ef23fd867",
         "license": "OANC is openly available for use and redistribution; retain source attribution and review the OANC license.",
-        "annotationCaveat": "OANC POS/chunk annotations are automatic. Extracted POS patterns are candidate evidence, not dependency-verified collocations.",
+        "annotationCaveat": "OANC POS annotations are automatic. Extracted POS patterns are candidate evidence, not dependency-verified collocations.",
         "annotationFilesRead": files,
         "minimumFrequency": args.min_count,
         "candidateCount": len(rows),
