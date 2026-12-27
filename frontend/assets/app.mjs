@@ -217,8 +217,9 @@ function renderNewsDictionary(){
   const selected=news.senses[news.senseIndex];const savedId=currentNewsNoteId();
   const starred=Boolean(savedId && (profile.starredNewsWords||[]).some(n=>n.id===savedId));
   return `<aside class="panel news-dictionary viewport-panel" aria-live="polite"><div class="overline">DICTIONARY · 학습 도구</div>
-  <h2 class="panel-title">단어 검색</h2><div class="dictionary-scroll">
+  <h2 class="panel-title">단어 검색</h2>
   <form id="news-word-form" class="news-word-form"><input id="news-word-input" class="field" name="word" autocomplete="off" placeholder="예: agreement" value="${esc(news.word)}" aria-label="찾을 영어 단어"/><button class="btn primary" type="submit">검색</button></form>
+  <div class="dictionary-scroll">
   ${news.dictionaryLoading?'<div class="notice">사전에서 뜻을 찾는 중...</div>':''}
   ${news.dictError?`<div class="notice">${esc(news.dictError)}</div>`:''}
   ${!news.senses.length&&!news.dictionaryLoading?'<p class="info-small">영어 단어를 선택하면 여러 의미와 예문을 볼 수 있어.</p>':''}
