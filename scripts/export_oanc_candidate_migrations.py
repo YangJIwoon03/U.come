@@ -28,6 +28,16 @@ def build(source: Path, output_dir: Path, batch_size: int = 500) -> list[Path]:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     base = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+    existing_versions = []
+    for existing in output_dir.glob("*.sql"):
+        prefix = existing.name.split("_", 1)[0]
+        if len(prefix) == 14 and prefix.isdigit():
+            try:
+                existing_versions.append(dt.datetime.strptime(prefix, "%Y%m%d%H%M%S").replace(tzinfo=dt.timezone.utc))
+            except ValueError:
+                pass
+    if existing_versions and base <= max(existing_versions):
+        base = max(existing_versions) + dt.timedelta(seconds=1)
     files = []
     for batch_index, offset in enumerate(range(0, len(items), batch_size)):
         batch = items[offset:offset + batch_size]
@@ -68,7 +78,7 @@ WHERE s.phrase={q(anchor)} AND w.lemma={q(partner)} AND w.part_of_speech={q(row[
 ON CONFLICT(source_phrase_id,added_word_id,direction,result_phrase_id) DO UPDATE SET
 raw_frequency=EXCLUDED.raw_frequency, logdice=EXCLUDED.logdice, corpus_name=EXCLUDED.corpus_name,
 relation_type=EXCLUDED.relation_type,
-data_status=CASE WHEN public.collocation_connections.data_status='editorial_seed'
+data_status=CASE WHEN collocation_connections.data_status='editorial_seed'
 THEN 'editorial_seed' ELSE 'corpus_candidate' END;""")
             for example in row.get("examples", [])[:2]:
                 text = str(example.get("text", "")).strip()
