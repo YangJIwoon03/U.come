@@ -631,3 +631,15 @@ html,body{background:#f5f2eb}
 @media(max-width:750px){
   .dash-symbol .collocation-icon{width:28px;height:26px}
 }
+
+
+/* Neutral Collocation entry state, without a sample query or auto-search. */
+.collocation-idle,.collocation-idle-detail{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:13px;text-align:center;padding:25px;min-height:0;
+}
+.collocation-idle strong{font-size:19px;color:#343039}
+.collocation-idle p,.collocation-idle-detail p{font-size:13px;line-height:1.65;color:#8a8490;margin:0;max-width:330px}
+.collocation-idle-illustration{font-size:28px;line-height:1.55;font-weight:800;color:#795296}
+.collocation-idle-illustration span{display:block}
+.collocation-idle-detail strong{color:#795296;font-weight:800}
