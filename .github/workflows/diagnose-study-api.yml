@@ -16,6 +16,10 @@ jobs:
       - uses: supabase/setup-cli@v3
         with:
           version: latest
+      - name: Preview additive permissions migration
+        run: python3 scripts/deploy_supabase_migrations.py --dry-run
+      - name: Apply additive permissions migration safely
+        run: python3 scripts/deploy_supabase_migrations.py --apply
       - name: Deploy repaired study API (never changes the database)
         run: supabase functions deploy study-api --remote=bbewoaqalroekqywnuqc --no-verify-jwt --yes
       - name: Check deployed API without changing learning records
