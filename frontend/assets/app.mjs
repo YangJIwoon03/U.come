@@ -151,7 +151,8 @@ function renderCalendar(){
   const parts=ui.calendarView.split('-').map(Number);
   const month=calendarMonth(parts[0],parts[1]);
   const today=todayInSeoul();
-  const cells=Array(month.blank).fill(0).concat(month.days);
+  // calendarMonth.blank uses Monday-first for legacy callers; rotate to Sunday-first here.
+  const cells=Array((month.blank+1)%7).fill(0).concat(month.days);
   const date=(day)=>ui.calendarView+'-'+String(day).padStart(2,'0');
   const weekdays=['일','월','화','수','목','금','토'];
   return '<div class="calendar-view calendar-full"><section class="panel calendar-main"><div class="calendar-heading"><div class="calendar-month-control"><button class="btn" data-act="calendar-month" data-val="-1" aria-label="이전 달">‹</button><h2>'+month.year+'년 '+month.month+'월</h2><button class="btn" data-act="calendar-month" data-val="1" aria-label="다음 달">›</button></div><button class="calendar-close" data-act="calendar-close" aria-label="달력 닫기" title="달력 닫기">×</button></div>'+
