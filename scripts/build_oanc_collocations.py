@@ -53,7 +53,7 @@ def read_primary_text(path: Path) -> str:
     for encoding in ("utf-16", "utf-8-sig", "utf-8"):
         try:
             return raw.decode(encoding)
-        except UnicodeDecodeError:
+        except UnicodeError:
             pass
     raise UnicodeError(f"Cannot decode OANC primary text: {path}")
 
