@@ -65,7 +65,7 @@ def graph_records(path: Path, accepted_labels: set[str]):
                     start, end = regions[region_id]
                     if end > start:
                         records.append((start, end, feat))
-        element.clear()
+            element.clear()
     yield from sorted(records, key=lambda item: (item[0], item[1]))
 
 
