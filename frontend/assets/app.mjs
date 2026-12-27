@@ -246,7 +246,7 @@ function renderNewsDetail(){
  const reader=ready?'<iframe class="news-article-frame" id="news-article-frame" title="Guardian 기사 원문" data-article-id="'+esc(selected.id)+'" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox" srcdoc="'+esc(buildGuardianArticleDocument(news.article.bodyHtml,news.readerScroll))+'"></iframe>':'<div class="pane-scroll"><div class="news-permission">'+(news.articleLoading?'본문을 불러오는 중...':news.error?esc(news.error):'본문을 표시할 수 없어.')+'</div></div>';
  return '<div class="article-toolbar"><button class="btn" data-act="news-back">← 기사 목록</button><span>THE GUARDIAN · '+esc(selected.sectionName||'News')+'</span><button class="btn article-complete '+(completed?'completed':'')+'" data-act="news-complete">'+(completed?'✓ 학습 완료':'✓ 학습완료')+'</button></div>'+
  '<div class="article-layout"><section class="panel news-reading viewport-panel"><div class="article-meta"><h1 class="news-headline">'+esc(selected.webTitle)+'</h1><span>'+esc(selected.byline||'The Guardian')+'</span></div>'+reader+
- '<div class="guardian-attribution"><a target="_blank" rel="noopener noreferrer" href="'+esc(source||'https://www.theguardian.com/')+'">The Guardian에서 원문 열기 ↗</a><span>© Guardian News & Media Limited</span></div></section>'+renderNewsDictionary()+'</div>';
+ '<div class="guardian-attribution"><a target="_blank" rel="noopener noreferrer" href="'+esc(source||'https://www.theguardian.com/')+'"><img width="116" alt="Powered by The Guardian" src="https://static.guim.co.uk/sys-images/Guardian/Pix/pictures/2010/03/01/poweredbyguardianBLACK.png"/> 원문 열기 ↗</a><span>© Guardian News & Media Limited</span></div></section>'+renderNewsDictionary()+'</div>';
 }
 
 function renderNewsNotebook(){
