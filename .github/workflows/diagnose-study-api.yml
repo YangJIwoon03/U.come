@@ -46,7 +46,7 @@ jobs:
               print(label,'NETWORK ERROR',str(exc.reason))
               failed=True
               continue
-            print(label,'HTTP',status,'error=',body.get('error',''),'code=',body.get('code',''))
+            print(label,'HTTP',status,'error=',body.get('error',''),'code=',body.get('code',''),'dbCode=',body.get('dbCode',''),'dbStatus=',body.get('dbStatus',''))
             if status!=expected:
               print('UNEXPECTED',label,'expected',expected)
               failed=True
