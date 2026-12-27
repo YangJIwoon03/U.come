@@ -101,7 +101,13 @@ def logdice(joint: int, left: int, right: int) -> float:
 def collect(root: Path, min_count: int):
     unigrams = collections.Counter()
     pairs: dict[tuple[str, str, str, str, str], dict] = {}
-    pos_files = sorted(set(root.rglob("*-penn.xml")) | set(root.rglob("*-hepple.xml")))
+    penn_files = set(root.rglob("*-penn.xml"))
+    hepple_files = set(root.rglob("*-hepple.xml"))
+    penn_stems = {path.with_name(path.name[:-len("-penn.xml")]).as_posix() for path in penn_files}
+    pos_files = sorted(penn_files | {
+        path for path in hepple_files
+        if path.with_name(path.name[:-len("-hepple.xml")]).as_posix() not in penn_stems
+    })
     if not pos_files:
         raise ValueError("No OANC -penn.xml or -hepple.xml annotation files found.")
 
