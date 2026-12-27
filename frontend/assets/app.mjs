@@ -313,7 +313,32 @@ function toggleNewsNote(){const sense=news.senses[news.senseIndex];if(!sense)ret
   if(index>=0)profile.starredNewsWords.splice(index,1);else profile.starredNewsWords.push(item);
   saveProfile();render();
 }
-function render(){if(!ui.loaded)return;if(!profile){renderAuth();return}ensureNewsNotes();const wasAssigned=Boolean(profile.assignments[String(profile.currentSession)]);ensureAssignment(profile,sentences);if(!wasAssigned)saveProfile();let content;if(ui.page==='learn')content=renderLearn();else if(ui.page.startsWith('review'))content=renderReview(Number(ui.page.replace('review','')));else if(ui.page==='collocation')content=renderCollocation();else if(ui.page==='news')content=renderNews();else if(ui.page==='notebookNews')content=renderNewsNotebook();else content=renderNotebook(ui.page==='notebookSentences'?'sentences':'collocations');app.innerHTML=shell(content)}
+function renderUnifiedNotebook(){
+ const tabs=[['notebookSentences','문장 학습'],['notebookNews','뉴스 속 단어'],['notebookCollocations','Collocation']];
+ const selected=tabs.some(t=>t[0]===ui.notebookTab)?ui.notebookTab:'notebookSentences';
+ return heading('YOUR COLLECTION','학습장')+
+ '<div class="notebook-tabs">'+tabs.map(([id,label])=>'<button class="notebook-tab '+(id===selected?'active':'')+'" data-act="notebook-tab" data-val="'+id+'">'+label+'</button>').join('')+'</div>'+
+ '<div class="notebook-body">'+(selected==='notebookNews'?renderNewsNotebook():renderNotebook(selected==='notebookSentences'?'sentences':'collocations'))+'</div>';
+}
+function render(){
+ if(!ui.loaded)return;
+ if(!profile){renderAuth();return}
+ ensureNewsNotes();
+ const wasAssigned=Boolean(profile.assignments[String(profile.currentSession)]);
+ ensureAssignment(profile,sentences);
+ if(!wasAssigned)saveProfile();
+ let content;
+ if(ui.page==='dashboard')content=renderDashboard();
+ else if(ui.page==='learn')content=renderLearn();
+ else if(ui.page==='review')content=renderReview();
+ else if(ui.page==='news')content=renderNews();
+ else if(ui.page==='newsDetail')content=renderNewsDetail();
+ else if(ui.page==='collocation')content=renderCollocation();
+ else if(ui.page==='notebook')content=renderUnifiedNotebook();
+ else if(ui.page==='calendar')content=renderCalendar();
+ else content=renderDashboard();
+ app.innerHTML=shell(content);
+}
 function resetReviewView(){ui.reviewIndex=0;ui.showModel=false;ui.reviewDraft=''}
 function commitAndAdvance(){const was=profile.currentSession;const advanced=advanceIfComplete(profile,sentences);if(advanced){ui.page='learn';ui.selectedIndex=0;resetReviewView();flash(`${was}차시 완료! ${profile.currentSession}차시가 열렸어.`)}saveProfile();render()}
 async function doSignup(form){
@@ -335,7 +360,10 @@ async function doSignup(form){
         profile=found;ensureAssignment(profile,sentences);saveProfile();
       }
     }
-    ui.error='';flash(`${name}님, 학습을 시작해 보자!`);
+    ui.error='';ui.page='dashboard';
+    const screen=app.querySelector('.auth-screen');
+    if(screen){screen.classList.add('auth-leaving');await new Promise(resolve=>setTimeout(resolve,440))}
+    flash(`${name}님, 환영해!`);
   }catch(e){ui.error=e.message||'접속할 수 없어.'}
   finally{ui.authBusy=false;render()}
 }
@@ -349,30 +377,70 @@ app.addEventListener('mouseup',evt=>{
   const selection=window.getSelection();const word=selection?.toString()?.trim();
   if(word&&normalizeSelectedWord(word))void lookupNews(word,readerSample,true);
 });
-app.addEventListener('click',evt=>{const btn=evt.target.closest('[data-act]');if(!btn)return;const {act,val,id,offset,query}=btn.dataset;
-  if(act==='auth-mode'){ui.authMode=val;ui.error='';renderAuth();return}
-  if(act==='nav'){ui.page=val;ui.menuOpen=false;resetReviewView();if(val==='collocation')void setCollocation(ui.searchPhrase);else if(val==='news')void loadNews();else render();return}
-  if(act==='toggle-menu'){ui.menuOpen=!ui.menuOpen;render();return}
-  if(act==='logout'){if(syncController)void syncController.flush();profile=null;syncController=null;localStorage.removeItem(activeKey);localStorage.removeItem('epl_cloud_name_v1');ui.menuOpen=false;ui.authMode='login';render();return}
-  if(act==='select-sentence'){ui.selectedIndex=Number(val);render();return}
-  if(act==='prev-sentence'){ui.selectedIndex=Math.max(0,ui.selectedIndex-1);render();return}
-  if(act==='next-sentence'){ui.selectedIndex=Math.min(4,ui.selectedIndex+1);render();return}
-  if(act==='complete-new'){addUnique(profile.completedSentenceIds,id);const ids=profile.assignments[String(profile.currentSession)];const next=ids.findIndex(x=>!profile.completedSentenceIds.includes(x));if(next>=0)ui.selectedIndex=next;commitAndAdvance();return}
-  if(act==='complete-review'){addUnique(profile.reviewedKeys,reviewKey(profile.currentSession,Number(offset),id));resetReviewView();commitAndAdvance();return}
-  if(act==='star-sentence'){toggle(profile.starredSentenceIds,id);saveProfile();render();return}
-  if(act==='star-collocation'){toggle(profile.starredCollocationPhrases,val);saveProfile();render();return}
-  if(act==='show-model'){const t=$('#reviewAnswer');if(t)ui.reviewDraft=t.value;ui.showModel=!ui.showModel;render();return}
-  if(act==='search-collocation'){const term=($('#collocationInput')?.value||'').trim().toLowerCase();if(!term)return;void setCollocation(term);return}
-  if(act==='expand-phrase'){void setCollocation(val);return}
-  if(act==='reset-collocation'){void setCollocation('responsibility');return}
-  if(act==='retry-sync'){syncController?.retry();render();return}
-  if(act==='news-reload'){void loadNews(true);return}
-  if(act==='news-select'){void selectNewsArticle(val);return}
-  if(act==='news-sense'){news.senseIndex=Number(val);render();return}
-  if(act==='news-note-toggle'){toggleNewsNote();return}
-  if(act==='news-note-remove'){ensureNewsNotes();profile.starredNewsWords=profile.starredNewsWords.filter(x=>x.id!==val);saveProfile();render();return}
-  if(act==='news-to-collocation'){ui.page='collocation';void setCollocation(val);return}
-  if(act==='youglish'){openYouglish(query);return}
+app.addEventListener('click',evt=>{
+ const btn=evt.target.closest('[data-act]');if(!btn)return;
+ const {act,val,id,offset,query}=btn.dataset;
+ if(act==='auth-mode'){ui.authMode=val;ui.error='';renderAuth();return}
+ if(act==='dashboard'){if(profile){ui.page='dashboard';ui.menuOpen=false;render()}return}
+ if(act==='nav'){
+   ui.page=val;ui.menuOpen=false;resetReviewView();
+   if(val==='collocation')void setCollocation(ui.searchPhrase);
+   else if(val==='news')void loadNews();
+   else render();
+   return;
+ }
+ if(act==='calendar'){ui.page='calendar';ui.menuOpen=false;render();return}
+ if(act==='calendar-day'){ui.calendarSelected=val;render();return}
+ if(act==='calendar-month'){
+   const [y,m]=ui.calendarView.split('-').map(Number);
+   const date=new Date(Date.UTC(y,m-1+Number(val),1));
+   ui.calendarView=date.toISOString().slice(0,7);
+   ui.calendarSelected=ui.calendarView+'-01';render();return
+ }
+ if(act==='notebook-tab'){ui.notebookTab=val;render();return}
+ if(act==='toggle-menu'){ui.menuOpen=!ui.menuOpen;render();return}
+ if(act==='logout'){
+   if(syncController)void syncController.flush();
+   profile=null;syncController=null;localStorage.removeItem(activeKey);
+   localStorage.removeItem('epl_cloud_name_v1');ui.menuOpen=false;ui.authMode='login';render();return
+ }
+ if(act==='select-sentence'){ui.selectedIndex=Number(val);render();return}
+ if(act==='prev-sentence'){ui.selectedIndex=Math.max(0,ui.selectedIndex-1);render();return}
+ if(act==='next-sentence'){ui.selectedIndex=Math.min(4,ui.selectedIndex+1);render();return}
+ if(act==='complete-new'){
+   addUnique(profile.completedSentenceIds,id);
+   const ids=profile.assignments[String(profile.currentSession)]||[];
+   if(ids.length===5&&ids.every(k=>profile.completedSentenceIds.includes(k)))recordActivity(profile,'sentenceSessions',profile.currentSession);
+   const next=ids.findIndex(x=>!profile.completedSentenceIds.includes(x));
+   if(next>=0)ui.selectedIndex=next;
+   commitAndAdvance();return;
+ }
+ if(act==='complete-review'){
+   addUnique(profile.reviewedKeys,reviewKey(profile.currentSession,Number(offset),id));
+   resetReviewView();
+   const pending=reviewQueue(profile);
+   if(pending.total&&!pending.pending.length)recordActivity(profile,'reviewSessions',profile.currentSession);
+   commitAndAdvance();return
+ }
+ if(act==='star-sentence'){toggle(profile.starredSentenceIds,id);saveProfile();render();return}
+ if(act==='star-collocation'){toggle(profile.starredCollocationPhrases,val);saveProfile();render();return}
+ if(act==='show-model'){const t=$('#reviewAnswer');if(t)ui.reviewDraft=t.value;ui.showModel=!ui.showModel;render();return}
+ if(act==='search-collocation'){const term=($('#collocationInput')?.value||'').trim().toLowerCase();if(term)void setCollocation(term);return}
+ if(act==='expand-phrase'){void setCollocation(val);return}
+ if(act==='reset-collocation'){void setCollocation('permission');return}
+ if(act==='retry-sync'){syncController?.retry();render();return}
+ if(act==='news-reload'){void loadNews(true);return}
+ if(act==='news-select'){void selectNewsArticle(val);return}
+ if(act==='news-back'){ui.page='news';news.article=null;news.articleLoadedAt=0;news.readerScroll=0;render();return}
+ if(act==='news-complete'){
+   if(!news.currentId)return;
+   recordActivity(profile,'articleIds',news.currentId);saveProfile();render();flash('기사 학습을 기록했어.');return
+ }
+ if(act==='news-sense'){news.senseIndex=Number(val);render();return}
+ if(act==='news-note-toggle'){toggleNewsNote();return}
+ if(act==='news-note-remove'){ensureNewsNotes();profile.starredNewsWords=profile.starredNewsWords.filter(x=>x.id!==val);saveProfile();render();return}
+ if(act==='news-to-collocation'){ui.page='collocation';void setCollocation(val);return}
+ if(act==='youglish'){openYouglish(query);return}
 });
 app.addEventListener('keydown',evt=>{const node=evt.target.closest('svg [data-act]');if(node&&(evt.key==='Enter'||evt.key===' ')){evt.preventDefault();node.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 app.addEventListener('input',evt=>{if(evt.target.id==='reviewAnswer')ui.reviewDraft=evt.target.value});
