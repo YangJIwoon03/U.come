@@ -46,7 +46,8 @@ class DeploymentTests(unittest.TestCase):
         self.assertIn('CREATE TABLE IF NOT EXISTS public.app_users', migrations[0].read_text())
         self.assertIn('collocation_words', migrations[1].read_text())
         self.assertIn('epl_save_profile', migrations[2].read_text())
-        self.assertIn('GRANT SELECT', migrations[-1].read_text())
+        self.assertIn('GRANT SELECT', migrations[3].read_text())
+        self.assertIn('permission', migrations[-1].read_text())
 
     def test_workflows_have_necessary_permissions_and_scope(self):
         pages = (ROOT / '.github' / 'workflows' / 'deploy-pages.yml').read_text()

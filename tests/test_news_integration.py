@@ -32,7 +32,8 @@ class NewsIntegrationTest(unittest.TestCase):
         app=(ROOT/'frontend/assets/app.mjs').read_text()
         self.assertIn('news-note-toggle',app)
         self.assertIn('profile.starredNewsWords.push(item)',app)
-        self.assertIn("id=\"news-sample\"",app)
+        self.assertIn('news-grid-card',app)
+        self.assertIn('news-complete',app)
         self.assertIn("news-word-form",app)
 
     def test_new_api_deploy_is_explicit(self):
