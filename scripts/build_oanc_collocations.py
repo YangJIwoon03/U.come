@@ -71,8 +71,9 @@ def sentence_records(pos_path: Path, corpus_root: Path):
         surface = text[start:end].strip()
         lemma = feat.get("base", surface).strip().casefold()
         tag = feat.get("msd", "").strip()
-        if WORD_RE.fullmatch(surface) and WORD_RE.fullmatch(lemma) and tag:
+        if surface and tag:
             tokens.append({"start": start, "end": end, "surface": surface, "lemma": lemma, "pos": tag})
+    tokens.sort(key=lambda token: (token["start"], token["end"]))
     boundaries = sorted((a, b) for a, b, _ in annotations(sent_path) if b > a)
     if not boundaries:
         boundaries = [(0, len(text))]
@@ -122,26 +123,38 @@ def collect(root: Path, min_count: int):
                     continue
                 # Verb + (optional function/modifier tokens) + noun. A POS-pattern
                 # candidate only; no claim that the verb syntactically governs it.
-                for j in range(max(0, i-5), i):
+                verb_candidates = [
+                    j for j in range(max(0, i-5), i)
+                    if tokens[j]["pos"] in VERB
+                    and all(t["pos"] in FUNCTION_BETWEEN for t in tokens[j+1:i])
+                ]
+                if verb_candidates:
+                    j = max(verb_candidates)
                     verb = tokens[j]
-                    between = tokens[j+1:i]
-                    if verb["pos"] in VERB and all(t["pos"] in FUNCTION_BETWEEN for t in between):
-                        form = " ".join(t["surface"] for t in tokens[j:i+1])
-                        add(noun["lemma"], verb["lemma"], "verb", "verb+noun", "left", form, sentence, source)
+                    form = " ".join(t["surface"] for t in tokens[j:i+1])
+                    add(noun["lemma"], verb["lemma"], "verb", "verb+noun", "left", form, sentence, source)
                 # Adjective + noun, allowing a small number of intervening modifiers.
-                for j in range(max(0, i-3), i):
+                adj_candidates = [
+                    j for j in range(max(0, i-3), i)
+                    if tokens[j]["pos"] in ADJECTIVE
+                    and all(t["pos"] in ADJECTIVE | {"RB", "RBR", "RBS"} for t in tokens[j+1:i])
+                ]
+                if adj_candidates:
+                    j = max(adj_candidates)
                     adj = tokens[j]
-                    between = tokens[j+1:i]
-                    if adj["pos"] in ADJECTIVE and all(t["pos"] in ADJECTIVE | {"RB", "RBR", "RBS"} for t in between):
-                        form = " ".join(t["surface"] for t in tokens[j:i+1])
-                        add(noun["lemma"], adj["lemma"], "adjective", "adjective+noun", "left", form, sentence, source)
+                    form = " ".join(t["surface"] for t in tokens[j:i+1])
+                    add(noun["lemma"], adj["lemma"], "adjective", "adjective+noun", "left", form, sentence, source)
                 # Noun + nearby preposition, preserving intervening adverbs only.
-                for j in range(i+1, min(len(tokens), i+4)):
+                prep_candidates = [
+                    j for j in range(i+1, min(len(tokens), i+4))
+                    if tokens[j]["pos"] in {"IN", "TO"}
+                    and all(t["pos"] in {"RB", "RBR", "RBS"} for t in tokens[i+1:j])
+                ]
+                if prep_candidates:
+                    j = min(prep_candidates)
                     prep = tokens[j]
-                    between = tokens[i+1:j]
-                    if prep["pos"] in {"IN", "TO"} and all(t["pos"] in {"RB", "RBR", "RBS"} for t in between):
-                        form = " ".join(t["surface"] for t in tokens[i:j+1])
-                        add(noun["lemma"], prep["lemma"], "preposition", "noun+preposition", "right", form, sentence, source)
+                    form = " ".join(t["surface"] for t in tokens[i:j+1])
+                    add(noun["lemma"], prep["lemma"], "preposition", "noun+preposition", "right", form, sentence, source)
     rows = []
     for (anchor, partner, partner_pos, relation, direction), item in pairs.items():
         if item["count"] < min_count:
